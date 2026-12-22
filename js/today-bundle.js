@@ -184,7 +184,8 @@ function ascendant(JD,T,latDeg,lonEast){
     if (st) st.addEventListener('change', function () { star = this.value === '' ? null : +this.value; try { if (star === null) localStorage.removeItem('sh-star'); else localStorage.setItem('sh-star', String(star)); } catch (x) {} draw(); });
     draw(); setInterval(draw, 10 * MIN);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // On the home page this file runs before the astronomy file, so wait for that one; everywhere else it is already there.
+  if (typeof moonLong === 'function') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
 })();

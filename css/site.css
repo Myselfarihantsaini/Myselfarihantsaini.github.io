@@ -205,3 +205,18 @@ tr.now td{background:var(--hot)}select{font:inherit;font-size:18px;min-height:52
 .tdy-panch div{padding:14px 0;border-bottom:1px solid var(--line)}
 .tdy-panch .wide{grid-column:1/-1}
 .tdy-panch b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+/* Asking a question: the box at the end of each page, the block under a tool result, and a slim bar on phones */
+.askbox{flex:1 1 420px;max-width:640px}
+.askbox h2{margin-bottom:14px}
+.askbox .lede{margin-bottom:24px}
+.askbox textarea{min-height:96px}
+.askres{margin-top:36px;padding:24px;background:var(--wash);border-left:4px solid var(--deep)}
+.askres h3{margin:0 0 8px}
+.askbar{display:none}
+@media (max-width:760px){
+.askbar:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:6px;padding:10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;background:var(--deep);box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+.askbar .btn{flex:1;text-align:center;padding:12px 14px;min-height:48px}
+.askbar .bk{color:var(--on);padding:12px 12px;min-height:48px;display:flex;align-items:center;font-weight:600}
+.askbar button{background:none;border:0;color:var(--on);font-size:26px;line-height:1;min-width:44px;min-height:48px;cursor:pointer}
+}

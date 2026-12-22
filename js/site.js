@@ -94,6 +94,30 @@
   function val(f, n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; }
   function clip(s, n) { return s.length > n ? s.slice(0, n) : s; }
 
+  // 5b. Asking a question. Every way in opens WhatsApp with a message that names the page it came from, so each enquiry shows where it started.
+  //     Nothing typed here is stored or sent anywhere except into the visitor's own WhatsApp.
+  var h1 = document.querySelector('h1'), from = '(Sent from: ' + clip((h1 ? h1.innerText : document.title).replace(/\s+/g, ' ').trim(), 80) + ', shambhavaa.com)';
+  function askUrl(q) { return WA + encodeURIComponent(['Namaste Arihant, I have a question' + (q ? '.' : ' about my chart.'), ''].concat(q ? [q, ''] : []).concat([from]).join('\n')); }
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-wa]'), function (a) { a.href = askUrl(''); });
+  var askBtn = document.getElementById('ask-btn'), askQ = document.getElementById('ask-q');
+  if (askBtn && askQ) askBtn.addEventListener('click', function () {
+    var q = clip(askQ.value.replace(/\s+/g, ' ').trim(), 400);
+    send(['Namaste Arihant, I have a question' + (q ? '.' : ' about my chart.'), ''].concat(q ? [q, ''] : []).concat([from]), 'ask');
+  });
+  // A slim bar on phones, shown only after some scrolling and never over the ask box or the footer. It can be closed for the visit.
+  var askSec = document.getElementById('ask'), barOff = false;
+  try { barOff = sessionStorage.getItem('sh-askbar') === '0'; } catch (e) {}
+  if (askSec && !barOff) {
+    var bar = document.createElement('div'), book = document.querySelector('.hdr .btn');
+    bar.className = 'askbar'; bar.hidden = true;
+    bar.innerHTML = '<a class="btn" rel="noopener" target="_blank">Ask on WhatsApp</a>' + (book ? '<a class="bk">Book</a>' : '') + '<button type="button" aria-label="Hide this bar">×</button>';
+    bar.querySelector('.btn').href = askUrl(''); if (book) bar.querySelector('.bk').href = book.href;
+    document.body.appendChild(bar);
+    var place = function () { bar.hidden = barOff || window.scrollY < 600 || askSec.getBoundingClientRect().top < window.innerHeight; };
+    window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place);
+    bar.querySelector('button').addEventListener('click', function () { barOff = true; place(); try { sessionStorage.setItem('sh-askbar', '0'); } catch (e) {} });
+  }
+
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
