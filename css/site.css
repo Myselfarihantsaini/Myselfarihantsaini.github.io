@@ -240,3 +240,11 @@ tbody tr:last-child th{border-bottom:1px solid var(--line)}
 .jf-bar text{font-family:var(--tx);font-size:13px;font-weight:650}.jf-bar .ab{font-size:11px}
 .jf-bar .seg{stroke:var(--wash);stroke-width:2}.jf-bar .lt{fill:var(--on)}.jf-bar .dk{fill:var(--ink)}.jf-bar .hold{fill:var(--deep)}
 .jf-bar .tick{stroke:var(--soft)}.jf-bar .t{font-size:12px;font-weight:500;fill:var(--soft)}
+/* Hindi pages: Devanagari letters join along the top line, so the small widget labels are not spaced out */
+[lang="hi"] .tdy-panch b{letter-spacing:0}
+
+/* Sample files: on a phone the tab bar is one row that scrolls sideways, the way wide tables do, in place of seven wrapped rows. */
+.tabs-hint{display:none}
+@media (max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;width:auto;max-width:100%;margin-bottom:8px}.tabs button{flex:none;white-space:nowrap}.tabs button:focus-visible{outline-offset:-4px}.tabs-hint{display:block;margin:0 0 20px}}
+/* The links between a Hindi page and its English twin: tall enough to tap. */
+.lang a{display:inline-block;padding:10px 0}

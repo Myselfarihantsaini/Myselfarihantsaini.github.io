@@ -73,15 +73,23 @@
   // 5. Tabs (sample files)
   each('.tabs', function (bar) {
     var btns = bar.querySelectorAll('button');
+    // On a phone the bar is one row that scrolls sideways: keep the chosen tab in sight, without moving the page.
+    var see = function () {
+      var b = bar.querySelector('[aria-selected=true]');
+      if (b && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, b.offsetLeft - bar.offsetLeft - 24);
+    };
     var go = function (id) {
       Array.prototype.forEach.call(btns, function (b) {
         var on = b.getAttribute('data-tab') === id; b.setAttribute('aria-selected', on ? 'true' : 'false');
         var p = document.getElementById(b.getAttribute('data-tab')); if (p) p.hidden = !on;
       });
+      see();
     };
     Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-tab')); }); });
     var fromHash = function () { var h = location.hash.replace('#', ''); go(h && bar.querySelector('[data-tab="' + h + '"]') ? h : btns[0].getAttribute('data-tab')); };
     window.addEventListener('hashchange', fromHash); fromHash();
+    // the tabs get narrower when the site's own font arrives, so place the chosen tab again then
+    window.addEventListener('load', see); if (document.fonts && document.fonts.ready) document.fonts.ready.then(see);
   });
 
   // Opens WhatsApp with the message. If the browser blocks the new window, the link under the button does the same.
@@ -109,7 +117,7 @@
   try { barOff = sessionStorage.getItem('sh-askbar') === '0'; } catch (e) {}
   if (askSec && !barOff) {
     var bar = document.createElement('div'), book = document.querySelector('.hdr .btn');
-    bar.className = 'askbar'; bar.hidden = true;
+    bar.className = 'askbar'; bar.hidden = true; bar.lang = 'en';
     bar.innerHTML = '<a class="btn" rel="noopener" target="_blank">Ask on WhatsApp</a>' + (book ? '<a class="bk">Book</a>' : '') + '<button type="button" aria-label="Hide this bar">×</button>';
     bar.querySelector('.btn').href = askUrl(''); if (book) bar.querySelector('.bk').href = book.href;
     document.body.appendChild(bar);
