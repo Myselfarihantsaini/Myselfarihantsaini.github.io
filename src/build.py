@@ -335,18 +335,30 @@ def topic_page(t):
 for _t in TOPICS: topic_page(_t)
 
 # ---------------------------------------------------------------- Reviews, samples
-@page('reviews/index.html', 'Reviews of Shambhavaa readings', 'Reviews from clients who took a reading with Arihant Saini, published with their permission and not edited. Took a reading? Write yours.')
+LIVE_REV = bool(core.REVIEWS_API)
+def _rev_csp():
+    from urllib.parse import urlsplit
+    u = urlsplit(core.REVIEWS_API); src = '%s://%s' % (u.scheme, u.netloc) + (' https://script.googleusercontent.com' if 'google' in u.netloc else '')
+    return core.CSP.replace("connect-src 'none'", 'connect-src ' + src)
+@page('reviews/index.html', 'Reviews of Shambhavaa readings', 'Reviews of readings with Arihant Saini, in the words of the people who wrote them. Took a reading? Write yours and it appears on the page.' if LIVE_REV else
+      'Reviews from clients who took a reading with Arihant Saini, published with their permission and not edited. Took a reading? Write yours.', **({'csp': _rev_csp()} if LIVE_REV else {}))
 def reviews():
     f = lambda n, l, x='': '<div class="field"><label for="r-%s">%s</label><input id="r-%s" name="%s" type="text" maxlength="80" autocomplete="off">%s</div>' % (n, l, n, n, x)
-    form = ('<form id="review" class="band" style="padding:24px;align-self:start" novalidate><h2 style="font-family:var(--tx);font-weight:700;font-size:21px;color:var(--ink);margin-bottom:16px">Took a reading? Write a review</h2>%s%s%s'
+    done = ('<p id="r-done" hidden style="margin-top:12px" role="status"><span id="r-say"></span> <a id="r-go" href="#" target="_blank" rel="noopener" hidden>Open WhatsApp</a></p>' if LIVE_REV else
+            '<p id="r-done" hidden style="margin-top:12px">Your review is ready in WhatsApp. Press send there. It appears here after I confirm your reading. <a id="r-go" href="#" target="_blank" rel="noopener">WhatsApp did not open? Press here.</a></p>')
+    trap = '<div aria-hidden="true" style="position:absolute;left:-9999px"><label for="r-website">Leave this empty</label><input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' if LIVE_REV else ''
+    form = ('<form id="review" class="band" style="padding:24px;align-self:start;position:relative" novalidate><h2 style="font-family:var(--tx);font-weight:700;font-size:21px;color:var(--ink);margin-bottom:16px">Took a reading? Write a review</h2>%s%s%s'
       '<div class="field"><label for="r-reading">Reading you took</label><select id="r-reading" name="reading"><option>Full reading</option><option>One question</option><option>Marriage matching</option><option>Manifest with your chart</option><option>Other</option></select></div>'
-      '<div class="field"><label for="r-text">Your review</label><textarea id="r-text" name="text" maxlength="1500"></textarea></div><p class="tick field"><input type="checkbox" id="r-ok" name="ok"><label for="r-ok" style="margin:0;font-weight:500">I took a reading with Shambhavaa, and I agree to this review being published.</label></p>'
-      '<p class="err" id="r-err" role="alert"></p><button class="btn dark" type="submit" style="width:100%%">Send review</button><p id="r-done" hidden style="margin-top:12px">Your review is ready in WhatsApp. Press send there. It appears here after I confirm your reading. <a id="r-go" href="#" target="_blank" rel="noopener">WhatsApp did not open? Press here.</a></p></form>') % (
-          f('name', 'Your name'), f('show', 'Show my name as', '<p class="small" style="margin-top:4px">Leave empty to show your name as written above.</p>'), f('country', 'Country'))
-    return (phead('Reviews', 'Every review here comes from a client who took a reading. Reviews are published with the client’s permission and are not edited.', deep=False).replace('<h1>', '<h1 style="color:var(--key)">')
-      + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="booking"><div>%s</div>%s</div></div>' % (''.join(rev_fig(r) for r in REVIEWS), form)
-      + sec('<h2 style="color:var(--ink)">How a review gets here</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div style="border-top:2px solid var(--ink);padding-top:14px"><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in
-          [('1. You write it', 'In your own words, good or bad.'), ('2. I check it', 'I confirm that you took a reading. Nothing else is checked.'), ('3. It appears here', 'Unedited. Only private details, such as birth data, are removed.')]), 'band'))
+      '<div class="field"><label for="r-text">Your review</label><textarea id="r-text" name="text" maxlength="1200"></textarea></div>%s<p class="tick field"><input type="checkbox" id="r-ok" name="ok"><label for="r-ok" style="margin:0;font-weight:500">I took a reading with Shambhavaa, and I agree to this review being published.</label></p>'
+      '<p class="err" id="r-err" role="alert"></p><button class="btn dark" type="submit" style="width:100%%">%s</button>%s</form>') % (
+          f('name', 'Your name'), f('show', 'Show my name as', '<p class="small" style="margin-top:4px">Leave empty to show your name as written above.</p>'), f('country', 'Country'), trap, 'Post my review' if LIVE_REV else 'Send review', done)
+    steps = ([('1. You write it', 'In your own words, good or bad.'), ('2. It appears at once', 'Your review shows on this page as soon as you post it. One with a link, an email address or a phone number waits for a check.'),
+              ('3. It is not edited', 'I do not change what people write. Spam and abuse are removed.')] if LIVE_REV else
+             [('1. You write it', 'In your own words, good or bad.'), ('2. I check it', 'I confirm that you took a reading. Nothing else is checked.'), ('3. It appears here', 'Unedited. Only private details, such as birth data, are removed.')])
+    lede = 'Written by people who took a reading, in their own words. I do not edit them.' if LIVE_REV else 'Every review here comes from a client who took a reading. Reviews are published with the client’s permission and are not edited.'
+    return (phead('Reviews', lede, deep=False).replace('<h1>', '<h1 style="color:var(--key)">')
+      + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="booking"><div>%s%s</div>%s</div></div>' % ('<div id="live-reviews"></div>' if LIVE_REV else '', ''.join(rev_fig(r) for r in REVIEWS), form)
+      + sec('<h2 style="color:var(--ink)">How a review gets here</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div style="border-top:2px solid var(--ink);padding-top:14px"><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in steps), 'band'))
 
 PDFS = ('year', 'love', 'career', 'finance', 'varsha', 'rect')   # samples that also have a PDF (made by src/make_pdfs.py)
 TABS = [('year', 'Transit and year ahead'), ('love', 'Love and marriage'), ('career', 'Career'), ('finance', 'Finance'), ('varsha', 'Varshphal 2027'), ('lalkitab', 'Lal Kitab'), ('rect', 'Birth time rectification')]
@@ -482,7 +494,8 @@ def policy(path, title, desc, h1, md, **kw):
     def fn(): return phead(h1, desc, crumbs=[], deep=False).replace('<h1>', '<h1 style="color:var(--key)">') + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="prose">%s<p class="small">Last updated: 22 December 2026.</p></div></div>' % md
     PAGES.append(dict(path=path, title=title, desc=desc, fn=fn, **kw))
 policy('privacy-policy.html', 'Privacy policy', 'What this site collects, what it does not, and how to ask for your details to be deleted.', 'Privacy',
- '<h2>What this site collects</h2><p>Nothing is stored by this site. The booking form and the review form do not send your details to a server. They put your words into a WhatsApp message, which you read and send yourself.</p>'
+ ('<h2>What this site collects</h2><p>The booking form does not send your details to a server. It puts your words into a WhatsApp message, which you read and send yourself.</p><h2>Reviews</h2><p>When you post a review, the name you choose to show, your country, the reading you took and your review are saved in a Google Sheet that I keep, and shown on the reviews page. Nothing else is saved. To have your review removed, write to me on WhatsApp.</p>' if core.REVIEWS_API else
+  '<h2>What this site collects</h2><p>Nothing is stored by this site. The booking form and the review form do not send your details to a server. They put your words into a WhatsApp message, which you read and send yourself.</p>') +
  '<h2>What I receive</h2><p>When you send that message, I receive it on WhatsApp: your name, your birth details, your question and where you live. I use them only to prepare and give your reading.</p>'
  '<h2>Fees by country</h2><p>The page reads your device’s time zone to show fees in your currency. This happens in your browser and is not sent anywhere.</p>'
  '<h2>Payment</h2><p>You pay in your own UPI, Wise or Remitly app. This site never sees your card, bank or UPI details.</p>'

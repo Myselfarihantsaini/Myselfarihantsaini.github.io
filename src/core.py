@@ -12,6 +12,8 @@ WA = 'https://wa.me/' + WA_NUM
 ADSENSE = 'ca-pub-9194178610009666'
 UPI_ID = os.environ.get('UPI_ID', '')   # the UPI step on the booking page stays off until Arihant confirms the ID; build with UPI_ID=<id> to switch it on
 UPI_NAME = 'Arihant Saini'
+# Address of the reviews web app (src/reviews-api.gs, inside the "Shambhavaa reviews" Google Sheet). Empty = reviews go by WhatsApp as before.
+REVIEWS_API = os.environ.get('REVIEWS_API', '')
 LIVE = SITE  # pages that already exist on the live site and are kept as they are
 
 # Fees. India figures and the rupee anchors for other countries are Arihant's (rules, section 7).
@@ -182,7 +184,7 @@ def write_all(extra_files):
         os.makedirs(os.path.join(OUT, 'samples'), exist_ok=True)
         for f in os.listdir(os.path.join(A, 'pdf')): shutil.copy(os.path.join(A, 'pdf', f), os.path.join(OUT, 'samples', f))
     shutil.copy(os.path.join(ROOT, 'src', 'site.css'), os.path.join(OUT, 'css', 'site.css'))
-    js = open(os.path.join(ROOT, 'src', 'site.js'), encoding='utf-8').read().replace('/*FEES*/{}', json.dumps(FEES, ensure_ascii=False)).replace('/*PAY*/{}', json.dumps(dict(upi=UPI_ID, name=UPI_NAME, course=COURSE_INR)))
+    js = open(os.path.join(ROOT, 'src', 'site.js'), encoding='utf-8').read().replace('/*FEES*/{}', json.dumps(FEES, ensure_ascii=False)).replace('/*PAY*/{}', json.dumps(dict(upi=UPI_ID, name=UPI_NAME, course=COURSE_INR, reviews=REVIEWS_API)))
     if UPI_ID:
         import segno
         from urllib.parse import quote as q

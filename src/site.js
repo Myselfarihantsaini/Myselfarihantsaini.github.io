@@ -173,8 +173,17 @@
     });
   }, jf);
 
-  // 7. Review form: also a WhatsApp message. It appears on the site after it is approved.
-  var rf = document.getElementById('review');
+  // 7. Review form. With a reviews address set, a review is saved and shown at once. Without one, or if saving fails, it becomes a WhatsApp message.
+  var rf = document.getElementById('review'), liveBox = document.getElementById('live-reviews');
+  function revFig(r) {   // built with text nodes only, so nothing a visitor types can run as code
+    var f = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption'), n = document.createElement('strong');
+    f.className = 'rev'; q.textContent = '“' + r.text + '”'; n.textContent = r.name;
+    c.appendChild(n); c.appendChild(document.createTextNode((r.country ? ', ' + r.country : '') + '. ' + (r.reading || 'Reading') + '.'));
+    f.appendChild(q); f.appendChild(c); return f;
+  }
+  if (liveBox && PAY.reviews) fetch(PAY.reviews).then(function (r) { return r.json(); }).then(function (d) {
+    (d.reviews || []).forEach(function (r) { if (r && r.text && r.name) liveBox.appendChild(revFig(r)); });
+  }).catch(function () {});
   if (rf) rf.addEventListener('submit', function (e) {
     e.preventDefault();
     var need = [], err = document.getElementById('r-err');
@@ -186,6 +195,22 @@
     var msg = ['Review for shambhavaa.com', 'Name: ' + val(rf, 'name'), 'Show my name as: ' + (val(rf, 'show') || val(rf, 'name')),
       'Country: ' + val(rf, 'country'), 'Reading: ' + rf.elements.reading.value, '', clip(val(rf, 'text'), 1500), '',
       'I took a reading with Shambhavaa and I agree to this review being published.'];
-    send(msg, 'r');
+    if (!PAY.reviews) { send(msg, 'r'); return; }
+    var last = 0; try { last = +localStorage.getItem('sh-rev') || 0; } catch (x) {}
+    if (Date.now() - last < 12 * 3600 * 1000) { err.textContent = 'You have already posted a review today. Thank you.'; return; }
+    var btn = rf.querySelector('button[type=submit]'), label = btn.textContent, done = document.getElementById('r-done'), say = document.getElementById('r-say'), go = document.getElementById('r-go');
+    var body = { name: val(rf, 'show') || val(rf, 'name'), country: val(rf, 'country'), reading: rf.elements.reading.value, text: clip(val(rf, 'text'), 1200), agree: true,
+                 website: rf.elements.website ? rf.elements.website.value : '' };
+    btn.disabled = true; btn.textContent = 'Posting…';
+    fetch(PAY.reviews, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error('refused');
+        try { localStorage.setItem('sh-rev', String(Date.now())); } catch (x) {}
+        rf.reset(); btn.disabled = false; btn.textContent = label; done.hidden = false;
+        go.hidden = true; say.textContent = d.shown ? 'Thank you. Your review is on this page now.' : 'Thank you. Your review is received. It has a link, an email address or a phone number in it, so it will show after a check.';
+        if (d.shown && liveBox) { var f = revFig(body); liveBox.insertBefore(f, liveBox.firstChild); f.scrollIntoView({ block: 'center' }); }
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = label; go.hidden = false; say.textContent = 'The review could not be saved just now, so it has been put into a WhatsApp message instead. Press send there.'; send(msg, 'r'); });
   });
 })();
