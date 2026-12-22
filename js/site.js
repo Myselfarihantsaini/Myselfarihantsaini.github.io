@@ -4,8 +4,8 @@
   'use strict';
   var WA = 'https://wa.me/919057918251?text=';
   // Fees by country. To change a fee, change it here and in build.py (FEES), then rebuild.
-  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "topic": "", "full": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551", "rep": "799", "repv": "899", "replk": "999", "year": "799", "reports": "799"}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "199", "manifest": "55", "blueprint": "379", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29"}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "17", "topic": "47", "full": "95", "match": "155", "manifest": "45", "blueprint": "295", "classes": "45", "rep": "23", "repv": "25", "replk": "27", "year": "23", "reports": "23"}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "19", "topic": "55", "full": "109", "match": "185", "manifest": "49", "blueprint": "349", "classes": "55", "rep": "27", "repv": "31", "replk": "33", "year": "27", "reports": "27"}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "topic": "89", "full": "185", "match": "299", "manifest": "85", "blueprint": "585", "classes": "89", "rep": "45", "repv": "49", "replk": "55", "year": "45", "reports": "45"}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "29", "topic": "85", "full": "169", "match": "285", "manifest": "79", "blueprint": "545", "classes": "85", "rep": "39", "repv": "47", "replk": "49", "year": "39", "reports": "39"}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "199", "manifest": "55", "blueprint": "379", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29"}};
-  var PAY = {"upi": "", "name": "Arihant Saini"};
+  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "topic": "", "full": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551", "rep": "799", "repv": "899", "replk": "999", "year": "799", "reports": "799", "vastu": "1,499", "num": "999", "inr": 1}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "17", "topic": "47", "full": "95", "match": "179", "manifest": "45", "blueprint": "279", "classes": "45", "rep": "23", "repv": "25", "replk": "27", "year": "23", "reports": "23", "vastu": "95", "num": "39", "inr": 119}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "19", "topic": "55", "full": "109", "match": "215", "manifest": "49", "blueprint": "329", "classes": "55", "rep": "27", "repv": "31", "replk": "33", "year": "27", "reports": "27", "vastu": "109", "num": "45", "inr": 100}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "topic": "89", "full": "185", "match": "355", "manifest": "85", "blueprint": "549", "classes": "89", "rep": "45", "repv": "49", "replk": "55", "year": "45", "reports": "45", "vastu": "185", "num": "75", "inr": 60}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "29", "topic": "85", "full": "169", "match": "329", "manifest": "79", "blueprint": "499", "classes": "85", "rep": "39", "repv": "47", "replk": "49", "year": "39", "reports": "39", "vastu": "169", "num": "69", "inr": 65}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}};
+  var PAY = {"upi": "", "name": "Arihant Saini", "course": "3,500"};
   var EURO = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Paris|Riga|Rome|Tallinn|Vienna|Vilnius|Zagreb)$/;
   function where() {
     var z = '';
@@ -18,6 +18,11 @@
     if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana.*|Kentucky.*)|Pacific\/Honolulu)$/.test(z)) return 'US';
     return 'XX';
   }
+  try {
+    if (window.top !== window.self && !document.querySelector('meta[name="claude:search"]')) {
+      document.documentElement.innerHTML = '<body style="font:18px sans-serif;padding:24px"><a href="' + location.href.replace(/"/g, '') + '" target="_top">Open shambhavaa.com</a></body>'; return;
+    }
+  } catch (e) {}
   var C = where(), F = FEES[C] || FEES.XX;
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
   function fee(key) { return F[key] ? F.s + F[key] : ''; }
@@ -29,6 +34,7 @@
   });
   each('[data-feeline]', function (el) { el.textContent = C === 'XX' ? 'Fees in US dollars' : 'Fees for ' + F.name + ', in ' + F.money; });
   each('[data-pay]', function (el) { el.textContent = C === 'IN' ? 'Pay by UPI when you book.' : 'Pay by Wise or Remitly. The payment link comes on WhatsApp.'; });
+  each('[data-about]', function (el) { if (C !== 'IN' && F.inr) el.textContent = ' (about ' + F.s + Math.round(+el.getAttribute('data-about') / F.inr) + ')'; });
   each('[data-only]', function (el) { var want = el.getAttribute('data-only'); el.hidden = want === 'IN' ? C !== 'IN' : C === 'IN'; });
 
   // On a phone the list of headings starts closed
@@ -87,7 +93,7 @@
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
-    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
+    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart', vastu: 'Astro-vastu reading', num: 'Numerology reading', blueprint: 'Life Blueprint' };
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
     var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
@@ -152,6 +158,20 @@
       });
     }, bf);
   }
+
+  // Course: name and place, then a WhatsApp message
+  var jf = document.getElementById('join-form');
+  if (jf) each('[data-join]', function (b) {
+    b.addEventListener('click', function () {
+      var need = [], err = document.getElementById('j-err'), via = b.getAttribute('data-join');
+      if (!val(jf, 'name')) need.push('your name');
+      if (!val(jf, 'live')) need.push('where you live');
+      if (need.length) { err.textContent = 'Still needed: ' + need.join(', ') + '.'; return; }
+      err.textContent = '';
+      send(['Namaste, I would like to join the Learn Astrology course (₹' + PAY.course + ').' + (via === 'UPI' ? ' Please send me the UPI details.' : ' I would like to pay with ' + via + '. Please send me the payment link.'),
+        'Name: ' + val(jf, 'name'), 'I live in: ' + val(jf, 'live')], 'j');
+    });
+  }, jf);
 
   // 7. Review form: also a WhatsApp message. It appears on the site after it is approved.
   var rf = document.getElementById('review');
