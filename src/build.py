@@ -7,7 +7,7 @@ S = os.path.join(ROOT, 'src')
 REVIEWS = json.load(open(os.path.join(S, 'reviews.json'), encoding='utf-8'))
 ASK = wa('Namaste, I have a question before I book.')
 ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Shambhavaa', 'url': SITE, 'image': SITE + 'img/share.jpg', 'telephone': '+91 90579 18251',
-       'description': 'Live, one-to-one Vedic and KP astrology readings with Arihant Saini.', 'areaServed': 'Worldwide', 'availableLanguage': ['English', 'Hindi'],
+       'description': 'One-to-one Vedic and KP astrology readings on a call with Arihant Saini.', 'areaServed': 'Worldwide', 'availableLanguage': ['English', 'Hindi'],
        'founder': {'@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html'},
        'sameAs': ['https://www.threads.net/@myself_arihant', 'https://shambhavaa.blog']}
 
@@ -27,7 +27,7 @@ TOPICS = [
   faq=[('I have been told I am Manglik. Is that bad?', 'It depends on the whole chart. Several placements cancel or soften it, and I check those before I say anything.'),
        ('Can you tell me if one particular person will marry me?', 'I read your own chart for when marriage is supported. To read the two of you together I need both sets of birth details and the other person’s consent. That is the marriage matching reading.'),
        ('We matched 36 gunas. Is that enough?', 'Guna matching compares only the Moon’s star in the two charts. It is a start. A full match also reads the 7th house, D9 and the running periods of both people.')],
-  fits=[('One question', 'one-question/', 'one', '“When will I marry?” answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Marriage along with career, money and the period you are in. 30 to 45 minutes live.'), ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'For two people. Both charts read side by side, live.')],
+  fits=[('One question', 'one-question/', 'one', '“When will I marry?” answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Marriage along with career, money and the period you are in. A 30 to 45 minute call.'), ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'For two people. Both charts read side by side, live.')],
   quote=3),
  dict(id='job', path='career-astrology-consultation.html', ask='Should I change jobs?', on=[10, 6, 2], title='10th, 6th and 2nd houses', varga='D10', vname='the career chart',
   why='The 10th is your career, the 6th is daily work, and the 2nd is the money it brings.', seo='Career astrology: job change, promotion and timing',
@@ -44,7 +44,7 @@ TOPICS = [
   faq=[('Can astrology tell me which career to choose?', 'It shows what your chart supports: working alone or with people, technical or creative work, service or business. It does not hand you a job title.'),
        ('My birth time is approximate. Does that matter?', 'For career, yes. The career chart changes about every twelve minutes. If your time is rough, I can narrow it from dated events in your life first.'),
        ('Will you tell me to quit?', 'No. I tell you what the chart supports and in which months. What you do with that is your decision.')],
-  fits=[('One question', 'one-question/', 'one', 'One career question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Career along with money, marriage and the period you are in. 30 to 45 minutes live.')],
+  fits=[('One question', 'one-question/', 'one', 'One career question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Career along with money, marriage and the period you are in. A 30 to 45 minute call.')],
   quote=1),
  dict(id='money', path='money/index.html', ask='When does money get easier?', on=[2, 11], title='2nd and 11th houses', varga='D2', vname='the wealth chart',
   why='The 2nd is what you keep. The 11th is what comes in.', seo='Money and finances in your birth chart',
@@ -61,7 +61,7 @@ TOPICS = [
   faq=[('Is this financial advice?', 'No. It is a reading of timing in your chart. Decisions about investing, borrowing or selling are yours, with a qualified adviser if you need one.'),
        ('Will a gemstone fix my finances?', 'No stone is suggested unless your chart supports it, free remedies come first, and nothing is promised from wearing one.'),
        ('Can you see a windfall?', 'I do not predict lottery or betting results. I can show the periods when gains are better supported and the ones that call for care.')],
-  fits=[('One question', 'one-question/', 'one', 'One money question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Money along with career, marriage and the period you are in. 30 to 45 minutes live.')]),
+  fits=[('One question', 'one-question/', 'one', 'One money question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Money along with career, marriage and the period you are in. A 30 to 45 minute call.')]),
  dict(id='abroad', path='moving-abroad/index.html', ask='Will I move abroad?', on=[12, 9, 3], title='12th, 9th and 3rd houses', varga='D4', vname='the chart of where you live',
   why='The 12th is life far from home, the 9th is long journeys, and the 3rd is the move itself.', seo='Moving abroad in your birth chart: will it happen and when',
   desc='Will I move abroad? I read the 12th, 9th and 3rd houses, the KP sub-lord, your dasha and transits, and tell you whether and when a move is supported.',
@@ -77,7 +77,7 @@ TOPICS = [
   faq=[('Can you say if my visa will be approved?', 'I read whether and when your chart supports a move. The visa itself is decided by the authorities, and this is not immigration advice.'),
        ('Does Rahu always mean foreign travel?', 'Rahu shows a pull towards foreign places, but alone it is not enough. The 3rd, 9th and 12th houses and your running period have to agree.'),
        ('I already live abroad. What can a reading add?', 'Whether the chart shows settling or returning, and the periods in which either is more likely.')],
-  fits=[('One question', 'one-question/', 'one', 'One question about moving abroad answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'The move along with career, money and the period you are in. 30 to 45 minutes live.')]),
+  fits=[('One question', 'one-question/', 'one', 'One question about moving abroad answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'The move along with career, money and the period you are in. A 30 to 45 minute call.')]),
  dict(id='children', path='children/index.html', ask='When will we have a child?', on=[5, 2, 11], title='5th, 2nd and 11th houses', varga='D7', vname='the chart of children',
   why='The 5th is children, the 2nd is the family growing, and the 11th is the wish coming true.', seo='Children in your birth chart: timing from Vedic astrology',
   desc='When will we have a child? I read the 5th, 2nd and 11th houses, D7, the KP sub-lord, your dasha and transits in both partners’ charts.',
@@ -93,7 +93,7 @@ TOPICS = [
   faq=[('Do you need both partners’ charts?', 'Yes, the reading is best with both. One chart gives half the picture.'),
        ('Does this replace seeing a doctor?', 'No. It is a reading of timing. Anything medical is for your doctor.'),
        ('What if the chart shows delay?', 'I say so plainly, show which periods are more supportive, and suggest remedies only when they fit the chart. Nothing is guaranteed.')],
-  fits=[('One question', 'one-question/', 'one', 'One question about children answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Children along with the rest of your chart and the period you are in. 30 to 45 minutes live.')]),
+  fits=[('One question', 'one-question/', 'one', 'One question about children answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Children along with the rest of your chart and the period you are in. A 30 to 45 minute call.')]),
  dict(id='home', path='property/index.html', ask='Is it time to buy a home?', on=[4, 11], title='4th and 11th houses', varga='D4', vname='the property chart',
   why='The 4th is home and land. The 11th is the gain.', seo='Buying a home: property timing from your birth chart',
   desc='Is it time to buy a home? I read the 4th and 11th houses, D4, the KP sub-lord, your dasha and transits, and show when buying or selling is supported.',
@@ -109,7 +109,7 @@ TOPICS = [
   faq=[('Can you tell me if one particular flat is right?', 'I read timing from your chart. For the home itself, its centre and its directions, see astro-vastu.'),
        ('Is this legal or financial advice?', 'No. It is a reading of timing. Loans, papers and disputes are for your bank and your lawyer.'),
        ('What if my birth time is not exact?', 'The property chart changes about every thirty minutes, so a rough time can mislead. I can narrow your time from dated life events first.')],
-  fits=[('One question', 'one-question/', 'one', 'One property question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Property along with career, money and the period you are in. 30 to 45 minutes live.')]),
+  fits=[('One question', 'one-question/', 'one', 'One property question answered in writing, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'Property along with career, money and the period you are in. A 30 to 45 minute call.')]),
 ]
 for _t in TOPICS: _t['fits'] = [_t['fits'][0], ('One-topic session', 'one-topic-session/', 'topic', 'This one subject, read live with me.')] + list(_t['fits'][1:])
 HOME_FAQ = [('Do I need my exact birth time?', 'Yes, as close to the minute as you can. It sets your rising sign and every house. If you don’t know it, I can narrow it down from four to six dated events in your life, and I tell you how sure the result is.'),
@@ -126,7 +126,7 @@ def rev_fig(r, cls='rev'):
     return '<figure class="%s"><blockquote>“%s”</blockquote><figcaption><strong>%s</strong>%s. %s.</figcaption></figure>' % (cls, r['text'], r['name'], (', ' + r['role']) if r.get('role') else '', r['reading'])
 
 # ---------------------------------------------------------------- Home
-@page('index.html', 'Shambhavaa: Vedic astrology readings with Arihant Saini', 'Live, one-to-one Vedic and KP astrology with Arihant Saini. Your question is checked five ways in your birth chart, and you get the months it supports, or an honest no.',
+@page('index.html', 'Shambhavaa: Vedic astrology readings with Arihant Saini', 'One-to-one Vedic and KP astrology readings on a call with Arihant Saini. Your question is checked five ways in your birth chart, and you get the months it supports, or an honest no.',
       yantra='home', ld=lambda: [ld(ORG), ld({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Shambhavaa', 'url': SITE}), faq_ld(HOME_FAQ)])
 def home():
     q = [dict(id=t['id'], ask=t['ask'], on=t['on'], title=t['title'], why=t['why'], varga='Then I check %s, %s.' % (t['varga'], t['vname']), url=href(t['path'].replace('index.html', '')), link='How this question is read') for t in TOPICS]
@@ -141,19 +141,19 @@ def home():
     bars = ''.join('<div class="check"><div><h3>%s</h3><p>%s</p></div><div class="bar"><span style="left:%d%%;width:%d%%;%s">%s</span></div><p>%s</p></div>' % (
         a, b, l, w, 'padding-left:0' if w < 10 else '', ('<i style="position:absolute;left:calc(100%% + 10px);color:var(--ink);font-style:normal">%s</i>' % lab) if w < 10 else lab, c) for a, b, l, w, lab, c in checks)
     return ''.join([
-     '<section class="deep hero"><div class="txt"><h1>Ask when.<br>Get the months,<br>or an honest no.</h1><p class="lede">Live, one-to-one Vedic astrology with Arihant Saini. I check your question five ways in your birth chart, and name a month only when all five agree.</p>'
-     '<div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div><p class="fee">Readings from %s. Full reading %s: 30 to 45 minutes live, with a written summary.</p></div><div class="pic">%s</div></section>' % (
+     '<section class="deep hero"><div class="txt"><h1>Your question,<br>answered from<br>your birth chart.</h1><p class="lede">I am Arihant Saini, a Vedic astrologer. Ask me about marriage, career, money or moving abroad. On a one-to-one call I read your birth chart and tell you the months when it can happen. If your chart does not show it, I tell you that honestly.</p>'
+     '<div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div><p class="fee">Readings from %s. Full reading %s: a 30 to 45 minute call, with a written summary.</p></div><div class="pic">%s</div></section>' % (
          btn('Book a reading', 'book/'), ASK, fee('one'), fee('full'), img('reading-a-birth-chart-by-hand', 'A hand drawing a North Indian birth chart on handmade paper, beside a brass lamp and a compass', 1500, 1364, lazy=False)),
      sec('<h2>What is on your mind?</h2><p class="lede" style="margin-top:14px">Your birth chart has twelve houses, and every question lives in a few of them. Pick yours to see where I look.</p>' + picker),
      newtools.sky_section(),
      sec('<h2>Where to start</h2><p class="lede" style="margin-top:14px">Fees are shown for your country.</p>' + tiers()),
      sec('<h2 style="color:var(--ink)">Five checks before I name a month</h2><p class="lede" style="margin-top:14px">The first three decide if it will happen. The last two decide when. Here is how the next ten years narrow down to a few months, using a marriage question as the example.</p><div class="checks">%s</div>' % bars, 'band'),
      sec('<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px"><h2>Readings and fees</h2><p class="small" data-feeline>Fees in US dollars</p></div>'
-         '<div class="grid2" style="margin-top:32px"><div class="feecard stack"><h3 class="rz" style="font-size:28px;font-weight:400">Full reading</h3><p class="big">%s</p><p>30 to 45 minutes live with me on Google Meet or WhatsApp, in English or Hindi.</p>'
+         '<div class="grid2" style="margin-top:32px"><div class="feecard stack"><h3 class="rz" style="font-size:28px;font-weight:400">Full reading</h3><p class="big">%s</p><p>A 30 to 45 minute call with me on Google Meet or WhatsApp, in English or Hindi.</p>'
          '<ul><li>Your whole chart, planet by planet, in plain words</li><li>The period you are in now and what it brings</li><li>Dates for the questions you bring</li><li>Free remedies you can do yourself</li><li>A short written summary to keep</li></ul>'
          '<p><a href="%s">See what the session covers</a></p><p>%s</p></div><div><div class="rows">%s%s%s</div><p class="small" style="margin-top:18px"><span data-pay>Pay by Wise or Remitly. The payment link comes on WhatsApp.</span> <a href="%s">See a sample before you pay</a>.</p></div></div>' % (
              fee('full'), href('vedic-kundli-reading.html'), btn('Book the full reading', 'book/?r=full'),
-             row('One question', 'one-question/', 'one', 'One clear question, answered in writing with its timing.') + row(*('One-topic session', 'one-topic-session/', 'topic', 'One area of your life, read live: marriage, career, money or a move.')), row('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live, for couples and families.'),
+             row('One question', 'one-question/', 'one', 'One clear question, answered in writing with its timing.') + row(*('One-topic session', 'one-topic-session/', 'topic', 'One area of your life, read live: marriage, career, money or a move.')), row('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side on a call, for couples and families.'),
              row('Manifest with your chart', 'manifest/', 'manifest', 'A written plan for one goal: your best months and a 21-day practice. It is guidance, not a promise.'), href('samples/')), id='fees'),
      '<section class="wash"><div class="split"><div class="pic">%s</div><div class="txt">%s</div></div><div class="wrap" style="padding-bottom:var(--gap)"><div class="grid3">%s</div><p style="margin-top:28px"><a href="%s"><strong>Read all reviews</strong></a></p></div></section>' % (
          img('kundli-on-a-wedding-thali', 'Hands with henna resting on a folded birth chart tied with red thread, on a brass plate with marigold petals', 840, 830),
@@ -202,13 +202,13 @@ def book():
       + sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(BOOK_FAQ), 'wash')).replace('Pay by UPI on this page.', 'Pay by UPI on this page.' if core.UPI_ID else 'Send your details on WhatsApp.').replace('<span data-only="IN">Your details go to WhatsApp, and your session starts there.', '<span data-only="IN">Your details go to WhatsApp, and your session starts there.' if core.UPI_ID else '<span data-only="IN">The UPI details come back there, and your session starts.')
 
 # ---------------------------------------------------------------- Readings
-READINGS = [('One question', 'one-question/', 'one', 'One clear question, answered in writing with its timing.'), ('One-topic session', 'one-topic-session/', 'topic', 'One area of your life, read live: marriage, career, money or a move.'), ('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart, the period you are in, and dates for the questions you bring.'),
-            ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live, for couples and families.'), ('Manifest with your chart', 'manifest/', 'manifest', 'A written plan for one goal: your best months and a 21-day practice.'), ('Astro-vastu reading', 'combined/', 'vastu', 'Your home read with your birth chart: the centre, the directions and the planets.'), ('Numerology reading', 'numerology/', 'num', 'Your birth and name numbers read in depth, in writing.'),
+READINGS = [('One question', 'one-question/', 'one', 'One clear question, answered in writing with its timing.'), ('One-topic session', 'one-topic-session/', 'topic', 'One area of your life, read live: marriage, career, money or a move.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'A 30 to 45 minute call: your whole chart, the period you are in, and dates for the questions you bring.'),
+            ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side on a call, for couples and families.'), ('Manifest with your chart', 'manifest/', 'manifest', 'A written plan for one goal: your best months and a 21-day practice.'), ('Astro-vastu reading', 'combined/', 'vastu', 'Your home read with your birth chart: the centre, the directions and the planets.'), ('Numerology reading', 'numerology/', 'num', 'Your birth and name numbers read in depth, in writing.'),
             ('Life Blueprint', 'life-blueprint/', 'blueprint', 'The deepest reading: your whole chart over three live sessions.')]
 def tiers():
     """Three places to start, with the fee for the visitor's country."""
     t = [('Start small', 'One question', 'one', 'One clear question, answered in writing with its timing. The lowest fee here.', 'Ask one question', 'book/?r=one', ''),
-         ('The main reading', 'Full reading', 'full', 'Your whole chart, 30 to 45 minutes live, with a written summary to keep.', 'Book the full reading', 'book/?r=full', ' deep'),
+         ('The main reading', 'Full reading', 'full', 'Your whole chart on a 30 to 45 minute call, with a written summary to keep.', 'Book the full reading', 'book/?r=full', ' deep'),
          ('For two people', 'Marriage matching', 'match', 'Both charts compared in full, well beyond the 36 points.', 'Book matching', 'book/?r=match', '')]
     return ('<div class="tiers">%s</div><p class="small" style="margin-top:18px">The fee shown is the whole fee for the reading. Not ready to pay? <a href="%s">Try a free tool</a> or <a href="%s">read a sample</a> first.</p>' % (
         ''.join('<div class="tier%s"><p class="tag">%s</p><h3>%s</h3><p class="amt">%s</p><p>%s</p><p class="go">%s</p></div>' % (c, tag, n, fee(k), d, btn(lab, u, '' if c else 'dark')) for tag, n, k, d, lab, u, c in t), href('tools/'), href('samples/')))
@@ -237,7 +237,7 @@ def two(a_title, a, b_title, b): return sec('<div class="grid2"><div><h2>%s</h2>
 def others(skip): return sec('<h2>Other readings</h2><div class="rows" style="margin-top:28px">%s</div>' % ''.join(row(*r) for r in READINGS if r[2] != skip), 'band')
 LIVE_FACTS = lambda k, mins: [('Fee', fee(k)), ('Length', mins), ('Where', 'Google Meet or WhatsApp'), ('Language', 'English or Hindi'), ('You keep', 'A short written summary')]
 
-reading_page('vedic-kundli-reading.html', 'The full reading', 'full', 'Full Vedic kundli reading, live', '30 to 45 minutes, live, with Arihant Saini. Your whole birth chart in plain words, the period you are in now, and dates for the questions you bring, with a written summary.',
+reading_page('vedic-kundli-reading.html', 'The full reading', 'full', 'Full Vedic kundli reading on a call', 'A 30 to 45 minute call with Arihant Saini. Your whole birth chart in plain words, the period you are in now, and dates for the questions you bring, with a written summary.',
  '30 to 45 minutes, live, with me. Your whole chart in plain words, the period you are in now, and dates for the questions you bring.', LIVE_FACTS('full', '30 to 45 minutes, live'),
  lambda: [sec('<h2>What the session covers</h2><div style="margin-top:28px">%s</div>' % cards([('Your chart in plain words', 'Each of the nine planets: whether it works for you, how strong it is, and what it gives.'), ('The period you are in', 'Your running planetary period (dasha): what it has brought so far and what comes next.'),
      ('Your questions, with dates', 'A month-by-month view of the next two years. I name a month only when all five checks agree.'), ('The chart for your subject', 'Marriage is read from D9, career from D10, money from D2. Your question gets its own chart.'),
@@ -258,8 +258,8 @@ reading_page('numerology/index.html', 'Numerology reading', 'num', 'Numerology r
   sec('<h2 style="color:var(--ink)">Numbers and the chart</h2><p class="lede" style="margin-top:14px">Numerology reads the date and the name. A birth chart also reads the time and the place, so it can show timing that numbers cannot. If your question is “when”, a chart reading fits better.</p><p style="margin-top:20px"><a href="%s">Try the free name tool</a></p>' % href('tools/namakshara/'), 'band'),
   others('num')],
  [('Do you need my birth time?', 'No. Numerology uses your date of birth and your name as you write it.'), ('Will you tell me to change my name?', 'Only if you ask for a spelling check, and only as a suggestion. Nothing is promised from a change of spelling.'), BOOK_FAQ[0]], book='book/?r=num')
-reading_page('one-topic-session/index.html', 'One-topic session', 'topic', 'One-topic astrology session, live', 'One area of your life read live with Arihant Saini: marriage, career, money, a move abroad, children or property. For clients outside India.',
- 'One area of your life, read live with me: marriage, career, money, a move abroad, children or property.', [('Fee', fee('topic')), ('Length', 'About 30 minutes, live'), ('Where', 'Google Meet or WhatsApp'), ('Language', 'English or Hindi')],
+reading_page('one-topic-session/index.html', 'One-topic session', 'topic', 'One-topic astrology session on a call', 'One area of your life read on a call with Arihant Saini: marriage, career, money, a move abroad, children or property. For clients outside India.',
+ 'One area of your life, read live with me: marriage, career, money, a move abroad, children or property.', [('Fee', fee('topic')), ('Length', 'A call of about 30 minutes'), ('Where', 'Google Meet or WhatsApp'), ('Language', 'English or Hindi')],
  lambda: [two('What you get', ['One subject read in depth: the birth chart, the chart for that subject, the KP sub-lord, your period and the transits.', 'The months your chart supports, or a plain no with the reason.', 'Time for your follow-up questions on that subject.', 'A remedy only when it fits your chart, starting with free ones.'],
               'How it differs', ['One question is answered in writing. This session is live.', 'The full reading covers your whole chart. This session stays on one subject.', 'If your question spreads across several areas, the full reading fits better, and I tell you before you pay.']),
   others('topic')],
@@ -272,8 +272,8 @@ reading_page('one-question/index.html', 'One question', 'one', 'Ask one astrolog
   quote(REVIEWS[2]['short'], REVIEWS[2]['name'], REVIEWS[2]['reading'] + '.'), others('one')],
  [('What counts as one question?', 'One decision or one event. If your question has several parts, I tell you before you pay whether it fits here or needs the full reading.'), BOOK_FAQ[1], BOOK_FAQ[0]], book='book/?r=one')
 
-reading_page('kundli-matching-consultation.html', 'Marriage matching', 'match', 'Kundli matching for marriage: two charts read live', 'Marriage matching with Arihant Saini: both birth charts read side by side, live. Guna score, Manglik check, the 7th house and D9 of each person, and the periods ahead.',
- 'Two birth charts read side by side, live, for couples and families.', LIVE_FACTS('match', 'Live session'),
+reading_page('kundli-matching-consultation.html', 'Marriage matching', 'match', 'Kundli matching for marriage: two charts read live', 'Marriage matching with Arihant Saini: both birth charts read side by side on a call. Guna score, Manglik check, the 7th house and D9 of each person, and the periods ahead.',
+ 'Two birth charts read side by side on a call, for couples and families.', LIVE_FACTS('match', 'Live session'),
  lambda: [sec('<h2>What is read</h2><div style="margin-top:28px">%s</div>' % cards([('The guna score', 'The traditional 36-point match of the two Moon stars. It is where matching starts, not where it ends.'), ('Manglik, checked properly', 'Mars is read in both charts, with the placements that cancel or soften it.'),
      ('The 7th house of each', 'What each chart promises about marriage and the kind of partner it describes.'), ('D9 of each', 'The marriage chart of both people, which shows how the promise holds over time.'),
      ('The periods ahead', 'The planetary periods both of you are running, and where they help or strain each other.'), ('Timing', 'The months both charts support for the marriage, when you ask for them.')])),
@@ -383,7 +383,7 @@ def about():
             '<p>A month is named only when all five agree. When they do not, you hear “not yet” or “no”, with the reason.</p><p><a href="%s">See the five checks on a marriage question</a></p></div><div><h3>What you will never hear from me</h3>%s</div></div>' % (
                 href('marriage-astrology-consultation.html'), lines(['A date your chart does not support.', 'Fear, to sell you a gemstone. Free remedies come first.', 'Anything about death or how long someone will live.', 'Advice to skip your doctor or your lawyer.'])))
       + sec('<h2 style="color:var(--ink)">What Shambhavaa is</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in [
-          ('One astrologer', 'I do every reading myself, live or in writing. No team, no call centre.'), ('Online, worldwide', 'Readings are on Google Meet or WhatsApp, in English or Hindi, with fees shown in your own currency.'),
+          ('One astrologer', 'I do every reading myself, on a call or in writing. No team, no call centre.'), ('Online, worldwide', 'Readings are on Google Meet or WhatsApp, in English or Hindi, with fees shown in your own currency.'),
           ('Remedies, kept honest', 'Mantra, habit and charity come first. They are traditional practices, not guaranteed cures.')]), 'band')
       + methods()
       + sec('<div class="grid2"><div class="stack"><h2>Training</h2><p>I completed the Kundli Mastery Course with Astro Arun Pandit and Occult Gurukul. I also work with the KP system and with the classical texts.</p><p class="small">A certificate shows training. It is not proof that any prediction will come true, and I do not present it as one.</p></div>'
@@ -491,7 +491,7 @@ policy('privacy-policy.html', 'Privacy policy', 'What this site collects, what i
  '<h2>Reviews</h2><p>A review is published only with your agreement, under the name you choose. Birth details are never published.</p>'
  '<h2>Deleting your details</h2><p>To have your messages and birth details deleted, ask me on WhatsApp at +91 90579 18251.</p><h2>Children</h2><p>Shambhavaa is for adults, 18 or older.</p>')
 policy('terms-and-conditions.html', 'Terms and conditions', 'The terms on which Shambhavaa readings are given.', 'Terms',
- '<h2>The service</h2><p>Shambhavaa offers astrology readings by Arihant Saini, live or in writing. A reading is guidance based on Vedic and KP astrology. It is not medical, legal, financial or psychological advice, and no outcome is guaranteed.</p>'
+ '<h2>The service</h2><p>Shambhavaa offers astrology readings by Arihant Saini, on a call or in writing. A reading is guidance based on Vedic and KP astrology. It is not medical, legal, financial or psychological advice, and no outcome is guaranteed.</p>'
  '<h2>Who can book</h2><p>You must be 18 or older. You may ask about yourself, or about another adult with that person’s consent.</p>'
  '<h2>Fees and payment</h2><p>Fees are shown on this site in your currency. Payment is made before the reading: by UPI on the booking page in India, and by a Wise or Remitly link from other countries. Fees are not refunded; see the refunds page.</p>'
  '<h2>Your details</h2><p>You are responsible for the accuracy of the birth details you send. A reading can only be as accurate as the birth time it is based on.</p>'
@@ -541,7 +541,7 @@ if __name__ == '__main__':
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
     extra = {'sitemap.xml': sitemap, 'robots.txt': 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /worklanceo/admin\n\nSitemap: %ssitemap.xml\nSitemap: %sworklanceo/sitemap.xml\n' % (SITE, SITE), 'ads.txt': 'google.com, %s, DIRECT, f08c47fec0942fa0\n' % ADSENSE.replace('ca-', ''),
              'reviews.json': json.dumps(REVIEWS, ensure_ascii=False, indent=1), '.nojekyll': '',
-             'llms.txt': '# Shambhavaa\n\n> Live, one-to-one Vedic and KP astrology readings with Arihant Saini. Fees are shown by country. Booking is on WhatsApp: +91 90579 18251.\n\n' + ''.join('- [%s](%s): %s\n' % (p['title'], canon(p['path']), p['desc']) for p in PAGES if not p.get('noindex'))}
+             'llms.txt': '# Shambhavaa\n\n> One-to-one Vedic and KP astrology readings on a call with Arihant Saini. Fees are shown by country. Booking is on WhatsApp: +91 90579 18251.\n\n' + ''.join('- [%s](%s): %s\n' % (p['title'], canon(p['path']), p['desc']) for p in PAGES if not p.get('noindex'))}
     for src, to in MOVED.items(): extra[src] = stub(src, to)
     for f in PAYROLL: extra[f] = away(SITE + 'payroll/' + f.replace('/index.html', '').replace('.html', ''))
     extra['post.html'] = old_post()

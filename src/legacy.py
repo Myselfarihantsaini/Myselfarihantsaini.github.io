@@ -96,8 +96,8 @@ GROUPS = [('Planets in the houses', ['venus-in-all-12-houses', 'venus-in-1st-hou
           ('Marriage', ['kundli-matching-before-marriage-36-gunas-manglik-dosha'])]
 def fits_for(slug):
     if re.search(r'marriage|matching|relationship|8th|venus-in-1st|venus-in-all|nadi-dosha', slug): return [('When will I marry?', 'marriage-astrology-consultation.html', 'one', 'The marriage question read in your own chart, with the months it supports.'), ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live.')]
-    if re.search(r'career|10th|sun-', slug): return [('Should I change jobs?', 'career-astrology-consultation.html', 'one', 'The career question read in your own chart, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart and the period you are in.')]
-    return [('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart, the period you are in, and dates for your questions.'), ('Year ahead 2027', 'dasha-transit-reading.html', 'year', 'Your periods and the transits of 2027, month by month.')]
+    if re.search(r'career|10th|sun-', slug): return [('Should I change jobs?', 'career-astrology-consultation.html', 'one', 'The career question read in your own chart, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', 'A 30 to 45 minute call: your whole chart and the period you are in.')]
+    return [('Full reading', 'vedic-kundli-reading.html', 'full', 'A 30 to 45 minute call: your whole chart, the period you are in, and dates for your questions.'), ('Year ahead 2027', 'dasha-transit-reading.html', 'year', 'Your periods and the transits of 2027, month by month.')]
 
 POSTS, GUIDES = {}, {}
 def load():
