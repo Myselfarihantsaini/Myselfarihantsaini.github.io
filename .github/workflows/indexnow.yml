@@ -1,0 +1,22 @@
+name: Tell search engines about changes (IndexNow)
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the site to publish
+        run: sleep 150
+      - name: Send the sitemap addresses to IndexNow
+        run: |
+          curl -fsS https://shambhavaa.com/sitemap.xml -o sitemap.xml
+          python3 - <<'PY'
+          import re, json, urllib.request
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml').read())
+          body = json.dumps({'host': 'shambhavaa.com', 'key': '90b17837b702935c7c273efb018646ef', 'keyLocation': 'https://shambhavaa.com/90b17837b702935c7c273efb018646ef.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          print(urllib.request.urlopen(req).status, len(urls), 'addresses sent')
+          PY
