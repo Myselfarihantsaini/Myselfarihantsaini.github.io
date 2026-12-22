@@ -76,6 +76,7 @@ def clean(html_, base):
     c = Clean(base); c.feed(html_); c.close()
     out = ''.join(c.out)
     out = re.sub(r'<(p|li|h2|h3|section[^>]*)>\s*</(p|li|h2|h3|section)>', '', out)
+    out = out.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
     return out, c.h2, c.faq
 
 def when(s):
@@ -94,7 +95,7 @@ GROUPS = [('Planets in the houses', ['venus-in-all-12-houses', 'venus-in-1st-hou
           ('Saturn, Rahu and the mind', ['why-saturn-creates-emotional-isolation', 'why-rahu-makes-you-obsessive']),
           ('Marriage', ['kundli-matching-before-marriage-36-gunas-manglik-dosha'])]
 def fits_for(slug):
-    if re.search(r'marriage|matching|relationship|8th|venus-in-1st|venus-in-all', slug): return [('When will I marry?', 'marriage-astrology-consultation.html', 'one', 'The marriage question read in your own chart, with the months it supports.'), ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live.')]
+    if re.search(r'marriage|matching|relationship|8th|venus-in-1st|venus-in-all|nadi-dosha', slug): return [('When will I marry?', 'marriage-astrology-consultation.html', 'one', 'The marriage question read in your own chart, with the months it supports.'), ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live.')]
     if re.search(r'career|10th|sun-', slug): return [('Should I change jobs?', 'career-astrology-consultation.html', 'one', 'The career question read in your own chart, with its timing.'), ('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart and the period you are in.')]
     return [('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart, the period you are in, and dates for your questions.'), ('Year ahead 2027', 'dasha-transit-reading.html', 'year', 'Your periods and the transits of 2027, month by month.')]
 
@@ -120,6 +121,15 @@ def load():
             h1=html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S).group(1)).strip()),
             desc=html.unescape(re.search(r'name="description" content="(.*?)"', s).group(1)), words=len(re.sub(r'<[^>]+>', ' ', body).split()))
 load()
+import posts_new
+for _n in posts_new.NEW:   # articles written for the new site
+    _d = when(_n['date'])
+    POSTS[_n['slug']] = dict(slug=_n['slug'], path='posts/%s.html' % _n['slug'], raw=_n['body'], pub=_d, mod=_d, title=_n['title'], h1=_n['title'], desc=_n['desc'], badge=_n['badge'], words=len(re.sub(r'<[^>]+>', ' ', _n['body']).split()))
+    if _n.get('focus'): FOCUS[_n['slug']] = _n['focus']
+GROUPS[:0] = [('The basics', ['moon-sign-vs-sun-sign-vedic-astrology', '27-nakshatras-list-lords-padas'])]
+for _g, _add in (('Periods and timing', ['vimshottari-dasha-how-periods-are-calculated']), ('Saturn, Rahu and the mind', ['sade-sati-phases-dates-meaning', 'saturn-in-aries-2027-dates-by-moon-sign']), ('Marriage', ['nadi-dosha-bhakoot-dosha-cancellation'])):
+    [g for g in GROUPS if g[0] == _g][0][1][:0] = _add
+GROUPS.append(('Remedies', ['gemstones-by-rising-sign-lagna']))
 
 def aside(h2, extra=''):
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, e(t)) for i, t in h2)

@@ -512,7 +512,17 @@ def notfound(): return phead('This page is not here', 'It may have moved. These 
 
 # ---------------------------------------------------------------- Old addresses that now point somewhere else
 MOVED = {'consultation-process.html': 'book/', 'remedies-consultation.html': 'vedic-kundli-reading.html', 'nakshatra-reading.html': 'vedic-kundli-reading.html', 'rahu-ketu-kaal-sarpa-consultation.html': 'vedic-kundli-reading.html',
-         'vastu-consultation.html': 'combined/', 'vastu/index.html': 'combined/', 'tarot-reading-consultation.html': 'astrology/', 'fusion-os.html': 'tools/janma-finder/'}
+         'vastu-consultation.html': 'combined/', 'vastu/index.html': 'combined/', 'tarot-reading-consultation.html': 'astrology/', 'fusion-os.html': 'tools/janma-finder/',
+         'cookie-policy.html': 'privacy-policy.html', 'tools/compatibility/index.html': 'tools/kundli-matching/', 'tools/third-chart/index.html': 'tools/'}
+# Addresses Google still asks for. OrdinHR pages now live under /payroll/; old article links used post.html?id=slug.
+PAYROLL = ['services/index.html', 'services/payroll-management.html', 'services/labour-compliance.html', 'services/hr-operations.html', 'industries.html', 'products.html', 'solutions.html', 'terms-of-use.html']
+def away(url):
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><meta name="robots" content="noindex"></head><body><p>This page has moved. <a href="%s">Go to the new page</a>.</p></body></html>\n' % (url, url, url)
+def old_post():
+    slugs = sorted(legacy.POSTS)
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>This article has moved | Shambhavaa</title><link rel="canonical" href="%sarticles.html"><meta name="robots" content="noindex">'
+            '<script>(function(){var k=%s,m=/[?&]id=([a-z0-9-]+)/.exec(location.search),t=m&&k.indexOf(m[1])>=0?"posts/"+m[1]+".html":"articles.html";location.replace(t)})()</script>'
+            '<noscript><meta http-equiv="refresh" content="0; url=articles.html"></noscript></head><body><p>This article has moved. <a href="articles.html">See all articles</a>.</p></body></html>\n' % (SITE, json.dumps(slugs)))
 def stub(src, to):
     core.CUR = src; u = href(to)
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>This page has moved | Shambhavaa</title><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><meta name="robots" content="noindex"></head><body><p>This page has moved. <a href="%s">Go to the new page</a>.</p></body></html>\n' % (canon(to + ('index.html' if to.endswith('/') else '')), u, u)
@@ -533,6 +543,8 @@ if __name__ == '__main__':
              'reviews.json': json.dumps(REVIEWS, ensure_ascii=False, indent=1), '.nojekyll': '',
              'llms.txt': '# Shambhavaa\n\n> Live, one-to-one Vedic and KP astrology readings with Arihant Saini. Fees are shown by country. Booking is on WhatsApp: +91 90579 18251.\n\n' + ''.join('- [%s](%s): %s\n' % (p['title'], canon(p['path']), p['desc']) for p in PAGES if not p.get('noindex'))}
     for src, to in MOVED.items(): extra[src] = stub(src, to)
+    for f in PAYROLL: extra[f] = away(SITE + 'payroll/' + f.replace('/index.html', '').replace('.html', ''))
+    extra['post.html'] = old_post()
     extra.update(toolpages.files()); extra.update(newtools.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)
