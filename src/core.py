@@ -139,6 +139,7 @@ MENU_TOOLS = []   # (name, address, note) for every free tool; build.py fills th
 def menu():
     """The main menu: five heads, each with its own links under it."""
     return [('Readings', 'astrology/', [('One question', 'one-question/'), ('Full reading', 'vedic-kundli-reading.html'), ('Marriage matching', 'kundli-matching-consultation.html'), ('Manifest with your chart', 'manifest/'),
+                                        ('One-topic session', 'one-topic-session/', 'XX'), ('Life Blueprint', 'life-blueprint/', 'XX'),
                                         ('Astro-vastu reading', 'combined/'), ('Numerology reading', 'numerology/'), ('Written reports', 'reports/'), ('Birth time rectification', 'birth-time-rectification/'), ('All readings and fees', 'astrology/')]),
             ('Your question', '#picker', dict(FOOT)['Questions']),
             ('Free tools', 'tools/', [(n, u) for n, u, _ in MENU_TOOLS] + [('All free tools', 'tools/')]),
@@ -169,10 +170,10 @@ def render(p):
              '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % href('fonts/rozha-one-latin-400-normal.woff2'),
              '<link rel="stylesheet" href="%s">' % href('css/site.css')] + list(p.get('ld', lambda: [])())
     here = p['path'].replace('index.html', '')
-    def link(n, u, cls=''):
+    def link(n, u, cls='', only=''):   # only='XX': shown to visitors outside India
         ext = u.startswith('http'); u2 = (href('') + u) if u.startswith('#') else href(u)
-        return '<a%s href="%s"%s%s>%s</a>' % (cls, u2, ' rel="noopener"' if ext else '', ' aria-current="page"' if u == here else '', n)
-    nav = '<button class="nav-x" type="button">Close</button>' + ''.join('<div class="grp">%s<div class="sub">%s</div></div>' % (link(n, u, ' class="top"'), ''.join(link(sn, su) for sn, su in subs)) for n, u, subs in menu())
+        return '<a%s href="%s"%s%s%s>%s</a>' % (cls, u2, ' rel="noopener"' if ext else '', ' aria-current="page"' if u == here else '', ' data-only="%s"' % only if only else '', n)
+    nav = '<button class="nav-x" type="button">Close</button>' + ''.join('<div class="grp">%s<div class="sub">%s</div></div>' % (link(n, u, ' class="top"'), ''.join(link(*x[:2], only=(x[2] if len(x) > 2 else '')) for x in subs)) for n, u, subs in menu())
     foot = ''.join('<div><h3>%s</h3><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (href(u), n) for n, u in items)) for h, items in FOOT)
     cta = '' if p.get('nocta') else ('<section class="sec band cta"><div class="wrap"><div><h2>Bring one question.<br>Leave with an answer.</h2>%s</div>'
           '<img src="%s" alt="" width="150" height="136" loading="lazy"></div></section>') % (btn('Book a reading', 'book/', 'dark'), href('img/mark-dark.png'))
