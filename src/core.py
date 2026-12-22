@@ -10,21 +10,25 @@ SITE = 'https://shambhavaa.com/'
 WA_NUM = '919057918251'
 WA = 'https://wa.me/' + WA_NUM
 ADSENSE = 'ca-pub-9194178610009666'
-UPI_ID = os.environ.get('UPI_ID', 'myselfarihantsaini-3@oksbi')   # set UPI_ID='' to build without the payment step
+UPI_ID = os.environ.get('UPI_ID', '')   # the UPI step on the booking page stays off until Arihant confirms the ID; build with UPI_ID=<id> to switch it on
 UPI_NAME = 'Arihant Saini'
 LIVE = SITE  # pages that already exist on the live site and are kept as they are
 
 # Fees. India figures and the rupee anchors for other countries are Arihant's (rules, section 7).
 FEES = {
  'IN': dict(s='₹', name='India', money='rupees', one='499', topic='', full='1,499', match='3,100', manifest='1,100', blueprint='', classes='5,551', rep='799', repv='899', replk='999'),
- 'US': dict(s='$', name='the United States', money='US dollars', one='21', topic='59', full='119', match='199', manifest='55', blueprint='379', classes='59', rep='29', repv='33', replk='35'),
- 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='17', topic='47', full='95', match='155', manifest='45', blueprint='295', classes='45', rep='23', repv='25', replk='27'),
- 'EU': dict(s='€', name='Europe', money='euros', one='19', topic='55', full='109', match='185', manifest='49', blueprint='349', classes='55', rep='27', repv='31', replk='33'),
- 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', topic='89', full='185', match='299', manifest='85', blueprint='585', classes='89', rep='45', repv='49', replk='55'),
- 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='29', topic='85', full='169', match='285', manifest='79', blueprint='545', classes='85', rep='39', repv='47', replk='49'),
+ 'US': dict(s='$', name='the United States', money='US dollars', one='21', topic='59', full='119', match='229', manifest='55', blueprint='351', classes='59', rep='29', repv='33', replk='35'),
+ 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='17', topic='47', full='95', match='179', manifest='45', blueprint='279', classes='45', rep='23', repv='25', replk='27'),
+ 'EU': dict(s='€', name='Europe', money='euros', one='19', topic='55', full='109', match='215', manifest='49', blueprint='329', classes='55', rep='27', repv='31', replk='33'),
+ 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', topic='89', full='185', match='355', manifest='85', blueprint='549', classes='89', rep='45', repv='49', replk='55'),
+ 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='29', topic='85', full='169', match='329', manifest='79', blueprint='499', classes='85', rep='39', repv='47', replk='49'),
 }
 # rep = written reports (transit, love, career, finance); repv = varshphal; replk = Lal Kitab. 'year' and 'reports' show the same fee as rep.
 for _f in FEES.values(): _f['year'] = _f['reports'] = _f['rep']
+for _f in FEES.values(): _f['vastu'] = _f['full']   # the astro-vastu reading costs the same as the full reading
+for _k, _v in (('IN', '999'), ('US', '49'), ('GB', '39'), ('EU', '45'), ('AU', '75'), ('CA', '69')): FEES[_k]['num'] = _v   # numerology reading
+for _k, _r in (('IN', 1), ('US', 93), ('GB', 119), ('EU', 100), ('AU', 60), ('CA', 65)): FEES[_k]['inr'] = _r   # rupees per unit, for 'about' figures only
+COURSE_INR = '3,500'   # Learn Astrology course: the same rupee fee in every country
 FEES['XX'] = dict(FEES['US'], name='your country')
 
 CUR = ''   # path of the page being written, e.g. 'book/index.html'
@@ -75,7 +79,7 @@ def faq_ld(items):
 def quote(text, who, what):
     return '<section class="sec wash"><div class="wrap"><figure class="quote"><blockquote>“%s”</blockquote><figcaption><strong>%s</strong>. %s</figcaption></figure></div></section>' % (text, who, what)
 def row(name, url, key, desc, ask='Ask on WhatsApp'):
-    only = ' data-only="XX"' if key == 'topic' else ''   # offered outside India only
+    only = ' data-only="XX"' if key in ('topic', 'blueprint') else ''   # offered outside India only
     return '<div class="row"%s><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div class="price">%s</div></div>' % (only, href(url), name, desc, fee(key, ask))
 def btn(label, url, cls=''): return '<a class="btn %s" href="%s">%s</a>' % (cls, href(url), label)
 def img(name, alt, w, h, lazy=True, small=True):
@@ -122,11 +126,11 @@ def yantras(kind):
         if name: out += '<img class="%s" src="%s" alt="" width="110" height="110" loading="lazy">' % (cls, href('img/yantra-%s.svg' % name))
     return '<div class="yantras" aria-hidden="true">%s</div>' % out
 
-NAV = [('Readings', 'astrology/'), ('Reviews', 'reviews/'), ('About', 'about.html'), ('Samples', 'samples/'), ('Free tools', 'tools/'), ('Articles', 'articles.html')]
+NAV = [('Readings', 'astrology/'), ('Learn astrology', 'classes/'), ('Tools', 'tools/'), ('Samples', 'samples/'), ('Reviews', 'reviews/'), ('Articles', 'articles.html'), ('About', 'about.html')]
 FOOT = [
  ('Readings', [('One question', 'one-question/'), ('Full reading', 'vedic-kundli-reading.html'), ('Marriage matching', 'kundli-matching-consultation.html'), ('Manifest with your chart', 'manifest/'), ('Birth time rectification', 'birth-time-rectification/'), ('Year ahead 2027', 'dasha-transit-reading.html')]),
  ('Questions', [('When will I marry?', 'marriage-astrology-consultation.html'), ('Should I change jobs?', 'career-astrology-consultation.html'), ('When does money get easier?', 'money/'), ('Will I move abroad?', 'moving-abroad/'), ('When will we have a child?', 'children/'), ('Is it time to buy a home?', 'property/')]),
- ('Shambhavaa', [('About Arihant Saini', 'about.html'), ('Reviews', 'reviews/'), ('Sample files', 'samples/'), ('Written reports', 'reports/'), ('Free tools', 'tools/'), ('Articles and guides', 'articles.html'), ('Classes', 'classes/'), ('Astro-vastu', 'combined/'), ('Gemstones and rudraksha', 'gems/'), ('Questions and answers', 'faq.html'), ('Contact', 'contact.html')]),
+ ('Shambhavaa', [('About Arihant Saini', 'about.html'), ('Reviews', 'reviews/'), ('Sample files', 'samples/'), ('Written reports', 'reports/'), ('Free tools', 'tools/'), ('Articles and guides', 'articles.html'), ('Learn astrology', 'classes/'), ('Astro-vastu', 'combined/'), ('Numerology', 'numerology/'), ('Gemstones', 'gems/'), ('Rudraksha', 'rudraksha/'), ('Questions and answers', 'faq.html'), ('Contact', 'contact.html')]),
  ('Policies', [('Privacy', 'privacy-policy.html'), ('Terms', 'terms-and-conditions.html'), ('Refunds and cancellation', 'refund-cancellation-policy.html'), ('Disclaimer', 'disclaimer.html'), ('Editorial policy', 'editorial-policy.html')]),
 ]
 CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
@@ -162,7 +166,7 @@ def render(p):
       '<nav class="nav" id="nav" aria-label="Main">%s</nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>%s</div></header>\n'
       % (href(''), href('img/mark-light.png'), nav, btn('Book<span class="x"> a reading</span>', 'book/'))
       + yantras(p.get('yantra')) + '\n<main id="main">\n' + body + '\n</main>\n' + cta +
-      '\n<footer class="ftr"><div class="wrap">%s<p class="legal dots"><a href="%s">WhatsApp +91 90579 18251</a><a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads @myself_arihant</a><a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads @shambhavaa._</a><a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a><a href="https://shambhavaa.blog" rel="noopener">Blog</a></p><p class="legal" style="border:0;padding-top:0;margin-top:12px">'
+      '\n<footer class="ftr"><div class="wrap">%s<p class="legal dots"><a href="%s">WhatsApp +91 90579 18251</a><a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads @myself_arihant</a><a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads @shambhavaa._</a><a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a><a href="https://astroseeker.substack.com" rel="noopener">Substack</a><a href="https://shambhavaa.blog" rel="noopener">Blog</a></p><p class="legal" style="border:0;padding-top:0;margin-top:12px">'
       '© 2026 Shambhavaa by Arihant Saini. For adults. Guidance only, not medical, legal or financial advice. नमः शम्भवाय च</p></div></footer>\n'
       '<script src="%s" defer></script>\n%s</body>\n</html>\n' % (foot, WA, href('js/site.js'), HOT if (PREVIEW and '<form' in body) else ''))
 
@@ -178,7 +182,7 @@ def write_all(extra_files):
         os.makedirs(os.path.join(OUT, 'samples'), exist_ok=True)
         for f in os.listdir(os.path.join(A, 'pdf')): shutil.copy(os.path.join(A, 'pdf', f), os.path.join(OUT, 'samples', f))
     shutil.copy(os.path.join(ROOT, 'src', 'site.css'), os.path.join(OUT, 'css', 'site.css'))
-    js = open(os.path.join(ROOT, 'src', 'site.js'), encoding='utf-8').read().replace('/*FEES*/{}', json.dumps(FEES, ensure_ascii=False)).replace('/*PAY*/{}', json.dumps(dict(upi=UPI_ID, name=UPI_NAME)))
+    js = open(os.path.join(ROOT, 'src', 'site.js'), encoding='utf-8').read().replace('/*FEES*/{}', json.dumps(FEES, ensure_ascii=False)).replace('/*PAY*/{}', json.dumps(dict(upi=UPI_ID, name=UPI_NAME, course=COURSE_INR)))
     if UPI_ID:
         import segno
         from urllib.parse import quote as q

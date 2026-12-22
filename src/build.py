@@ -142,9 +142,11 @@ def home():
         a, b, l, w, 'padding-left:0' if w < 10 else '', ('<i style="position:absolute;left:calc(100%% + 10px);color:var(--ink);font-style:normal">%s</i>' % lab) if w < 10 else lab, c) for a, b, l, w, lab, c in checks)
     return ''.join([
      '<section class="deep hero"><div class="txt"><h1>Ask when.<br>Get the months,<br>or an honest no.</h1><p class="lede">Live, one-to-one Vedic astrology with Arihant Saini. I check your question five ways in your birth chart, and name a month only when all five agree.</p>'
-     '<div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div><p class="fee">Full reading %s. 30 to 45 minutes live, plus a written summary.</p></div><div class="pic">%s</div></section>' % (
-         btn('Book a reading', 'book/'), ASK, fee('full'), img('reading-a-birth-chart-by-hand', 'A hand drawing a North Indian birth chart on handmade paper, beside a brass lamp and a compass', 1500, 1364, lazy=False)),
+     '<div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div><p class="fee">Readings from %s. Full reading %s: 30 to 45 minutes live, with a written summary.</p></div><div class="pic">%s</div></section>' % (
+         btn('Book a reading', 'book/'), ASK, fee('one'), fee('full'), img('reading-a-birth-chart-by-hand', 'A hand drawing a North Indian birth chart on handmade paper, beside a brass lamp and a compass', 1500, 1364, lazy=False)),
      sec('<h2>What is on your mind?</h2><p class="lede" style="margin-top:14px">Your birth chart has twelve houses, and every question lives in a few of them. Pick yours to see where I look.</p>' + picker),
+     newtools.sky_section(),
+     sec('<h2>Where to start</h2><p class="lede" style="margin-top:14px">Fees are shown for your country.</p>' + tiers()),
      sec('<h2 style="color:var(--ink)">Five checks before I name a month</h2><p class="lede" style="margin-top:14px">The first three decide if it will happen. The last two decide when. Here is how the next ten years narrow down to a few months, using a marriage question as the example.</p><div class="checks">%s</div>' % bars, 'band'),
      sec('<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px"><h2>Readings and fees</h2><p class="small" data-feeline>Fees in US dollars</p></div>'
          '<div class="grid2" style="margin-top:32px"><div class="feecard stack"><h3 class="rz" style="font-size:28px;font-weight:400">Full reading</h3><p class="big">%s</p><p>30 to 45 minutes live with me on Google Meet or WhatsApp, in English or Hindi.</p>'
@@ -162,7 +164,8 @@ def home():
              href('about.html'), lines(['A date your chart does not support.', 'Fear, to sell you a gemstone. Free remedies come first.', 'Anything about death or how long someone will live.', 'Advice to skip your doctor or your lawyer.']))),
      '<section class="deep"><div class="split"><div class="txt stack"><h2>Also at Shambhavaa</h2>%s</div><div class="pic">%s</div></div></section>' % (
          lines(['<a href="%s"><strong>Astro-vastu</strong></a><br>The centre and directions of your home, read together with your chart.' % href('combined/'), '<a href="%s"><strong>Gemstones and rudraksha</strong></a><br>Suggested only when your chart supports the stone.' % href('gems/'),
-                '<a href="%s"><strong>Free kundli tools</strong></a><br>Look at your own chart in five minutes before you book.' % href('tools/'), '<a href="%s"><strong>Classes</strong></a><br>Learn to read a chart yourself: twelve classes from January 2027.' % href('classes/')]),
+                '<a href="%s"><strong>Free tools</strong></a><br>Kundli, kundli matching, Moon sign, Sade Sati and more, free in your browser.' % href('tools/'), '<a href="%s"><strong>Learn astrology</strong></a><br>The basics of Vedic astrology, taught live from January 2027.' % href('classes/'),
+                '<a href="%s"><strong>Numerology</strong></a><br>Your birth and name numbers, read in writing.' % href('numerology/')]),
          img('rudraksha-mala-and-lamp', 'A rudraksha mala beside a small oil lamp on dark cloth', 548, 540, small=False)),
      sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(HOME_FAQ))])
 
@@ -170,7 +173,7 @@ def home():
 H3 = 'style="font-size:24px;font-family:var(--tx);font-weight:700;color:var(--ink);margin:36px 0 14px"'
 @page('book/index.html', 'Book a reading with Arihant Saini', 'Add your birth details and pay: by UPI in India, or by Wise or Remitly from other countries. Your details reach me on WhatsApp, where your session starts.', yantra='book', nocta=True)
 def book():
-    opt = lambda k, n: '<label%s><input type="radio" name="r" id="f-r-%s" value="%s"%s> %s <span class="price">%s</span></label>' % (' data-only="XX"' if k == 'topic' else '', k, k, ' checked' if k == 'full' else '', n, fee(k))
+    opt = lambda k, n: '<label%s><input type="radio" name="r" id="f-r-%s" value="%s"%s> %s <span class="price">%s</span></label>' % (' data-only="XX"' if k in ('topic', 'blueprint') else '', k, k, ' checked' if k == 'full' else '', n, fee(k))
     f = lambda n, l, t='text', x='': '<div class="field"><label for="f-%s">%s</label><input id="f-%s" name="%s" type="%s" maxlength="120" autocomplete="off"%s></div>' % (n, l, n, n, t, x)
     if core.UPI_ID:
         pay = ('<div data-only="IN"><div class="pay"><div><img id="p-qr" data-qr="%s" alt="UPI code for this fee" width="220" height="220"></div><div class="stack"><p><strong>Scan with any UPI app</strong><br>Google Pay, PhonePe, Paytm or your bank’s app. The amount is already filled in.</p>'
@@ -185,7 +188,7 @@ def book():
                '<div class="acts" style="margin-top:24px"><button type="button" class="btn dark" data-via="Wise">Pay with Wise</button><button type="button" class="btn dark" data-via="Remitly">Pay with Remitly</button></div></div>')
     return ('<div class="wrap" style="padding-top:clamp(40px,5vw,72px);padding-bottom:var(--gap)"><h1 style="color:var(--key)">Book a reading</h1><p class="lede" style="margin:14px 0 28px">Three short steps. There are no fixed slots: your time is agreed with me on WhatsApp, in your own time zone.</p>'
       '<ol class="steps" id="b-steps"><li aria-current="step">Your details</li><li>Payment</li><li>WhatsApp</li></ol>'
-      '<form id="book" class="booking" novalidate><div><div id="b-step1"><h2 style="font-size:24px;font-family:var(--tx);font-weight:700;color:var(--ink);margin:0 0 14px">Which reading?</h2><div class="opts">%s%s%s%s%s</div><p class="small" id="b-match" hidden style="margin-top:10px">For matching, send your partner’s birth details on WhatsApp in the last step.</p>'
+      '<form id="book" class="booking" novalidate><div><div id="b-step1"><h2 style="font-size:24px;font-family:var(--tx);font-weight:700;color:var(--ink);margin:0 0 14px">Which reading?</h2><div class="opts">%s%s%s%s%s%s%s%s</div><p class="small" id="b-match" hidden style="margin-top:10px">For matching, send your partner’s birth details on WhatsApp in the last step.</p>'
       '<h2 style="font-size:24px;font-family:var(--tx);font-weight:700;color:var(--ink);margin:36px 0 14px">Your birth details</h2><div class="fields">%s%s%s%s<div data-only="XX">%s</div></div><p class="tick field"><input type="checkbox" id="f-notime" name="notime"><label for="f-notime" style="margin:0;font-weight:500">I don’t know my exact birth time</label></p>'
       '<p class="tick"><input type="checkbox" id="f-adult" name="adult"><label for="f-adult" style="margin:0;font-weight:500">I am 18 or older</label></p><p class="err" id="b-err" tabindex="-1" role="alert"></p>'
       '<button class="btn dark" type="submit">%s</button></div>'
@@ -194,19 +197,30 @@ def book():
       '<p style="margin-top:24px"><button type="button" class="mini" id="p-back">Change my details</button></p></div></div>'
       '<aside class="side"><p id="b-name" style="font-weight:700">Full reading</p><p class="big" id="b-fee">%s</p><p class="small" style="color:inherit">Live readings are on Google Meet or WhatsApp, at a time that suits you. Written answers come on WhatsApp.</p><hr>'
       '<ol><li>Add your birth details.</li><li><span data-only="IN">Pay by UPI on this page.</span><span data-only="XX">Choose Wise or Remitly.</span></li><li><span data-only="IN">Your details go to WhatsApp, and your session starts there.</span><span data-only="XX">Your payment link comes on WhatsApp, and your session starts there.</span></li></ol><hr><p class="small" style="color:inherit">Your details go only to Shambhavaa’s WhatsApp. This page does not keep them, and it never sees your payment.</p></aside></form></div>' % (
-          opt('one', 'One question'), opt('topic', 'One-topic session'), opt('full', 'Full reading'), opt('match', 'Marriage matching'), opt('manifest', 'Manifest with your chart'),
+          opt('one', 'One question'), opt('topic', 'One-topic session'), opt('full', 'Full reading'), opt('match', 'Marriage matching'), opt('manifest', 'Manifest with your chart'), opt('vastu', 'Astro-vastu reading'), opt('num', 'Numerology reading'), opt('blueprint', 'Life Blueprint'),
           f('name', 'Your name'), f('date', 'Date of birth', 'date'), f('time', 'Time of birth', 'time'), f('place', 'City and country of birth'), f('live', 'Where do you live at present?'), go, pay, fee('full'))
       + sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(BOOK_FAQ), 'wash')).replace('Pay by UPI on this page.', 'Pay by UPI on this page.' if core.UPI_ID else 'Send your details on WhatsApp.').replace('<span data-only="IN">Your details go to WhatsApp, and your session starts there.', '<span data-only="IN">Your details go to WhatsApp, and your session starts there.' if core.UPI_ID else '<span data-only="IN">The UPI details come back there, and your session starts.')
 
 # ---------------------------------------------------------------- Readings
 READINGS = [('One question', 'one-question/', 'one', 'One clear question, answered in writing with its timing.'), ('One-topic session', 'one-topic-session/', 'topic', 'One area of your life, read live: marriage, career, money or a move.'), ('Full reading', 'vedic-kundli-reading.html', 'full', '30 to 45 minutes live: your whole chart, the period you are in, and dates for the questions you bring.'),
-            ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live, for couples and families.'), ('Manifest with your chart', 'manifest/', 'manifest', 'A written plan for one goal: your best months and a 21-day practice.')]
+            ('Marriage matching', 'kundli-matching-consultation.html', 'match', 'Two birth charts read side by side, live, for couples and families.'), ('Manifest with your chart', 'manifest/', 'manifest', 'A written plan for one goal: your best months and a 21-day practice.'), ('Astro-vastu reading', 'combined/', 'vastu', 'Your home read with your birth chart: the centre, the directions and the planets.'), ('Numerology reading', 'numerology/', 'num', 'Your birth and name numbers read in depth, in writing.'),
+            ('Life Blueprint', 'life-blueprint/', 'blueprint', 'The deepest reading: your whole chart over three live sessions.')]
+def tiers():
+    """Three places to start, with the fee for the visitor's country."""
+    t = [('Start small', 'One question', 'one', 'One clear question, answered in writing with its timing. The lowest fee here.', 'Ask one question', 'book/?r=one', ''),
+         ('The main reading', 'Full reading', 'full', 'Your whole chart, 30 to 45 minutes live, with a written summary to keep.', 'Book the full reading', 'book/?r=full', ' deep'),
+         ('For two people', 'Marriage matching', 'match', 'Both charts compared in full, well beyond the 36 points.', 'Book matching', 'book/?r=match', '')]
+    return ('<div class="tiers">%s</div><p class="small" style="margin-top:18px">The fee shown is the whole fee for the reading. Not ready to pay? <a href="%s">Try a free tool</a> or <a href="%s">read a sample</a> first.</p>' % (
+        ''.join('<div class="tier%s"><p class="tag">%s</p><h3>%s</h3><p class="amt">%s</p><p>%s</p><p class="go">%s</p></div>' % (c, tag, n, fee(k), d, btn(lab, u, '' if c else 'dark')) for tag, n, k, d, lab, u, c in t), href('tools/'), href('samples/')))
+
 @page('astrology/index.html', 'Vedic astrology readings and fees', 'Every Shambhavaa reading with its fee in your own currency: one question, the full reading, marriage matching, the Manifest plan, birth time rectification and the year ahead.',
       ld=lambda: [crumbs_ld('astrology/index.html', [], 'Readings')])
 def readings():
     return (phead('Readings and fees', 'I do every reading myself, from your exact birth time. Fees are shown for your country.', extra='<p class="small" style="color:var(--hot)" data-feeline>Fees in US dollars</p>')
-      + sec('<div class="rows">%s%s%s</div><p class="small" style="margin-top:18px"><span data-pay>Pay by Wise or Remitly. The payment link comes on WhatsApp.</span> <a href="%s">See a sample before you pay</a>.</p>' % (
+      + sec('<h2>Where to start</h2>' + tiers())
+      + sec('<h2>Every reading</h2><div class="rows" style="margin-top:28px">%s%s%s</div><p class="small" style="margin-top:18px"><span data-pay>Pay by Wise or Remitly. The payment link comes on WhatsApp.</span> <a href="%s">See a sample before you pay</a>.</p>' % (
           ''.join(row(*r) for r in READINGS), row('Birth time rectification', 'birth-time-rectification/', 'rect', 'Your birth time narrowed down from dated events in your life.'), row('Written reports', 'reports/', 'reports', 'Transit, love and marriage, career, finance, varshphal and Lal Kitab reports as PDFs, each with a sample. Fees start here.'), href('samples/')))
+      + methods()
       + sec('<h2>Start from your question</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3><a href="%s">%s</a></h3><p class="small">%s</p></div>' % (href(t['path'].replace('index.html', '')), t['ask'], t['why']) for t in TOPICS), 'band')
       + sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(BOOK_FAQ)))
 
@@ -237,6 +251,13 @@ reading_page('vedic-kundli-reading.html', 'The full reading', 'full', 'Full Vedi
   quote(REVIEWS[1]['pull'], REVIEWS[1]['name'], REVIEWS[1]['reading'] + '.'), others('full')],
  [('Can I ask about more than one thing?', 'Yes. The full reading covers every area of life, and you can bring several questions.'), BOOK_FAQ[1], BOOK_FAQ[0]], book='book/?r=full')
 
+reading_page('numerology/index.html', 'Numerology reading', 'num', 'Numerology reading: your birth and name numbers in depth', 'A written numerology reading from Arihant Saini: your birth number, destiny number and name number, the Lo Shu grid of your birth date, and the year you are in.',
+ 'Your birth and name numbers, read in depth and sent to you in writing.', [('Fee', fee('num')), ('How', 'In writing, as a PDF on WhatsApp'), ('Language', 'English or Hindi'), ('You send', 'Full name and date of birth')],
+ lambda: [two('What is read', ['Your birth number (mulank), from the day you were born.', 'Your destiny number (bhagyank), from the full date.', 'Your name number, and how it sits with the other two.', 'The Lo Shu grid of your birth date: the numbers you have and the ones missing.', 'The personal year you are in.'],
+              'What you get', ['A written reading of each number in plain words.', 'Where the numbers agree and where they pull against each other.', 'Simple suggestions that fit your numbers, starting with free ones.', 'A name spelling check, if you ask for one.']),
+  sec('<h2 style="color:var(--ink)">Numbers and the chart</h2><p class="lede" style="margin-top:14px">Numerology reads the date and the name. A birth chart also reads the time and the place, so it can show timing that numbers cannot. If your question is “when”, a chart reading fits better.</p><p style="margin-top:20px"><a href="%s">Try the free name tool</a></p>' % href('tools/namakshara/'), 'band'),
+  others('num')],
+ [('Do you need my birth time?', 'No. Numerology uses your date of birth and your name as you write it.'), ('Will you tell me to change my name?', 'Only if you ask for a spelling check, and only as a suggestion. Nothing is promised from a change of spelling.'), BOOK_FAQ[0]], book='book/?r=num')
 reading_page('one-topic-session/index.html', 'One-topic session', 'topic', 'One-topic astrology session, live', 'One area of your life read live with Arihant Saini: marriage, career, money, a move abroad, children or property. For clients outside India.',
  'One area of your life, read live with me: marriage, career, money, a move abroad, children or property.', [('Fee', fee('topic')), ('Length', 'About 30 minutes, live'), ('Where', 'Google Meet or WhatsApp'), ('Language', 'English or Hindi')],
  lambda: [two('What you get', ['One subject read in depth: the birth chart, the chart for that subject, the KP sub-lord, your period and the transits.', 'The months your chart supports, or a plain no with the reason.', 'Time for your follow-up questions on that subject.', 'A remedy only when it fits your chart, starting with free ones.'],
@@ -268,12 +289,14 @@ reading_page('manifest/index.html', 'Manifest with your chart', 'manifest', 'Man
   sec('<h2 style="color:var(--ink)">What it is, and what it is not</h2><p class="lede" style="margin-top:14px">The plan shows when your chart supports effort and gives you a steady practice for it. It does not promise an outcome, and it does not replace the work the goal needs.</p>', 'band'), others('manifest')],
  [('Is a result guaranteed?', 'No. The plan is guidance on timing and practice. What comes of it depends on what you do.'), ('What kind of goal can I bring?', 'One clear goal of your own, such as a job change, a move, or a project you want to start.'), BOOK_FAQ[0]], book='book/?r=manifest')
 
-reading_page('life-blueprint/index.html', 'Life Blueprint', 'blueprint', 'Life Blueprint: three live sessions on your whole chart', 'The Life Blueprint with Arihant Saini: three live sessions over two to three months, for clients who have already taken a first reading.',
- 'Three live sessions on your whole chart, for clients who have already taken a first reading.', [('Fee', fee('blueprint', 'Ask on WhatsApp')), ('Length', 'Three live sessions'), ('Spread over', 'Two to three months'), ('Open to', 'Clients after a first reading')],
+reading_page('life-blueprint/index.html', 'Life Blueprint', 'blueprint', 'Life Blueprint: your whole chart in depth, over three live sessions', 'The Life Blueprint with Arihant Saini: the deepest reading, three live sessions over two to three months with a written summary after each. For clients outside India.',
+ 'The deepest reading I do: your whole chart, in three live sessions over two to three months.', [('Fee', fee('blueprint', 'Ask on WhatsApp')), ('Length', 'Three live sessions'), ('Spread over', 'Two to three months'), ('Open to', 'Clients outside India')],
  lambda: [sec('<h2>How it runs</h2><div style="margin-top:28px">%s</div>' % cards([('Session one', 'Your chart in depth, planet by planet and degree by degree, and how each one acts in your life.'), ('Session two', 'The planetary periods ahead, year by year, with the questions that matter most to you.'),
      ('Session three', 'A follow-up after you have lived with the first two: what happened, what comes next, and what to do.'), ('In writing', 'A written summary after each session.')])),
-  sec('<p class="lede" data-only="IN">The Life Blueprint is offered to clients outside India at present. In India, start with the full reading.</p><p class="lede" data-only="OUT">The Life Blueprint is offered after a first reading, so that I already know your chart and your questions. Start with the full reading or one question.</p>', 'band'), others('none')],
- [('Why only after a first reading?', 'Three sessions are a commitment on both sides. A first reading lets you see how I work before you take it.'), BOOK_FAQ[0]], book=wa('Namaste, I would like to know more about the Life Blueprint.'))
+  two('What is covered', ['Every planet: its house, sign, nakshatra, degree and strength.', 'The charts for marriage (D9) and career (D10), and others your birth time supports.', 'The KP sub-lord for each area of life, as a yes or a no.', 'Your periods for the years ahead, with the months that pass all five checks.'],
+      'Who it is for', ['You want the whole picture, not one answer.', 'You are ready to give exact birth details and dated life events.', 'You would like to follow your own timing afterwards.']),
+  sec('<p class="lede" data-only="IN">The Life Blueprint is offered to clients outside India at present. In India, start with the full reading.</p><p class="lede" data-only="OUT">Not sure yet? Start with one question or a full reading, and move to the Blueprint later.</p>', 'band'), others('none')],
+ [('Do I need a reading first?', 'No. You can book the Blueprint directly. Some clients take one question or a full reading first, to see how I work.'), ('Can I pay in parts?', 'Ask on WhatsApp before you book.'), BOOK_FAQ[0]], book='book/?r=blueprint')
 
 SKY = '<div class="tw"><table><thead><tr><th>Planet</th><th>Where it is in 2027</th></tr></thead><tbody><tr><td><strong>Saturn</strong></td><td>Pisces until 3 June, Aries from 3 June to 20 October, then Pisces again</td></tr><tr><td><strong>Jupiter</strong></td><td>Leo until 25 January, Cancer to 26 June, Leo to 27 November, then Virgo</td></tr><tr><td><strong>Rahu and Ketu</strong></td><td>Rahu in Capricorn and Ketu in Cancer, all year</td></tr></tbody></table></div><p class="small" style="margin-top:10px">Sidereal zodiac, Lahiri. A date can differ by a day with your time zone.</p>'
 reading_page('dasha-transit-reading.html', 'Year ahead 2027', 'year', 'Dasha and transit reading: your year ahead 2027', 'A written year-ahead report from Arihant Saini: your planetary periods and the 2027 transits of Saturn, Jupiter, Rahu and Ketu, month by month, read from your birth chart.',
@@ -362,21 +385,40 @@ def about():
       + sec('<h2 style="color:var(--ink)">What Shambhavaa is</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in [
           ('One astrologer', 'I do every reading myself, live or in writing. No team, no call centre.'), ('Online, worldwide', 'Readings are on Google Meet or WhatsApp, in English or Hindi, with fees shown in your own currency.'),
           ('Remedies, kept honest', 'Mantra, habit and charity come first. They are traditional practices, not guaranteed cures.')]), 'band')
+      + methods()
       + sec('<div class="grid2"><div class="stack"><h2>Training</h2><p>I completed the Kundli Mastery Course with Astro Arun Pandit and Occult Gurukul. I also work with the KP system and with the classical texts.</p><p class="small">A certificate shows training. It is not proof that any prediction will come true, and I do not present it as one.</p></div>'
             '<figure><img src="%s" alt="Kundli Mastery Course certificate of completion awarded to Arihant Saini" width="900" height="1248" loading="lazy" decoding="async" style="max-width:340px;border:1px solid var(--line)"></figure></div>' % href('img/kundli-mastery-certificate.webp'))
       + sec('<h2>What clients say</h2><div style="margin-top:20px">%s</div><p style="margin-top:20px"><a href="%s"><strong>Read all reviews</strong></a></p>' % (''.join(rev_fig(r) for r in REVIEWS[:2]), href('reviews/')), 'wash'))
 
-@page('classes/index.html', 'Vedic astrology classes with Arihant Saini', 'Learn to read a birth chart yourself: twelve Vedic astrology classes with Arihant Saini over two months, starting January 2027, open to students in India and abroad.')
+COURSE_DESC = 'Learn Vedic astrology from the basics in live online classes with Arihant Saini, starting January 2027. Signs, planets, houses, nakshatras, dasha and how to read a chart. Fee ₹3,500 in every country.'
+LEARN = ['What a birth chart is, and how to read the North Indian chart.', 'The twelve signs and the planets that rule them.', 'The nine planets and what each stands for.', 'The twelve houses and what each covers.',
+ 'Rising sign and house lordship: which planet rules what in a chart.', 'Strength: exalted, own sign and debilitated planets, friends and enemies.', 'Aspects and conjunctions.', 'The Moon and the 27 nakshatras.',
+ 'The marriage chart (D9) and the career chart (D10): what they add.', 'Vimshottari dasha: how timing works.', 'Transits of Saturn and Jupiter.', 'Reading a chart you have never seen, step by step.']
+@page('classes/index.html', 'Learn astrology: the basics of Vedic astrology, live classes', COURSE_DESC,
+      ld=lambda: [ld({'@context': 'https://schema.org', '@type': 'Course', 'name': 'Learn Astrology: the basics of Vedic astrology', 'description': COURSE_DESC, 'url': canon('classes/index.html'),
+                      'provider': {'@type': 'Person', 'name': 'Arihant Saini', 'url': SITE + 'about.html'}, 'offers': {'@type': 'Offer', 'price': core.COURSE_INR.replace(',', ''), 'priceCurrency': 'INR', 'category': 'Paid'}})])
 def classes():
-    return (phead('Learn to read a chart yourself', 'Twelve classes in Vedic astrology with me, over two months, starting January 2027. Open to students in India and abroad.', crumbs=[],
-                  extra='<p>%s</p>' % ('<a class="btn" href="%s" rel="noopener">Ask about the classes</a>' % wa('Namaste, I would like to join the Vedic astrology classes.')))
-      + sec('<div class="grid2 center"><dl class="facts" style="border-color:var(--line)">%s</dl><div class="stack"><h2>What you learn</h2><p>The course works towards one skill: reading a chart you have never seen before and saying something true about it. It starts from the houses, the planets and the signs, and builds up to periods and timing.</p>'
-            '<p>Dates and class times are shared on WhatsApp before the course begins.</p></div></div>' % ''.join('<div style="border-color:var(--line)"><dt>%s</dt><dd>%s</dd></div>' % x for x in [('Fee', fee('classes')), ('Classes', 'Twelve, over two months'), ('Starts', 'January 2027'), ('Language', 'Ask on WhatsApp')])))
+    f = lambda n, l: '<div class="field"><label for="j-%s">%s</label><input id="j-%s" name="%s" type="text" maxlength="120" autocomplete="off"></div>' % (n, l, n, n)
+    price = '₹' + core.COURSE_INR + '<span data-about="' + core.COURSE_INR.replace(',', '') + '"></span>'
+    facts = ''.join('<div style="border-color:var(--line)"><dt>%s</dt><dd>%s</dd></div>' % x for x in [('Fee', price), ('Starts', 'January 2027'), ('How', 'Live online classes'), ('For', 'Beginners. No earlier study is needed.'), ('Dates and times', 'Sent on WhatsApp when you join')])
+    return (phead('Learn astrology', 'The basics of Vedic astrology, taught live. You start from the signs, planets and houses, and finish by reading a chart you have never seen.', crumbs=[],
+                  extra='<p class="fee">Starts January 2027. Fee ' + price + ', the same in every country.</p><p>' + btn('Join the course', 'classes/#join') + '</p>')
+      + sec('<div class="grid2"><div class="stack"><h2>What you will learn</h2><p>The course works towards one skill: looking at a chart and saying something true about it. Each class builds on the one before.</p>' + lines(LEARN) + '</div>'
+            '<div><dl class="facts" style="border-color:var(--line)">' + facts + '</dl></div></div>')
+      + sec('<div class="grid2"><div class="stack"><h2 style="color:var(--ink)" id="join">Join the course</h2><p>Add your name and where you live. Your message opens in WhatsApp, and the class dates and payment details come back there.</p>'
+            '<p class="small" data-only="IN">In India you pay by UPI.</p><p class="small" data-only="XX">From outside India you pay ₹' + core.COURSE_INR + ' by Wise or Remitly. Choose one and the payment link comes on WhatsApp.</p></div>'
+            '<form id="join-form" novalidate><div class="fields">' + f('name', 'Your name') + f('live', 'City and country you live in') + '</div><p class="err" id="j-err" role="alert"></p>'
+            '<div data-only="IN"><button type="button" class="btn dark" data-join="UPI">Join on WhatsApp</button></div>'
+            '<div data-only="XX" class="acts"><button type="button" class="btn dark" data-join="Wise">Pay with Wise</button><button type="button" class="btn dark" data-join="Remitly">Pay with Remitly</button></div>'
+            '<p id="j-done" hidden style="margin-top:14px">Your message is ready in WhatsApp. Press send there. <a id="j-go" href="#" target="_blank" rel="noopener">WhatsApp did not open? Press here.</a></p></form></div>', 'band')
+      + sec('<div class="grid2"><h2>Before you join</h2><div>' + faq([('Do I need to know any astrology?', 'No. The course starts from the beginning.'), ('What do I need?', 'A phone or a laptop, and your own date, time and place of birth, because you practise on your own chart.'),
+            ('Will I be able to read charts after this?', 'You will be able to read the basics of any chart: the rising sign, the planets by house and sign, and the period a person is running. Predicting dates takes more study and practice.'),
+            ('Is the fee refunded if I stop?', 'No. Fees are not refunded once paid.')]) + '</div></div>'))
 
 DIRS = [('East', 'Sun'), ('South-east', 'Venus'), ('South', 'Mars'), ('South-west', 'Rahu'), ('West', 'Saturn'), ('North-west', 'Moon'), ('North', 'Mercury'), ('North-east', 'Jupiter')]
 @page('combined/index.html', 'Astro-vastu: your home read with your birth chart', 'Astro-vastu with Arihant Saini: the centre and the eight directions of your home read together with the planets in your birth chart.')
 def vastu():
-    return (phead('Astro-vastu', 'The centre and the directions of your home, read together with your birth chart.', crumbs=[], extra='<p><a class="btn" href="%s" rel="noopener">Ask about astro-vastu</a></p>' % wa('Namaste, I would like to ask about astro-vastu for my home.'))
+    return (phead('Astro-vastu', 'The centre and the directions of your home, read together with your birth chart.', crumbs=[], extra='<p class="fee">Astro-vastu reading %s. Read live from your birth chart and your floor plan.</p><div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div>' % (fee('vastu'), btn('Book the astro-vastu reading', 'book/?r=vastu'), wa('Namaste, I would like to ask about astro-vastu for my home.')))
       + sec('<div class="grid2"><div class="stack"><h2>How it works</h2><p>In vastu each direction of a home belongs to a planet, and the centre is kept open and light. In astro-vastu those directions are read against your own chart: the planets that are strong for you, and the ones that need support.</p>'
             '<p>I look at the centre of the home, where the entrance, kitchen and bedroom fall, and which directions carry your stronger and weaker planets. The advice is about use and placement. I do not ask you to rebuild.</p></div>'
             '<div class="tw"><table><thead><tr><th>Direction</th><th>Planet</th></tr></thead><tbody>%s</tbody></table></div></div>' % ''.join('<tr><td>%s</td><td>%s</td></tr>' % d for d in DIRS))
@@ -384,16 +426,38 @@ def vastu():
             '<div class="stack"><h3>Follow astro-vastu notes</h3><p>Short notes on directions, the centre of the home and the planets go out on Threads.</p><p><a href="https://www.threads.com/@shambhavaa_astrovastu" rel="noopener">Threads: @shambhavaa_astrovastu</a></p></div></div>' % btn('Open the astro-vastu tool', 'tools/astro-vastu/', 'dark'), 'band')
       + two('What to send', ['A floor plan or a simple sketch, with north marked.', 'Your date, exact time and place of birth.', 'What you want from the home: rest, work, money, or peace in the family.'], 'What you will not get', ['Demolition or costly changes.', 'Objects to buy as cures.', 'A guarantee. Vastu is a traditional practice, and results are not promised.']))
 
-@page('gems/index.html', 'Gemstones and rudraksha, suggested from your chart', 'Gemstones and rudraksha at Shambhavaa are suggested only when your birth chart supports them. Free remedies come first, and nothing is promised from wearing a stone.')
+STONES = [('Sun', 'Ruby', 'Manik'), ('Moon', 'Pearl', 'Moti'), ('Mars', 'Red coral', 'Moonga'), ('Mercury', 'Emerald', 'Panna'), ('Jupiter', 'Yellow sapphire', 'Pukhraj'), ('Venus', 'Diamond or white sapphire', 'Heera'),
+          ('Saturn', 'Blue sapphire', 'Neelam'), ('Rahu', 'Hessonite', 'Gomed'), ('Ketu', 'Cat’s eye', 'Lehsunia')]
+@page('gems/index.html', 'Gemstones, suggested from your birth chart', 'Gemstones at Shambhavaa are suggested only when your birth chart supports them: the nine stones, how a stone is chosen, what you are told before you pay, and a free guide by rising sign.')
 def gems():
-    return (phead('Gemstones and rudraksha', 'Suggested only when your chart supports the stone. Free remedies come first.', crumbs=[], extra='<p><a class="btn" href="%s" rel="noopener">Ask about a stone</a></p>' % wa('Namaste, I would like to ask whether a gemstone or rudraksha suits my chart.'))
-      + two('How a stone is suggested', ['Your chart is read first. A stone is named only for a planet that works in your favour.', 'A mantra, a habit or charity is offered first, at no cost.', 'If a stone fits, you are told which one, the weight, the metal and the finger.'],
-            'What you are told before you pay', ['The stone’s weight, origin and treatment, in writing.', 'Its lab certificate.', 'The price for that exact stone, quoted on WhatsApp.', 'Shipping from India, loose or set in silver or gold.'])
-      + sec('<p class="lede">Gemstones and rudraksha are traditional remedies in Vedic astrology. They are not medicine, and no result is promised from wearing one.</p>', 'band'))
+    return (phead('Gemstones', 'Suggested only when your chart supports the stone. Free remedies come first.', crumbs=[], extra='<div class="acts"><a class="btn" href="%s" rel="noopener">Ask about a stone</a><a href="%s">Rudraksha</a></div>' % (wa('Namaste, I would like to ask whether a gemstone suits my chart.'), href('rudraksha/')))
+      + sec('<div class="grid2"><div class="stack"><h2>The nine stones</h2><p>Each planet has a stone linked with it by tradition. Wearing it is meant to strengthen that planet, which helps only when the planet works in your favour.</p><p>%s</p></div>'
+            '<div class="tw"><table><thead><tr><th>Planet</th><th>Stone</th><th>Hindi name</th></tr></thead><tbody>%s</tbody></table></div></div>' % (btn('See the guide for your rising sign', 'tools/gemstone-by-rising-sign/', 'dark'), ''.join('<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td></tr>' % x for x in STONES)))
+      + two('How a stone is suggested', ['Your chart is read first. A stone is named only for a planet that rules a helpful house for you and is weak.', 'A mantra, a habit or charity is offered first, at no cost.', 'If a stone fits, you are told which one, the weight, the metal, the finger and the day to begin.', 'A planet that rules a difficult house for you is never strengthened with a stone.'],
+            'What you are told before you pay', ['The weight in carats and ratti.', 'Where the stone comes from, and whether it has been heated or treated.', 'Its lab certificate, with photographs of the stone.', 'The price for that exact stone, quoted on WhatsApp.', 'Shipping from India, loose or set in silver or gold.'])
+      + sec('<p class="lede">Gemstones are a traditional remedy in Vedic astrology. They are not medicine, and no result is promised from wearing one.</p>', 'band'))
 
-import toolpages
-TOOLS = [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER] + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')]
-@page('tools/index.html', 'Free Vedic astrology tools', 'Free tools from Shambhavaa: a 5-minute kundli, birth time rectification, a name check against the birth star, a marriage reading and astro-vastu directions.')
+MUKHI = [('1 mukhi', 'Sun'), ('2 mukhi', 'Moon'), ('3 mukhi', 'Mars'), ('4 mukhi', 'Mercury'), ('5 mukhi', 'Jupiter'), ('6 mukhi', 'Venus'), ('7 mukhi', 'Saturn'), ('8 mukhi', 'Rahu'), ('9 mukhi', 'Ketu')]
+@page('rudraksha/index.html', 'Rudraksha, suggested from your birth chart', 'Rudraksha at Shambhavaa: what the beads are, the planet linked with each mukhi from one to nine, how a bead is chosen from your chart, and what you are told before you pay.')
+def rudraksha():
+    return (phead('Rudraksha', 'Beads chosen from your chart, with the details in writing before you pay.', crumbs=[], extra='<div class="acts"><a class="btn" href="%s" rel="noopener">Ask about rudraksha</a><a href="%s">Gemstones</a></div>' % (wa('Namaste, I would like to ask which rudraksha suits my chart.'), href('gems/')))
+      + sec('<div class="grid2"><div class="stack"><h2>What a rudraksha is</h2><p>A rudraksha is the dried seed of the rudraksha tree, worn as a single bead or strung as a mala and used in prayer. The lines running down a bead are its faces, or mukhi.</p>'
+            '<p>By tradition each mukhi is linked with a planet, so a bead can be chosen the same way a gemstone is: for a planet that works in your favour.</p></div>'
+            '<div class="tw"><table><thead><tr><th>Bead</th><th>Planet linked with it</th></tr></thead><tbody>%s</tbody></table><p class="small" style="margin-top:10px">Beads of ten mukhi and more are suggested for particular cases.</p></div></div>' % ''.join('<tr><td><strong>%s</strong></td><td>%s</td></tr>' % x for x in MUKHI))
+      + two('How a bead is suggested', ['Your chart is read first, and the bead is chosen for a planet that helps you.', 'Five mukhi is the common bead and is worn by many people without a reading.', 'You are told how to wear it and on which day to begin.'],
+            'What you are told before you pay', ['The mukhi, the size in millimetres and where the bead grew.', 'A lab certificate for the bead, with photographs.', 'The price for that exact bead, quoted on WhatsApp.', 'Shipping from India.'])
+      + sec('<p class="lede">Rudraksha is worn as a traditional and devotional practice. It is not medicine, and no result is promised from wearing one.</p>', 'band'))
+
+METHODS = [('Vedic astrology', 'The classical Indian system: houses, lords, strength and the divisional charts such as D9 and D10.'), ('KP', 'The Krishnamurti method. The sub-lord of a house cusp gives a plain yes or no before any date is named.'),
+           ('Jaimini', 'A second classical system, used to cross-check career and marriage through its own karakas.'), ('Lal Kitab', 'A North Indian tradition known for simple, low-cost remedies.'),
+           ('Numerology', 'Your birth and name numbers, read on their own or beside the chart.'), ('Astro-vastu', 'The directions of your home read against the planets in your chart.'),
+           ('Astro-psychology', 'How your Moon, Mercury and rising sign shape the way you think, decide and react.')]
+def methods(): return sec('<h2>What I work with</h2><p class="lede" style="margin-top:14px">One chart, read through more than one system, so that each checks the others.</p><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in METHODS))
+
+import toolpages, newtools
+TOOLS = ([(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
+         + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
+@page('tools/index.html', 'Free Vedic astrology tools', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
 def tools():
     return (phead('Free tools', 'Look at your own chart before you book. The tools are free, they run in your own browser, and nothing you type is stored.', crumbs=[])
       + sec('<div class="rows">%s</div>' % ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div><a class="btn line" href="%s">Open</a></div></div>' % (href(u), n, d, href(u)) for n, u, d in TOOLS))
@@ -403,7 +467,7 @@ def tools():
 def contact():
     return (phead('Contact', 'The quickest way to reach me is WhatsApp.', crumbs=[], extra='<p><a class="btn" href="%s" rel="noopener">WhatsApp +91 90579 18251</a></p>' % ASK)
       + sec('<div class="grid2"><div class="stack"><h2>When readings happen</h2><p>There are no fixed hours. After you book, I agree a time with you on WhatsApp, in your own time zone.</p><p class="small">Messages are usually answered within a day.</p></div>'
-            '<div><h2>Follow</h2><div style="margin-top:20px">%s</div></div></div>' % lines(['<a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads: @myself_arihant</a>', '<a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads: @shambhavaa._</a>', '<a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a>', '<a href="https://shambhavaa.blog" rel="noopener">Blog: shambhavaa.blog</a>'])))
+            '<div><h2>Follow</h2><div style="margin-top:20px">%s</div></div></div>' % lines(['<a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads: @myself_arihant</a>', '<a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads: @shambhavaa._</a>', '<a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a>', '<a href="https://astroseeker.substack.com" rel="noopener">Substack: astroseeker</a>', '<a href="https://shambhavaa.blog" rel="noopener">Blog: shambhavaa.blog</a>'])))
 
 ALL_FAQ = HOME_FAQ + BOOK_FAQ + [('How is a date worked out?', 'Five checks: the birth chart, the chart for that subject, the KP sub-lord, your running period and the transits of Saturn and Jupiter. A month is named only when all five agree.'),
  ('Are remedies part of the reading?', 'Yes, when they fit your chart. Free ones such as a mantra, a habit or charity come first. They are traditional practices and nothing is promised from them.'),
@@ -469,7 +533,7 @@ if __name__ == '__main__':
              'reviews.json': json.dumps(REVIEWS, ensure_ascii=False, indent=1), '.nojekyll': '',
              'llms.txt': '# Shambhavaa\n\n> Live, one-to-one Vedic and KP astrology readings with Arihant Saini. Fees are shown by country. Booking is on WhatsApp: +91 90579 18251.\n\n' + ''.join('- [%s](%s): %s\n' % (p['title'], canon(p['path']), p['desc']) for p in PAGES if not p.get('noindex'))}
     for src, to in MOVED.items(): extra[src] = stub(src, to)
-    extra.update(toolpages.files())
+    extra.update(toolpages.files()); extra.update(newtools.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)
     print(len(PAGES), 'pages,', len(MOVED), 'moved addresses,', len(urls), 'addresses in the sitemap')

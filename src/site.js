@@ -18,6 +18,11 @@
     if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana.*|Kentucky.*)|Pacific\/Honolulu)$/.test(z)) return 'US';
     return 'XX';
   }
+  try {
+    if (window.top !== window.self && !document.querySelector('meta[name="claude:search"]')) {
+      document.documentElement.innerHTML = '<body style="font:18px sans-serif;padding:24px"><a href="' + location.href.replace(/"/g, '') + '" target="_top">Open shambhavaa.com</a></body>'; return;
+    }
+  } catch (e) {}
   var C = where(), F = FEES[C] || FEES.XX;
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
   function fee(key) { return F[key] ? F.s + F[key] : ''; }
@@ -29,6 +34,7 @@
   });
   each('[data-feeline]', function (el) { el.textContent = C === 'XX' ? 'Fees in US dollars' : 'Fees for ' + F.name + ', in ' + F.money; });
   each('[data-pay]', function (el) { el.textContent = C === 'IN' ? 'Pay by UPI when you book.' : 'Pay by Wise or Remitly. The payment link comes on WhatsApp.'; });
+  each('[data-about]', function (el) { if (C !== 'IN' && F.inr) el.textContent = ' (about ' + F.s + Math.round(+el.getAttribute('data-about') / F.inr) + ')'; });
   each('[data-only]', function (el) { var want = el.getAttribute('data-only'); el.hidden = want === 'IN' ? C !== 'IN' : C === 'IN'; });
 
   // On a phone the list of headings starts closed
@@ -87,7 +93,7 @@
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
-    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
+    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart', vastu: 'Astro-vastu reading', num: 'Numerology reading', blueprint: 'Life Blueprint' };
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
     var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
@@ -152,6 +158,20 @@
       });
     }, bf);
   }
+
+  // Course: name and place, then a WhatsApp message
+  var jf = document.getElementById('join-form');
+  if (jf) each('[data-join]', function (b) {
+    b.addEventListener('click', function () {
+      var need = [], err = document.getElementById('j-err'), via = b.getAttribute('data-join');
+      if (!val(jf, 'name')) need.push('your name');
+      if (!val(jf, 'live')) need.push('where you live');
+      if (need.length) { err.textContent = 'Still needed: ' + need.join(', ') + '.'; return; }
+      err.textContent = '';
+      send(['Namaste, I would like to join the Learn Astrology course (₹' + PAY.course + ').' + (via === 'UPI' ? ' Please send me the UPI details.' : ' I would like to pay with ' + via + '. Please send me the payment link.'),
+        'Name: ' + val(jf, 'name'), 'I live in: ' + val(jf, 'live')], 'j');
+    });
+  }, jf);
 
   // 7. Review form: also a WhatsApp message. It appears on the site after it is approved.
   var rf = document.getElementById('review');
