@@ -4,7 +4,7 @@
   'use strict';
   var WA = 'https://wa.me/919057918251?text=';
   // Fees by country. To change a fee, change it here and in build.py (FEES), then rebuild.
-  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "full": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551"}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "22", "full": "118", "match": "193", "manifest": "55", "blueprint": "381", "classes": "60"}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "18", "full": "92", "match": "151", "manifest": "43", "blueprint": "297", "classes": "46"}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "21", "full": "110", "match": "180", "manifest": "51", "blueprint": "356", "classes": "56"}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "full": "182", "match": "298", "manifest": "84", "blueprint": "588", "classes": "92"}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "32", "full": "169", "match": "277", "manifest": "79", "blueprint": "546", "classes": "85"}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "22", "full": "118", "match": "193", "manifest": "55", "blueprint": "381", "classes": "60"}};
+  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "full": "1,499", "match": "3,100", "manifest": "1,100", "topic": "", "blueprint": "", "classes": "5,551"}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "22", "full": "118", "match": "193", "manifest": "55", "topic": "59", "blueprint": "381", "classes": "60"}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "18", "full": "92", "match": "151", "manifest": "43", "topic": "46", "blueprint": "297", "classes": "46"}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "21", "full": "110", "match": "180", "manifest": "51", "topic": "55", "blueprint": "356", "classes": "56"}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "full": "182", "match": "298", "manifest": "84", "topic": "91", "blueprint": "588", "classes": "92"}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "32", "full": "169", "match": "277", "manifest": "79", "topic": "85", "blueprint": "546", "classes": "85"}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "22", "full": "118", "match": "193", "manifest": "55", "topic": "59", "blueprint": "381", "classes": "60"}};
   var PAY = {"upi": "", "name": "Arihant Saini"};
   var EURO = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Paris|Riga|Rome|Tallinn|Vienna|Vilnius|Zagreb)$/;
   function where() {
@@ -87,11 +87,11 @@
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
-    var R = { one: 'One question', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
+    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
     var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
-    if (want && R[want]) bf.elements.r.value = want;
+    if (want && R[want] && fee(want)) bf.elements.r.value = want;
     var step = function (n) {
       s1.hidden = n !== 1; s2.hidden = n === 1;
       for (var i = 0; i < steps.length; i++) { if (i === n - 1) steps[i].setAttribute('aria-current', 'step'); else steps[i].removeAttribute('aria-current'); }
