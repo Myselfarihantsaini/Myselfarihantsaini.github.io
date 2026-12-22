@@ -230,3 +230,13 @@ tr.now td{background:var(--hot)}select{font:inherit;font-size:18px;min-height:52
 tbody th{border-bottom:1px solid var(--line);font-weight:650;text-align:left;vertical-align:top}
 tbody tr:last-child th{border-bottom:1px solid var(--line)}
 .steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:28px 32px}
+
+/* Janma finder: the event rows and the time bar */
+.jf-ev{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.jf-ev input{min-height:52px}
+@media (max-width:640px){.jf-ev{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);padding-top:16px}.jf-ev>:first-child{grid-column:1/-1}}
+.jf-bar{width:100%;height:82px;margin-top:28px;overflow:visible}
+.jf-bar svg{height:40px}
+.jf-bar text{font-family:var(--tx);font-size:13px;font-weight:650}.jf-bar .ab{font-size:11px}
+.jf-bar .seg{stroke:var(--wash);stroke-width:2}.jf-bar .lt{fill:var(--on)}.jf-bar .dk{fill:var(--ink)}.jf-bar .hold{fill:var(--deep)}
+.jf-bar .tick{stroke:var(--soft)}.jf-bar .t{font-size:12px;font-weight:500;fill:var(--soft)}

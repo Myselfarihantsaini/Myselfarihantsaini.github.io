@@ -498,8 +498,10 @@ METHODS = [('Vedic astrology', 'The classical Indian system: houses, lords, stre
 def methods(): return sec('<h2>What I work with</h2><p class="lede" style="margin-top:14px">One chart, read through more than one system, so that each checks the others.</p><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in METHODS))
 
 import toolpages, newtools
+import janma   # the rewritten Janma finder registers itself with newtools, so it must be imported before TOOLS is built
 TOOLS = ([('How will your day be?', 'today/', 'Today for your Moon sign, from where the Moon is right now. Updates by itself every day.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
          + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
+_j = next(t for t in TOOLS if t[1] == 'tools/janma-finder/'); TOOLS.remove(_j); TOOLS.insert(next(i for i, t in enumerate(TOOLS) if t[1] == 'tools/five-minute-kundli/') + 1, _j)   # keep the birth time tool beside the kundli
 core.MENU_TOOLS = TOOLS
 @page('tools/index.html', 'Free Vedic astrology tools: kundli, matching, Sade Sati', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
 def tools():

@@ -47,13 +47,17 @@ try:
         pg.goto(U+'samples/#career'); pg.wait_for_timeout(200); print(' samples tab career visible:',pg.evaluate("()=>!document.getElementById('career').hidden && document.getElementById('year').hidden"))
         pg.goto(U+'tools/janma-finder/'); pg.wait_for_timeout(400); cur=[]
         pg.on('pageerror',lambda e: cur.append(str(e)[:200])); pg.on('dialog',lambda d: (cur.append('dialog: '+d.message[:120]), d.dismiss()))
-        links=pg.evaluate("()=>[...document.querySelectorAll('.tk a, .tk button')].map(e=>e.textContent.trim()).filter(t=>/example|Rectify/i.test(t))"); print(' janma buttons:',links)
-        n0=pg.evaluate("()=>document.querySelector('.tk').innerText.length")
+        links=pg.evaluate("()=>[...document.querySelectorAll('#jf-form button')].map(e=>e.textContent.trim()).filter(t=>/example|Narrow/i.test(t))"); print(' janma buttons:',links)
+        n0=pg.evaluate("()=>document.getElementById('jf-out').innerText.length")
         try:
-            pg.get_by_text(re.compile('worked example',re.I)).first.click(); pg.wait_for_timeout(3500)
+            pg.click('#jf-example'); pg.wait_for_timeout(1500)   # fills in the invented person and runs
         except Exception as e: cur.append('click failed: '+str(e)[:100])
+        txt=pg.evaluate("()=>document.getElementById('jf-out').hidden?'':document.getElementById('jf-out').innerText")
+        if not txt.startswith('Best fit: '): cur.append('no clear-lead result: '+txt[:60])
+        if re.search(r'undefined|NaN|null|\(\s*\)|\[\s*\]',txt): cur.append('bad text in the result')
+        if pg.evaluate("()=>document.querySelectorAll('#jf-out svg.jf-bar svg').length")<2: cur.append('time bar not drawn')
         print(' janma before',n0)
-        print(' janma run: result text length',pg.evaluate("()=>document.querySelector('.tk').innerText.length"),'| problems:',cur or 'none')
+        print(' janma run: result text length',len(txt),'| problems:',cur or 'none')
         b.close()
 finally: srv.terminate()
 print('console/page problems:',json.dumps(errs,indent=0)[:1800] if errs else 'none')

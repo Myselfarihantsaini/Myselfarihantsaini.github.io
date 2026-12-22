@@ -14,11 +14,6 @@ T = {
    lede='Enter your birth details for a quick sidereal chart, your running period and notes on each area of life.', short='A quick birth chart, your running period and notes on each life area.',
    vars={'--bg': 'var(--page)', '--bg2': 'var(--page)', '--panel': 'var(--wash)', '--ink': '#2B2120', '--ink-soft': 'var(--soft)', '--ink-faint': 'var(--soft)', '--saffron': 'var(--key)', '--saffron-deep': '#3f1f21',
          '--kumkum': 'var(--key)', '--kumkum-soft': '#7a4a4c', '--gold': GOLD, '--line': 'var(--line)', '--line-soft': '#E4DACD', '--teal': '#2B2120', '--shadow': 'none', '--radius': '0'}),
- 'janma-finder': dict(name='Janma finder', title='Janma finder: narrow an uncertain birth time from life events', h1='Janma finder',
-   desc='A free birth time rectification tool. Enter dated life events and what you know about the birth, and it ranks the birth times, or dates, that fit them best. Nothing is stored.',
-   lede='For a birth time you are not sure of, or a lost birth date. It ranks the candidates against your dated life events and panchang clues.', short='Narrows an uncertain birth time, or a lost birth date, from dated life events.',
-   vars={'--ink': '#2B2120', '--ink-soft': 'var(--soft)', '--paper': 'var(--page)', '--paper-deep': 'var(--wash)', '--gold': GOLD, '--gold-bright': 'var(--btn)', '--vermilion': 'var(--key)', '--indigo': 'var(--deep)', '--sage': GREEN,
-         '--line': 'var(--line)', '--line-strong': '#9C8D80', '--shadow': 'none'}),
  'namakshara': dict(name='Namakshara', title='Namakshara: check a name against the birth star', h1='Namakshara',
    desc='A free Vedic name tool. It finds the Moon’s nakshatra at birth and checks a name against it: the traditional syllables, tara bala, rashi and name numbers. Nothing is stored.',
    lede='Checks a name against the birth star: the traditional syllables, tara bala, the Moon sign and the name’s numbers.', short='Checks a name against the birth star: syllables, tara bala and name numbers.',
@@ -32,7 +27,7 @@ T = {
 }
 LINKS = {'../../': '../../', '../../index.html': '../../', '../../consultation-process.html': '../../book/', '../../remedies-consultation.html': '../../vedic-kundli-reading.html', '../../nakshatra-reading.html': '../../vedic-kundli-reading.html',
          '../../rahu-ketu-kaal-sarpa-consultation.html': '../../vedic-kundli-reading.html', '../../vastu-consultation.html': '../../combined/', '../../tarot-reading-consultation.html': '../../astrology/', '../../astrology/': '../../astrology/'}
-ORDER = ['five-minute-kundli', 'janma-finder', 'namakshara', 'vivah-jyotish']
+ORDER = ['five-minute-kundli', 'namakshara', 'vivah-jyotish']
 
 def split_sel(sel):
     out, depth, cur = [], 0, ''
@@ -171,7 +166,7 @@ def files():
         out['tools/%s/tool.css' % t] = T[t]['css']; out['tools/%s/app.js' % t] = T[t]['js']
     return out
 def copy_binaries(OUT):
-    shutil.copy(os.path.join(ROOT, 'node_modules', 'pdf-lib', 'dist', 'pdf-lib.min.js'), os.path.join(OUT, 'tools', 'janma-finder', 'pdf-lib.min.js'))
+    pass   # no tool ships a binary file now (the old Janma finder needed pdf-lib; the new one is src/janma.py)
 
 # ---------------------------------------------------------------- Astro-vastu directions (new)
 _k = open(os.path.join(LEG, 'five-minute-kundli', 'index.html'), encoding='utf-8').read()

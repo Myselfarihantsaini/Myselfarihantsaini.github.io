@@ -74,7 +74,7 @@ def fix(html):   # links inside the matching tool's notes
 def files():
     rd = lambda n: open(os.path.join(SRC, n), encoding='utf-8').read()
     out = {'js/astro-engine.js': ENGINE, 'js/tool-common.js': rd('tool-common.js'), 'js/sky.js': rd('sky.js')}
-    for slug, f in (('moon-sign-nakshatra', 'tool-rashi.js'), ('kundli-matching', 'tool-match.js'), ('sade-sati', 'tool-sadesati.js'), ('scent-by-venus', 'tool-scent.js'), ('gemstone-by-rising-sign', 'tool-gem.js')):
+    for slug, f in (('moon-sign-nakshatra', 'tool-rashi.js'), ('kundli-matching', 'tool-match.js'), ('sade-sati', 'tool-sadesati.js'), ('scent-by-venus', 'tool-scent.js'), ('gemstone-by-rising-sign', 'tool-gem.js'), ('janma-finder', 'tool-janma.js')):
         out['tools/%s/app.js' % slug] = rd(f)
     return out
 
