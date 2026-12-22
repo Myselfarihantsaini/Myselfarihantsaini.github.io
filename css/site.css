@@ -165,4 +165,5 @@ textarea{min-height:140px;resize:vertical}
 .plan .cell{min-height:118px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;font-size:15px}.plan .d{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .plan .h{color:var(--soft);font-size:14px}.plan .mid{background:var(--wash)}.plan .on{background:var(--deep);color:var(--on)}.plan .on .d,.plan .on .h{color:var(--hot)}
 details>summary{cursor:pointer;font-weight:650}
-@media print{.hdr,.cta,.ftr,.btn{display:none}}
+.getpdf{margin:0 0 18px}
+@media print{.tabs,.getpdf,.skip,.yantras{display:none}.hdr,.cta,.ftr,.btn{display:none}}
