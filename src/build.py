@@ -543,6 +543,9 @@ def stub(src, to):
 KEPT_OLD = ['articles.html', 'editorial-policy.html'] + [t[1] for t in TOOLS] + ['resources/' + x + '.html' for x in ['how-career-is-judged-from-kundli', 'how-d10-chart-helps-career-prediction', 'how-marriage-timing-is-checked', 'how-to-prepare-for-astrology-consultation', 'how-vedic-kundli-reading-works', 'vedic-astrology-research-library', 'why-astrology-remedies-need-full-chart-analysis', 'why-dasha-and-transit-must-be-read-together', 'why-navamsa-is-important-for-marriage']] + [
         'posts/' + x + '.html' for x in ['aries-in-all-12-houses-vedic-astrology', 'how-to-judge-mahadasha-results-from-d1-d9-and-transit', 'ketu-mahadasha-to-venus-mahadasha', 'kundli-matching-before-marriage-36-gunas-manglik-dosha', 'leo-in-all-12-houses-vedic-astrology', 'sun-and-venus-in-1st-house', 'sun-in-12-houses-vedic-astrology', 'sun-in-1st-house-vedic-astrology', 'venus-and-health-framework', 'venus-in-10th-house-reputation-career-public-life', 'venus-in-1st-house', 'venus-in-8th-house-love-intimacy-health-transit', 'venus-in-all-12-houses', 'venus-in-houses-relationship-style', 'why-rahu-makes-you-obsessive', 'why-saturn-creates-emotional-isolation']]
 
+OLD_PREVIEWS = ['assets/om_bg.webp', 'assets/cosmic_banner.png', 'assets/venus_houses.png', 'assets/venus-8th-house.jpg', 'assets/service-marriage.webp', 'assets/blog/sun/sun-venus-1st-house-kundali.svg',
+                'assets/blog/sun/sun-in-12-houses-hero.png', 'assets/blog/sun/sun-1st-house-identity-hero.png', 'assets/blog/saturn/saturn-isolation-hero.png', 'assets/blog/rahu/rahu-obsession-hero.png',
+                'assets/blog/leo/leo-in-all-12-houses-hero.jpg', 'assets/blog/ketu/ketu-mahadasha-to-venus-mahadasha-hero.png', 'assets/blog/aries/aries-source-credibility.svg']
 import legacy
 KEPT = []
 
@@ -561,4 +564,13 @@ if __name__ == '__main__':
     extra.update(toolpages.files()); extra.update(newtools.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)
+    # Link previews saved by Threads, Facebook and others still ask for the old site's preview pictures. Give each old address the new picture.
+    from PIL import Image
+    share = Image.open(os.path.join(core.OUT, 'img', 'share.jpg')).convert('RGB')
+    for old in OLD_PREVIEWS:
+        dst = os.path.join(core.OUT, old); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if old.endswith('.svg'): open(dst, 'w', encoding='utf-8').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#532B2D"/><text x="600" y="335" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#F8F2E9">Shambhavaa</text></svg>')
+        elif old.endswith('.png'): share.quantize(96).save(dst, optimize=False)
+        elif old.endswith('.webp'): share.save(dst, 'WEBP', quality=80)
+        else: share.save(dst, 'JPEG', quality=82)
     print(len(PAGES), 'pages,', len(MOVED), 'moved addresses,', len(urls), 'addresses in the sitemap')

@@ -154,7 +154,7 @@ def render(p):
     if not PREVIEW and csp: head.append('<meta http-equiv="Content-Security-Policy" content="%s">' % csp)
     head += ['<meta name="referrer" content="strict-origin-when-cross-origin">', '<meta name="google-adsense-account" content="%s">' % ADSENSE,
              '<meta property="og:type" content="%s">' % p.get('ogtype', 'website'), '<meta property="og:site_name" content="Shambhavaa">', '<meta property="og:title" content="%s">' % e(title),
-             '<meta property="og:description" content="%s">' % e(desc), '<meta property="og:url" content="%s">' % canon(p['path']), '<meta property="og:image" content="%simg/share.jpg">' % SITE,
+             '<meta property="og:description" content="%s">' % e(desc), '<meta property="og:url" content="%s">' % canon(p['path']), '<meta property="og:image" content="%simg/share.jpg">' % SITE, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Shambhavaa: Vedic astrology readings with Arihant Saini">', '<meta name="twitter:image" content="%simg/share.jpg">' % SITE,
              '<meta name="twitter:card" content="summary_large_image">', '<meta name="theme-color" content="#532B2D">',
              '<link rel="icon" href="%s" sizes="any">' % href('favicon.ico'), '<link rel="apple-touch-icon" href="%s">' % href('img/icon-180.png'),
              '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % href('fonts/rozha-one-latin-400-normal.woff2'),
