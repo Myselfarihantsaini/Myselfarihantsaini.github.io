@@ -972,6 +972,18 @@ const CITIES=[
 document.getElementById('city').addEventListener('change',e=>{
   document.getElementById('manual').classList.toggle('hidden',e.target.value!=='manual');
 });
+const ZONE_OF={};   // place value -> time zone name, so the offset can be worked out for the birth date itself
+function zoneOffset(zone,y,m,d,h,mi){
+  try{
+    const t=Date.UTC(y,m-1,d,h,mi), f=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+    const q={}; f.formatToParts(new Date(t)).forEach(x=>{q[x.type]=+x.value;});
+    return (Date.UTC(q.year,q.month-1,q.day,q.hour,q.minute)-t)/3600000;
+  }catch(e){return null;}
+}
+function formDate(){   // the birth date and time typed so far, or today
+  const d=(document.getElementById('dob').value||'').split('-').map(Number), t=(document.getElementById('tob').value||'12:00').split(':').map(Number), n=new Date();
+  return d.length===3&&d[0]?[d[0],d[1],d[2],t[0]||12,t[1]||0]:[n.getFullYear(),n.getMonth()+1,n.getDate(),12,0];
+}
 function guessUtcOffset(lon){
   return Math.max(-12,Math.min(14,Math.round((lon/15)*4)/4));
 }
@@ -987,6 +999,7 @@ function selectLocation(loc, showStatus=true){
     sel.add(opt, Math.max(0, sel.options.length-1));
   }
   sel.value=value;
+  if(loc.zone) ZONE_OF[value]=loc.zone;
   document.getElementById('lat').value=Number(loc.lat).toFixed(4);
   document.getElementById('lon').value=Number(loc.lon).toFixed(4);
   document.getElementById('tz').value=Number(loc.tz).toString();
@@ -1011,21 +1024,22 @@ async function searchLocation(){
   if(!q){showErr('Type a city or place to search.');return;}
   clearErr();
   setLocationStatus('Searching location...');
+  const parts=q.split(',').map(x=>x.trim()).filter(Boolean), first=(parts[0]||q).toLowerCase(), hint=parts.slice(1).join(' ').toLowerCase();
   const local=CITIES
-    .filter(c=>c[0].toLowerCase().includes(q.toLowerCase()))
+    .filter(c=>c[0].toLowerCase().includes(first))
     .slice(0,5)
-    .map(c=>({name:`${c[0]}, India`, lat:c[1], lon:c[2], tz:5.5}));
+    .map(c=>({name:`${c[0]}, India`, lat:c[1], lon:c[2], tz:5.5, zone:'Asia/Kolkata'}));
   try{
-    const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&q=${encodeURIComponent(q)}`, {
+    const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=${encodeURIComponent(parts[0]||q)}`, {
       headers:{'Accept':'application/json'}
     });
     if(res.ok){
-      const remote=(await res.json()).map(p=>({
-        name:p.display_name,
-        lat:Number(p.lat),
-        lon:Number(p.lon),
-        tz:guessUtcOffset(Number(p.lon))
-      })).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));
+      const when=formDate();
+      const remote=(((await res.json()).results)||[]).map(p=>{
+        const z=p.timezone?zoneOffset(p.timezone,...when):null;
+        return {name:[p.name,p.admin1,p.country].filter(Boolean).join(', '), lat:Number(p.latitude), lon:Number(p.longitude), zone:p.timezone||'', tz:z===null?guessUtcOffset(Number(p.longitude)):z};
+      }).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));
+      if(hint) remote.sort((x,y)=>(y.name.toLowerCase().includes(hint)?1:0)-(x.name.toLowerCase().includes(hint)?1:0));
       const all=[...local, ...remote].filter((item,idx,arr)=>idx===arr.findIndex(x=>Math.abs(x.lat-item.lat)<.01&&Math.abs(x.lon-item.lon)<.01));
       renderLocationResults(all.slice(0,6));
       setLocationStatus(all.length?'Choose the correct place from the results.':'No result found. Use manual coordinates.');
@@ -1083,6 +1097,7 @@ function run(){
   }else{
     [lat,lon,tz]=cv.split(',').map(Number);
     if(isNaN(tz)) tz=5.5;
+    if(ZONE_OF[cv]){const z=zoneOffset(ZONE_OF[cv],Y,Mo,D,hh,mm); if(z!==null) tz=z;}
   }
 
   try{

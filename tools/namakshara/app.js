@@ -477,7 +477,7 @@ function localFallback(q){
 }
 async function geocodeLive(q){
   try{
-    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q.split(',')[0].trim()||q)}&count=6&language=en&format=json`);
     if(!r.ok) throw 0;
     const j=await r.json();
     return (j.results||[]).map(x=>({
