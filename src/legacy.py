@@ -194,7 +194,9 @@ def articles():
     groups = re.sub(r'<section class="sec ([a-z]*)">', lambda m, c=iter(range(99)): '<section class="sec %s" id="g%d">' % (m.group(1), next(c)), groups)
     return (phead('Articles and guides', 'Planets, signs, periods and the questions people bring to a reading, explained in plain words.', crumbs=[], extra='<p class="small" style="color:var(--hot)">%d articles and %d guides</p><p class="dots small" style="color:var(--hot)">%s</p>' % (len(POSTS), len(GUIDES), jump))
       + sec('<div class="grid2"><div class="stack"><h2>Start with your question</h2><p>New to kundli reading? These short guides explain how a reading works, what to prepare, and what a chart cannot tell you.</p></div><div>%s</div></div>' % start, 'wash')
-      + groups)
+      + groups
+      + sec('<div class="grid2"><div class="stack"><h2>More on the journal</h2><p>Planet-by-house guides and yearly forecasts by sign are on the Shambhavaa journal, a separate site kept only for reading.</p></div>'
+            '<div><p><a class="btn dark" href="https://shambhavaa.blog/" rel="noopener">Open the journal</a></p></div></div>', 'wash'))
 
 def editorial():
     s = open(os.path.join(LEG, 'editorial-policy.html'), encoding='utf-8').read()
