@@ -42,9 +42,13 @@
 
   // 3. Phone menu
   var mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
-  if (mb && nav) mb.addEventListener('click', function () {
-    var open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+  if (mb && nav) {
+    var setMenu = function (open) { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); if (!open) mb.focus(); };
+    mb.addEventListener('click', function () { var open = !nav.classList.contains('open'); setMenu(open); if (open) { var x = nav.querySelector('.nav-x'); if (x) x.focus(); } });
+    var nx = nav.querySelector('.nav-x'); if (nx) nx.addEventListener('click', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== mb) setMenu(false); });
+  }
 
   // 4. Question picker on the home page
   var pick = document.getElementById('picker');

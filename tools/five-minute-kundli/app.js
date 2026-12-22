@@ -263,7 +263,9 @@ const DASHA={
    hi:["detach, andar-mukhi aur spiritual time","Ant, chhodna, research, moksha aur achanak samajh; material thoda khokhla lagta.","Andar ki taraf jao — spirituality aur skill badhte hain; jo poora ho gaya use chhodo."],
    rem:{en:"Worship Gaṇeśa, feed dogs, practice meditation, keep faith through the fog.",hi:"Ganesh upasna, kutton ko khilao, dhyan karo, dhundh mein bhi vishwas rakho."}}
 };
-const PLANET_HI_NAME={Sun:'Sūrya',Moon:'Chandra',Mars:'Maṅgal',Mercury:'Budh',Jupiter:'Guru',Venus:'Śukra',Saturn:'Śani',Rahu:'Rāhu',Ketu:'Ketu'};
+const PLANET_NAMES_HI={Sun:'Sūrya',Moon:'Chandra',Mars:'Maṅgal',Mercury:'Budh',Jupiter:'Guru',Venus:'Śukra',Saturn:'Śani',Rahu:'Rāhu',Ketu:'Ketu'};
+// In English the reading says Jupiter, Saturn; in Hinglish it says Guru, Śani. One name per planet in one reading.
+const PLANET_HI_NAME=new Proxy({},{get:(_,k)=>(typeof LANG!=='undefined'&&LANG==='en')?(k in PLANET_NAMES_HI?k:undefined):PLANET_NAMES_HI[k]});
 
 // Career field by the planet dominating the 10th house
 const CAREER_FIELDS={
@@ -433,12 +435,12 @@ function drawKundli(chart,mode){
 /* ============================================================
    RENDER: READING
    ============================================================ */
-let CURRENT=null, LANG='en';
+let CURRENT=null, LANG='en', LASTMETA=null;
 
 function ordinal(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 function digWord(d,L){
-  if(L==='en') return d==='exalted'?'strong (exalted)':d==='debilitated'?'under pressure (debilitated)':d==='own'?'comfortable (own sign)':'placed';
-  return d==='exalted'?'mazboot (uchcha)':d==='debilitated'?'dabaav mein (neecha)':d==='own'?'apne ghar (comfortable)':'sthit';
+  if(L==='en') return d==='exalted'?'strong (exalted)':d==='debilitated'?'under pressure (debilitated)':d==='own'?'comfortable (own sign)':'of ordinary strength';
+  return d==='exalted'?'mazboot (uchcha)':d==='debilitated'?'dabaav mein (neecha)':d==='own'?'apne ghar (comfortable)':'saamaanya bal mein';
 }
 
 function renderReading(){
@@ -475,14 +477,14 @@ function renderReading(){
   // career: 10th sign + its lord, and dasha lord help
   const tenthSign=(lagna+9)%12;
   const careerPara = L==='en'
-    ? `Your 10th house of career falls in <b>${SIGNS[tenthSign].n}</b>, so your public path carries a ${SIGNS[tenthSign].el.toLowerCase()}-element flavour — ${HOUSES.en[mahaRec.house-1]} are emphasised in your work life now. Sun in ${ordinal(c.recs.Sun.house)} house shows where you want to be seen.`
+    ? `Your 10th house of career falls in <b>${SIGNS[tenthSign].n}</b>, so your public path carries ${/^[aeiou]/i.test(SIGNS[tenthSign].el)?'an':'a'} ${SIGNS[tenthSign].el.toLowerCase()}-element flavour — ${HOUSES.en[mahaRec.house-1]} are emphasised in your work life now. Sun in ${ordinal(c.recs.Sun.house)} house shows where you want to be seen.`
     : `Career ka 10th house <b>${SIGNS[tenthSign].n}</b> mein hai, to aapka public path ${SIGNS[tenthSign].el.toLowerCase()}-element wala hai — abhi kaam mein ${HOUSES.hi[mahaRec.house-1]} pe focus hai. Surya ${c.recs.Sun.house}th house mein — wahin aap dikhna chahte ho.`;
 
   // relationships: 7th sign + venus
   const seventhSign=(lagna+6)%12;
   const ve=c.recs.Venus;
   const relPara = L==='en'
-    ? `Partnership (7th house) shows in <b>${SIGNS[seventhSign].n}</b> — you're drawn to partners who are ${LAGNA.en[seventhSign].split('—')[0].trim()} Venus, the planet of love, is ${dignityWord(ve.dignity)} in your ${ordinal(ve.house)} house (${HOUSES.en[ve.house-1]}), shading how affection and comfort reach you.`
+    ? `Partnership (7th house) shows in <b>${SIGNS[seventhSign].n}</b> — you're drawn to partners who are ${LAGNA.en[seventhSign].split('—')[0].trim().replace(/[.,;]+$/,'')}. Venus, the planet of love, is ${dignityWord(ve.dignity)} in your ${ordinal(ve.house)} house (${HOUSES.en[ve.house-1]}), shading how affection and comfort reach you.`
     : `Shaadi/partnership (7th house) <b>${SIGNS[seventhSign].n}</b> mein — aapko aise partner pasand jo ${LAGNA.hi[seventhSign].split('—')[0].trim()} Shukra (pyaar ka grah) ${ve.house}th house mein ${dignityWord(ve.dignity)} hai (${HOUSES.hi[ve.house-1]}), jo batata hai pyaar aur sukoon kaise aate hain.`;
 
   const nowPara = L==='en'
@@ -511,8 +513,9 @@ function planetsInHouse(c,h){ return PLANET_ORDER.filter(p=>c.recs[p].house===h)
 
 // scan upcoming maha→antar periods; return windows whose antardasha lord is in lordSet
 function favorableWindows(c,lordSet,opt){
+  // A sub-period whose own lord is in the set comes first. A match on the main period alone is used only when no sub-period matches.
   const birth=c.seq[0].start, now=Date.now();
-  const out=[];
+  const hit=[], soft=[];
   for(const maha of c.seq){
     const mi=DLORDS.indexOf(maha.lord);
     let cur=maha.start;
@@ -522,14 +525,13 @@ function favorableWindows(c,lordSet,opt){
       const st=cur, en=cur+yrs*YR_MS; cur=en;
       if(en<=now) continue;                         // already passed
       if(opt.minAge && (en-birth)/YR_MS < opt.minAge) continue; // before relevant age
-      const strong = lordSet.has(ld) && lordSet.has(maha.lord); // both → high
-      if(lordSet.has(ld) || (opt.allowMaha && lordSet.has(maha.lord))){
-        out.push({maha:maha.lord,antar:ld,start:st,end:en,strong});
-      }
+      const w={maha:maha.lord,antar:ld,start:st,end:en,strong:lordSet.has(ld)&&lordSet.has(maha.lord)};
+      if(lordSet.has(ld)) hit.push(w);
+      else if(opt.allowMaha && lordSet.has(maha.lord)) soft.push(w);
     }
-    if(out.length>=(opt.count||2)+2) break;
+    if(hit.length>=(opt.count||2)+2) break;
   }
-  return out.slice(0,opt.count||2);
+  return (hit.length?hit:soft).slice(0,opt.count||2);
 }
 function fmtWin(ms){return new Date(ms).toLocaleDateString(undefined,{month:'short',year:'numeric'});}
 
@@ -572,7 +574,7 @@ function renderQuestions(){
       : `Sabse saaf partnership-friendly daśā abhi dikhaye gaye stretch ke bahar hai — chal rahi ${PLANET_HI_NAME[ml]} phase main trigger nahi hai. Tab tak Śukra ko mazboot karo (upaay dekho), darwaaza khula rehta hai.`;
   }
   const q2note = L==='en'
-    ? ` <span style="color:var(--ink-faint)">★ = an especially strong window. These are openings, not exact dates — readiness and effort still matter.</span>`
+    ? ` <span style="color:var(--ink-faint)">★ = an especially strong window. These are openings, not exact dates — readiness and effort still matter. If several answers on this page name the same period, it is because one planet’s sub-period runs then and that planet touches all of those areas in your chart.</span>`
     : ` <span style="color:var(--ink-faint)">★ = khaas mazboot window. Ye openings hain, fixed taarikh nahi — taiyari aur koshish bhi maayne rakhti hai.</span>`;
 
   /* 3 — Career (field + job/business + govt + foreign + timing) */
@@ -675,7 +677,8 @@ function renderLifeAreas(){
   const R=p=>c.recs[p];
   const dw=d=>digWord(d,L);
   const area=h=>(L==='en'?HOUSES.en:HOUSES.hi)[h-1];
-  const win=(set,opt)=>{const w=favorableWindows(c,set,Object.assign({count:1,allowMaha:true},opt));return w.length?`${fmtWin(w[0].start)} – ${fmtWin(w[0].end)}`:null;};
+  // The lords of the houses concerned come first. General significators (Jupiter, Venus and so on) are used only when no house lord's sub-period is coming.
+  const win=(set,opt,extra)=>{let w=favorableWindows(c,set,Object.assign({count:1},opt)); if(!w.length) w=favorableWindows(c,new Set([...set,...(extra||[])]),Object.assign({count:1,allowMaha:true},opt)); return w.length?`${fmtWin(w[0].start)} – ${fmtWin(w[0].end)}`:null;};
   const malefics=p=>['Mars','Saturn','Rahu','Ketu','Sun'].includes(p);
   const items=[];
 
@@ -695,10 +698,10 @@ function renderLifeAreas(){
   (()=>{
     const l2=lord(2), l11=lord(11), r2=R(l2), r11=R(l11), ju=R('Jupiter');
     const dhana = (r2.house===11||r11.house===2||r2.house===r11.house||[2,11].includes(r2.house)||[2,11].includes(r11.house));
-    const w=win(new Set([l2,l11,'Jupiter','Venus']),{minAge:18});
+    const w=win(new Set([l2,l11]),{minAge:18},['Jupiter','Venus']);
     const t=L==='en'?['Wealth & finances','धन']:['Dhan / paisa','धन'];
     const a=L==='en'
-      ? `Income (11th lord <b>${PLANET_HI_NAME[l11]}</b>) is ${dw(r11.dignity)} in your ${ordinal(r11.house)}, and savings (2nd lord <b>${PLANET_HI_NAME[l2]}</b>) ${dw(r2.dignity)}. ${dhana?'There is a genuine wealth-building combination here.':'Wealth builds steadily rather than in sudden jumps.'} Jupiter, the money significator, is ${dw(ju.dignity)}.${w?` Finances clearly improve around <b>${w}</b>.`:''}`
+      ? `Income (11th lord <b>${PLANET_HI_NAME[l11]}</b>) is ${dw(r11.dignity)} in your ${ordinal(r11.house)}, and savings (2nd lord <b>${PLANET_HI_NAME[l2]}</b>) is ${dw(r2.dignity)}. ${dhana?'There is a genuine wealth-building combination here.':'Wealth builds steadily rather than in sudden jumps.'} Jupiter, the money significator, is ${dw(ju.dignity)}.${w?` Finances clearly improve around <b>${w}</b>.`:''}`
       : `Income (11th lord <b>${PLANET_HI_NAME[l11]}</b>) aapke ${ordinal(r11.house)} mein ${dw(r11.dignity)} hai, aur savings (2nd lord <b>${PLANET_HI_NAME[l2]}</b>) ${dw(r2.dignity)}. ${dhana?'Yahan asli wealth-building yog hai.':'Paisa achanak nahi, dheere-dheere banta hai.'} Jupiter (dhan karaka) ${dw(ju.dignity)} hai.${w?` Finances saaf taur par <b>${w}</b> ke aas-paas behtar hote hain.`:''}`;
     items.push({t,a});
   })();
@@ -707,11 +710,24 @@ function renderLifeAreas(){
   (()=>{
     const l5=lord(5), r5=R(l5), ju=R('Jupiter');
     const afflict=inH(5).filter(p=>['Mars','Saturn','Rahu','Ketu'].includes(p));
-    const w=win(new Set([l5,'Jupiter']),{minAge:20});
+    const rng=x=>`${fmtWin(x.start)} – ${fmtWin(x.end)}`;
+    const mw=favorableWindows(c,new Set(['Venus','Jupiter',lord(7),lord(2),lord(11),...inH(7)]),{count:1,minAge:19,allowMaha:true})[0];
+    const cw=favorableWindows(c,new Set([l5,'Jupiter']),{count:2,minAge:20,allowMaha:true});
+    const same=!!(mw&&cw.length&&cw[0].start===mw.start);   // the first period for children is also the first period for marriage
+    const pick=same?cw[1]:cw[0];
+    const lead=l5==='Jupiter'
+      ? (L==='en'?`Your 5th house (children) is led by <b>Jupiter</b>, which is also the planet that stands for children. It is ${dw(ju.dignity)} in your ${ordinal(ju.house)} house.`
+                 :`5th house (santaan) ko <b>${PLANET_HI_NAME[l5]}</b> chalata hai, jo santaan ka karaka bhi hai. Yeh aapke ${ordinal(ju.house)} house mein ${dw(ju.dignity)} hai.`)
+      : (L==='en'?`Your 5th house (children) is led by <b>${PLANET_HI_NAME[l5]}</b> (${dw(r5.dignity)} in the ${ordinal(r5.house)}). Jupiter, the planet that stands for children, is ${dw(ju.dignity)} in your ${ordinal(ju.house)} house.`
+                 :`5th house (santaan) ko <b>${PLANET_HI_NAME[l5]}</b> chalata hai (${ordinal(r5.house)} mein ${dw(r5.dignity)}). ${PLANET_HI_NAME['Jupiter']} (santaan karaka) aapke ${ordinal(ju.house)} house mein ${dw(ju.dignity)} hai.`);
+    const when=!cw.length?'':same
+      ? (L==='en'?` The period that favours marriage (<b>${rng(mw)}</b>) also favours children.${pick?` If you are not yet married, read the next one for children: <b>${rng(pick)}</b>.`:' If you are not yet married, the timing for children is read after the wedding.'}`
+                 :` Jo period shaadi ke liye achha hai (<b>${rng(mw)}</b>) wahi santaan ke liye bhi achha hai.${pick?` Agar abhi shaadi nahi hui, to santaan ke liye agla period dekho: <b>${rng(pick)}</b>.`:' Agar abhi shaadi nahi hui, to santaan ka samay shaadi ke baad dekha jaata hai.'}`)
+      : (L==='en'?` The favourable window is around <b>${rng(pick)}</b>.`:` Favourable window <b>${rng(pick)}</b> ke aas-paas.`);
     const t=L==='en'?['Children & progeny','संतान']:['Santaan / children','संतान'];
     const a=L==='en'
-      ? `Your 5th house (children) is led by <b>${PLANET_HI_NAME[l5]}</b> (${dw(r5.dignity)} in the ${ordinal(r5.house)}), with Jupiter, the child-significator, ${dw(ju.dignity)}. ${afflict.length?`With ${afflict.map(p=>PLANET_HI_NAME[p]).join('/')} in the 5th, there can be some delay or care needed — not denial.`:'The signs for children are supportive.'}${w?` The favourable window is around <b>${w}</b>.`:''}`
-      : `5th house (santaan) ko <b>${PLANET_HI_NAME[l5]}</b> chalata hai (${ordinal(r5.house)} mein ${dw(r5.dignity)}), aur Jupiter (santaan karaka) ${dw(ju.dignity)} hai. ${afflict.length?`5th mein ${afflict.map(p=>PLANET_HI_NAME[p]).join('/')} hone se thodi der ya extra dhyaan ho sakta hai — denial nahi.`:'Santaan ke sanket supportive hain.'}${w?` Favourable window <b>${w}</b> ke aas-paas.`:''}`;
+      ? `${lead} ${afflict.length?`With ${afflict.map(p=>PLANET_HI_NAME[p]).join('/')} in the 5th, there can be some delay or care needed. It is not a denial.`:'The signs for children are supportive.'}${when}`
+      : `${lead} ${afflict.length?`5th mein ${afflict.map(p=>PLANET_HI_NAME[p]).join('/')} hone se thodi der ya extra dhyaan ho sakta hai. Yeh denial nahi hai.`:'Santaan ke sanket supportive hain.'}${when}`;
     items.push({t,a});
   })();
 
@@ -728,11 +744,11 @@ function renderLifeAreas(){
   // 5. Property & vehicles
   (()=>{
     const l4=lord(4), r4=R(l4), ma=R('Mars'), ve=R('Venus');
-    const w=win(new Set([l4,'Mars','Venus']),{minAge:22});
+    const w=win(new Set([l4]),{minAge:22},['Mars','Venus']);
     const t=L==='en'?['Property & vehicles','भूमि-वाहन']:['Property & vehicle','भूमि-वाहन'];
     const a=L==='en'
-      ? `Home and land (4th lord <b>${PLANET_HI_NAME[l4]}</b>, ${dw(r4.dignity)}; Mars ${dw(ma.dignity)}) and vehicles (Venus ${dw(ve.dignity)}) are ${['exalted','own'].includes(r4.dignity)?'strongly indicated':'achievable with steady effort'}.${w?` A good time to acquire property or a vehicle is around <b>${w}</b>.`:''}`
-      : `Ghar-zameen (4th lord <b>${PLANET_HI_NAME[l4]}</b>, ${dw(r4.dignity)}; Mangal ${dw(ma.dignity)}) aur vahan (Shukra ${dw(ve.dignity)}) ${['exalted','own'].includes(r4.dignity)?'strongly indicated':'steady mehnat se possible'} hain.${w?` Property/vehicle lene ka accha time <b>${w}</b> ke aas-paas.`:''}`;
+      ? `Home and land (4th lord <b>${PLANET_HI_NAME[l4]}</b>, ${dw(r4.dignity)}${l4==='Mars'?'':`; Mars ${dw(ma.dignity)}`}) and vehicles (${l4==='Venus'?'the same planet':`Venus ${dw(ve.dignity)}`}) are ${['exalted','own'].includes(r4.dignity)?'strongly indicated':'achievable with steady effort'}.${w?` A good time to acquire property or a vehicle is around <b>${w}</b>.`:''}`
+      : `Ghar-zameen (4th lord <b>${PLANET_HI_NAME[l4]}</b>, ${dw(r4.dignity)}${l4==='Mars'?'':`; ${PLANET_HI_NAME['Mars']} ${dw(ma.dignity)}`}) aur vahan (${l4==='Venus'?'wahi grah':`${PLANET_HI_NAME['Venus']} ${dw(ve.dignity)}`}) ${['exalted','own'].includes(r4.dignity)?'strongly indicated':'steady mehnat se possible'} hain.${w?` Property/vehicle lene ka accha time <b>${w}</b> ke aas-paas.`:''}`;
     items.push({t,a});
   })();
 
@@ -740,7 +756,7 @@ function renderLifeAreas(){
   (()=>{
     const l12=lord(12), r12=R(l12), rahu=R('Rahu');
     const yes = r12.house!==12 || inH(12).length || rahu.house===12 || [9,12].includes(rahu.house) || inH(9).includes('Rahu');
-    const w=win(new Set([l12,lord(9),'Rahu']),{minAge:18});
+    const w=win(new Set([l12,lord(9)]),{minAge:18},['Rahu']);
     const t=L==='en'?['Foreign & travel','विदेश यात्रा']:['Videsh / travel','विदेश यात्रा'];
     const a=L==='en'
       ? `Foreign connections (12th lord <b>${PLANET_HI_NAME[l12]}</b> in the ${ordinal(r12.house)}; Rahu in the ${ordinal(rahu.house)}) are ${yes?'clearly present — travel or settling abroad is realistic':'mild — travel happens but settling abroad is less emphasised'}.${w?` Movement is most likely around <b>${w}</b>.`:''}`
@@ -871,7 +887,8 @@ function renderTransits(){
   `;
 }
 
-function showResult(c,meta){
+function showResult(c,meta,keep){
+  LASTMETA=meta;
   CURRENT=c;
   document.getElementById('rName').textContent=meta.name||'Unnamed chart';
   document.getElementById('rBorn').textContent=meta.bornStr;
@@ -921,7 +938,7 @@ function showResult(c,meta){
 
   const res=document.getElementById('result');
   res.classList.add('show');
-  res.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!keep) res.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function drawCurrentKundli(mode){
   document.getElementById('kundli').innerHTML=drawKundli(CURRENT,mode);
@@ -1134,7 +1151,8 @@ document.getElementById('chartToggle').addEventListener('click',e=>{
 document.getElementById('langSeg').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   document.querySelectorAll('#langSeg button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); LANG=b.dataset.lang; renderQuestions(); renderTransits(); renderLifeAreas(); renderReading();
+  b.classList.add('on'); LANG=b.dataset.lang; if(CURRENT&&LASTMETA) showResult(CURRENT,LASTMETA,true);   // the summary cards and table change language too
+  renderQuestions(); renderTransits(); renderLifeAreas(); renderReading();
 });
 document.getElementById('printBtn').addEventListener('click',()=>{
   document.querySelectorAll('#lifeAreas details').forEach(d=>d.open=true);
