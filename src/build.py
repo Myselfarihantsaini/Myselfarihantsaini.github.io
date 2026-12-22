@@ -145,6 +145,7 @@ def home():
      '<div class="acts">%s<a href="%s" rel="noopener">Ask on WhatsApp first</a></div><p class="fee">Readings from %s. Full reading %s: a 30 to 45 minute call, with a written summary.</p></div><div class="pic">%s</div></section>' % (
          btn('Book a reading', 'book/'), ASK, fee('one'), fee('full'), img('reading-a-birth-chart-by-hand', 'A hand drawing a North Indian birth chart on handmade paper, beside a brass lamp and a compass', 1500, 1364, lazy=False)),
      sec('<h2>What is on your mind?</h2><p class="lede" style="margin-top:14px">Your birth chart has twelve houses, and every question lives in a few of them. Pick yours to see where I look.</p>' + picker),
+     today.home_section(),
      newtools.sky_section(),
      sec('<h2>Where to start</h2><p class="lede" style="margin-top:14px">Fees are shown for your country.</p>' + tiers()),
      sec('<h2 style="color:var(--ink)">From the articles</h2><div class="rows" style="margin-top:28px">%s</div><p style="margin-top:24px"><a href="%s"><strong>All articles and guides</strong></a></p>' % (
@@ -469,7 +470,7 @@ METHODS = [('Vedic astrology', 'The classical Indian system: houses, lords, stre
 def methods(): return sec('<h2>What I work with</h2><p class="lede" style="margin-top:14px">One chart, read through more than one system, so that each checks the others.</p><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in METHODS))
 
 import toolpages, newtools
-TOOLS = ([(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
+TOOLS = ([('How will your day be?', 'today/', 'Today for your Moon sign, from where the Moon is right now. Updates by itself every day.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
          + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
 core.MENU_TOOLS = TOOLS
 @page('tools/index.html', 'Free Vedic astrology tools: kundli, matching, Sade Sati', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
@@ -549,7 +550,7 @@ KEPT_OLD = ['articles.html', 'editorial-policy.html'] + [t[1] for t in TOOLS] + 
 OLD_PREVIEWS = ['assets/om_bg.webp', 'assets/cosmic_banner.png', 'assets/venus_houses.png', 'assets/venus-8th-house.jpg', 'assets/service-marriage.webp', 'assets/blog/sun/sun-venus-1st-house-kundali.svg',
                 'assets/blog/sun/sun-in-12-houses-hero.png', 'assets/blog/sun/sun-1st-house-identity-hero.png', 'assets/blog/saturn/saturn-isolation-hero.png', 'assets/blog/rahu/rahu-obsession-hero.png',
                 'assets/blog/leo/leo-in-all-12-houses-hero.jpg', 'assets/blog/ketu/ketu-mahadasha-to-venus-mahadasha-hero.png', 'assets/blog/aries/aries-source-credibility.svg']
-import legacy, forecast2027
+import legacy, forecast2027, today
 KEPT = []
 
 if __name__ == '__main__':
@@ -565,7 +566,7 @@ if __name__ == '__main__':
     for f in PAYROLL: extra[f] = away(SITE + 'payroll/' + f.replace('/index.html', '').replace('.html', ''))
     extra['post.html'] = old_post()
     extra['90b17837b702935c7c273efb018646ef.txt'] = '90b17837b702935c7c273efb018646ef'   # IndexNow key: lets Bing and other engines accept change notices for this site
-    extra.update(toolpages.files()); extra.update(newtools.files())
+    extra.update(toolpages.files()); extra.update(newtools.files()); extra.update(today.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)
     # Link previews saved by Threads, Facebook and others still ask for the old site's preview pictures. Give each old address the new picture.

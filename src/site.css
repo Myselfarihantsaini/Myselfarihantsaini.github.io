@@ -182,3 +182,26 @@ details>summary{cursor:pointer;font-weight:650}
 tr.now td{background:var(--hot)}select{font:inherit;font-size:18px;min-height:52px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);width:100%;border-radius:0}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.tier{border:1.5px solid var(--deep);padding:28px 24px;display:flex;flex-direction:column;gap:10px;background:#fff}.tier h3{font-size:22px}.tier .amt{font-family:var(--rz);font-size:44px;line-height:1;color:var(--key);margin:4px 0 6px}.tier.deep{background:var(--deep)}.tier.deep h3,.tier.deep .amt,.tier.deep .amt *{color:var(--on)}.tier.deep .tag{color:var(--hot)}.tier .go{margin-top:auto;padding-top:14px}@media (max-width:900px){.tiers{grid-template-columns:1fr}}
 @media print{.tabs,.getpdf,.skip,.yantras{display:none}.hdr,.cta,.ftr,.btn{display:none}}
+
+/* "How will your day be?": the Moon wheel and the day's reading */
+.tdy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px clamp(28px,5vw,72px);align-items:center}
+.tdy-pic{text-align:center}
+.tdy-w{max-width:340px;width:100%;height:auto}
+.tdy-w .s{fill:var(--page);stroke:var(--deep);stroke-width:1.5}
+.tdy-w .me .s{fill:var(--hot)}
+.tdy-w .mo .s{fill:var(--deep)}
+.tdy-w text{font-family:var(--tx);font-size:12px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.tdy-w .mo text{fill:var(--on)}
+.tdy-w .c1{font-size:11px;font-weight:500;fill:var(--soft)}
+.tdy-w .c2{font-family:var(--rz);font-size:19px;font-weight:400;fill:var(--deep)}
+.tdy-w .dark{fill:var(--deep)}
+.tdy-w .lit{fill:var(--btn)}
+.tdy-w .rim{fill:none;stroke:var(--deep);stroke-width:1.5}
+.tdy-head{font-family:var(--rz);font-size:clamp(26px,4vw,34px);line-height:1.15;color:var(--deep);margin:6px 0 12px}
+.tdy-txt p+p{margin-top:12px}
+.tdy-next{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.tdy-next li{padding:10px 0;border-bottom:1px solid var(--line)}
+.tdy-panch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0 32px;margin-top:36px;border-top:2px solid var(--deep)}
+.tdy-panch div{padding:14px 0;border-bottom:1px solid var(--line)}
+.tdy-panch .wide{grid-column:1/-1}
+.tdy-panch b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
