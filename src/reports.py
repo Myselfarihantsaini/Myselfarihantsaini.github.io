@@ -82,6 +82,27 @@ career = panel('Career report', 'This file shows how a career question is read, 
  + '<h3>Periods ahead</h3>' + table(['Period', 'Dates'], [(a + ' main period, ' + b + ' sub-period', fd(s) + ' to ' + fd(e)) for a, b, s, e in AD])
  + MORE % '</li><li>'.join(['The kind of work your chart backs, read from the 10th house, its lord and D10.', 'My reading of each window for your own question.', 'The same checks for the years after, and remedies that fit your chart.'])))
 
+# ---------------------------------------------------------------- Finance
+def d2(l):   # hora, as in kundli.py: Leo is the Sun's hora, Cancer the Moon's
+    sg = int(l // 30) % 12; d = l % 30; odd = sg % 2 == 0
+    return (4 if d < 15 else 3) if odd else (3 if d < 15 else 4)
+sub2, sub11 = sub(KC[1]), sub(KC[10])
+GAIN = (2, 6, 10, 11)
+assert d2(PL['Jupiter'][0]) == 4 and any(h in GAIN for h in sig(sub2)) and not any(h in GAIN for h in sig(sub11)), 'finance sample wording no longer matches the chart'
+assert all(h in sig('Sun') for h in (6, 10, 11)) and all(h in sig('Moon') for h in (6, 10, 11))
+cusp = lambda i: '%s %s' % (SIGN[int(KC[i] // 30)], deg(KC[i]).replace("'", '′'))
+finance = panel('Finance report', 'This file shows how a money question is read: earned income, savings and gains, each checked in turn.', (2, 11, 6, 10), (
+ '<h3 style="margin-top:0">Where it sits</h3><ul class="lines"><li><strong>2nd house, income and savings:</strong> Pisces, with Mercury (%s), in its sign of debilitation. Jupiter, lord of Pisces, sits in an angle from the rising sign, which is one of the classical conditions that cancel a debilitation.</li><li><strong>Lord of the 2nd and the 11th:</strong> Jupiter, at %s. It holds the same sign in D9, which adds strength.</li><li><strong>11th house, gains:</strong> Sagittarius, with Rahu (%s).</li></ul>' % (where('Mercury'), where('Jupiter'), where('Rahu')),
+ '<h3>The five checks</h3>' + checks([
+  ('1. Birth chart', 'One planet, Jupiter, rules both the 2nd and the 11th house. It sits in the 7th house, an angle, and aspects the 11th house and the rising sign.', 'Promised'),
+  ('2. D2, the wealth chart', 'In D2 Jupiter falls in the Sun’s hora (Leo). Jupiter is counted as strong there.', 'Supported'),
+  ('3. KP sub-lord', 'The sub-lord of the 2nd cusp (%s) is the %s. It signifies the %s houses: income through work. The sub-lord of the 11th cusp (%s) is %s. It signifies the %s houses, and none of the 2nd, 6th, 10th or 11th.' % (cusp(1), sub2, hs(sig(sub2)), cusp(10), sub11, hs(sig(sub11))), 'Yes for earned income. No for sudden gains.'),
+  ('4. Dasha', 'The Sun runs its sub-period from 22 January to 29 November 2027 and signifies the %s houses. The Moon follows until 29 April 2029 and signifies the %s houses. Both include the 6th, 10th and 11th.' % (hs(sig('Sun')), hs(sig('Moon'))), 'Active from 22 January 2027'),
+  ('5. Transits', 'Saturn is in Pisces, the 2nd house, until 3 June 2027. Jupiter in Cancer aspects the same house from 25 January to 26 June. Both act on it together from 25 January to 3 June.', '25 January to 3 June 2027')])
+ + '<h3>What the report says</h3><p>The checks agree on earned income and savings for one window in 2027: <strong>25 January to 3 June</strong>. Saturn in the 2nd house asks for steady saving in those months. The report advises against speculation, because the 11th cusp does not support sudden gains.</p><p class="small">This is a reading of timing. It is not financial advice, and where you put money is for you and a qualified adviser.</p>'
+ + '<h3>Periods ahead</h3>' + table(['Period', 'Dates'], [(a + ' main period, ' + b + ' sub-period', fd(s) + ' to ' + fd(e)) for a, b, s, e in AD])
+ + MORE % '</li><li>'.join(['Where your income comes from, read from the 2nd, 6th, 10th and 11th houses.', 'My reading of each window for your own question: a raise, a business, a loan or a purchase.', 'The same checks for the years after, and remedies that fit your chart.'])))
+
 # ---------------------------------------------------------------- Varshphal (annual chart)
 ns = PL['Sun'][0]; t = jd(dt.datetime(2027, 3, 13))
 for _ in range(60):
@@ -109,6 +130,6 @@ lk = ('<article class="file">' + HEAD % ('Lal Kitab report', deg(ASC), 'This fil
    '<li><strong>Remedies (upay).</strong> Simple, low-cost acts for the planets that need them, each with how long to keep it up.</li><li><strong>The year chart.</strong> The Lal Kitab chart for your running year, and what to watch in it.</li></ul>'
  + '<p class="note" style="margin-top:20px">I write the readings and remedies from the Lal Kitab for your own chart. A remedy copied from someone else’s chart can be wrong for yours, so none is printed here.</p></article>')
 
-for name, htmltext in (('love', love), ('career', career), ('varsha', varsha), ('lalkitab', lk)):
+for name, htmltext in (('love', love), ('career', career), ('finance', finance), ('varsha', varsha), ('lalkitab', lk)):
     open(os.path.join(S, 'sample-%s.html' % name), 'w', encoding='utf-8').write(htmltext)
 print('7th sub', sub7, sig(sub7), '| 10th sub', sub10, sig(sub10), '| Sun', sig('Sun'), '| return %d Mar %d:%02d' % (dd, int(hh), int((hh % 1) * 60)), '| muntha', SIGN[MU], (MU - VL) % 12 + 1)

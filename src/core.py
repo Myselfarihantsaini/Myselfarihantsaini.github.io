@@ -16,13 +16,15 @@ LIVE = SITE  # pages that already exist on the live site and are kept as they ar
 
 # Fees. India figures and the rupee anchors for other countries are Arihant's (rules, section 7).
 FEES = {
- 'IN': dict(s='₹', name='India', money='rupees', one='499', full='1,499', match='3,100', manifest='1,100', topic='', blueprint='', classes='5,551'),
- 'US': dict(s='$', name='the United States', money='US dollars', one='22', full='118', match='193', manifest='55', topic='59', blueprint='381', classes='60'),
- 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='18', full='92', match='151', manifest='43', topic='46', blueprint='297', classes='46'),
- 'EU': dict(s='€', name='Europe', money='euros', one='21', full='110', match='180', manifest='51', topic='55', blueprint='356', classes='56'),
- 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', full='182', match='298', manifest='84', topic='91', blueprint='588', classes='92'),
- 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='32', full='169', match='277', manifest='79', topic='85', blueprint='546', classes='85'),
+ 'IN': dict(s='₹', name='India', money='rupees', one='499', topic='', full='1,499', match='3,100', manifest='1,100', blueprint='', classes='5,551', rep='799', repv='899', replk='999'),
+ 'US': dict(s='$', name='the United States', money='US dollars', one='21', topic='59', full='119', match='199', manifest='55', blueprint='379', classes='59', rep='29', repv='33', replk='35'),
+ 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='17', topic='47', full='95', match='155', manifest='45', blueprint='295', classes='45', rep='23', repv='25', replk='27'),
+ 'EU': dict(s='€', name='Europe', money='euros', one='19', topic='55', full='109', match='185', manifest='49', blueprint='349', classes='55', rep='27', repv='31', replk='33'),
+ 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', topic='89', full='185', match='299', manifest='85', blueprint='585', classes='89', rep='45', repv='49', replk='55'),
+ 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='29', topic='85', full='169', match='285', manifest='79', blueprint='545', classes='85', rep='39', repv='47', replk='49'),
 }
+# rep = written reports (transit, love, career, finance); repv = varshphal; replk = Lal Kitab. 'year' and 'reports' show the same fee as rep.
+for _f in FEES.values(): _f['year'] = _f['reports'] = _f['rep']
 FEES['XX'] = dict(FEES['US'], name='your country')
 
 CUR = ''   # path of the page being written, e.g. 'book/index.html'
@@ -172,6 +174,9 @@ def write_all(extra_files):
     for f in os.listdir(os.path.join(A, 'fonts')): shutil.copy(os.path.join(A, 'fonts', f), os.path.join(OUT, 'fonts', f))
     for f in os.listdir(os.path.join(A, 'img')): shutil.copy(os.path.join(A, 'img', f), os.path.join(OUT, 'img', f))
     shutil.copy(os.path.join(A, 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
+    if os.path.isdir(os.path.join(A, 'pdf')):
+        os.makedirs(os.path.join(OUT, 'samples'), exist_ok=True)
+        for f in os.listdir(os.path.join(A, 'pdf')): shutil.copy(os.path.join(A, 'pdf', f), os.path.join(OUT, 'samples', f))
     shutil.copy(os.path.join(ROOT, 'src', 'site.css'), os.path.join(OUT, 'css', 'site.css'))
     js = open(os.path.join(ROOT, 'src', 'site.js'), encoding='utf-8').read().replace('/*FEES*/{}', json.dumps(FEES, ensure_ascii=False)).replace('/*PAY*/{}', json.dumps(dict(upi=UPI_ID, name=UPI_NAME)))
     if UPI_ID:

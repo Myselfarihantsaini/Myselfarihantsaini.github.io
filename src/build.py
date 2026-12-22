@@ -206,7 +206,7 @@ READINGS = [('One question', 'one-question/', 'one', 'One clear question, answer
 def readings():
     return (phead('Readings and fees', 'I do every reading myself, from your exact birth time. Fees are shown for your country.', extra='<p class="small" style="color:var(--hot)" data-feeline>Fees in US dollars</p>')
       + sec('<div class="rows">%s%s%s</div><p class="small" style="margin-top:18px"><span data-pay>Pay by Wise or Remitly. The payment link comes on WhatsApp.</span> <a href="%s">See a sample before you pay</a>.</p>' % (
-          ''.join(row(*r) for r in READINGS), row('Birth time rectification', 'birth-time-rectification/', 'rect', 'Your birth time narrowed down from dated events in your life.'), row('Written reports', 'reports/', 'reports', 'Transit, love and marriage, career, varshphal and Lal Kitab reports, each with a sample.'), href('samples/')))
+          ''.join(row(*r) for r in READINGS), row('Birth time rectification', 'birth-time-rectification/', 'rect', 'Your birth time narrowed down from dated events in your life.'), row('Written reports', 'reports/', 'reports', 'Transit, love and marriage, career, finance, varshphal and Lal Kitab reports as PDFs, each with a sample. Fees start here.'), href('samples/')))
       + sec('<h2>Start from your question</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3><a href="%s">%s</a></h3><p class="small">%s</p></div>' % (href(t['path'].replace('index.html', '')), t['ask'], t['why']) for t in TOPICS), 'band')
       + sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(BOOK_FAQ)))
 
@@ -325,26 +325,28 @@ def reviews():
       + sec('<h2 style="color:var(--ink)">How a review gets here</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div style="border-top:2px solid var(--ink);padding-top:14px"><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in
           [('1. You write it', 'In your own words, good or bad.'), ('2. I check it', 'I confirm that you took a reading. Nothing else is checked.'), ('3. It appears here', 'Unedited. Only private details, such as birth data, are removed.')]), 'band'))
 
-TABS = [('year', 'Transit and year ahead'), ('love', 'Love and marriage'), ('career', 'Career'), ('varsha', 'Varshphal'), ('lalkitab', 'Lal Kitab'), ('rect', 'Birth time rectification')]
-@page('samples/index.html', 'Sample report files: see what you get before you pay', 'Sample report files from Shambhavaa for one invented person: transit and year ahead, love and marriage, career, varshphal, Lal Kitab and birth time rectification.')
+PDFS = ('year', 'love', 'career', 'finance', 'varsha', 'rect')   # samples that also have a PDF (made by src/make_pdfs.py)
+TABS = [('year', 'Transit and year ahead'), ('love', 'Love and marriage'), ('career', 'Career'), ('finance', 'Finance'), ('varsha', 'Varshphal 2027'), ('lalkitab', 'Lal Kitab'), ('rect', 'Birth time rectification')]
+@page('samples/index.html', 'Sample report files: see what you get before you pay', 'Sample report files from Shambhavaa for one invented person: transit and year ahead, love and marriage, career, finance, varshphal 2027, Lal Kitab and birth time rectification. Each can be downloaded as a PDF.')
 def samples():
     rd = lambda n: open(os.path.join(S, 'sample-%s.html' % n), encoding='utf-8').read()
     return (phead('See what you get before you pay', 'These files are made for one invented person, so no client’s chart is shown. Your own file follows the same layout.', deep=False).replace('<h1>', '<h1 style="color:var(--key)">')
       + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="tabs" role="tablist">%s</div>%s</div>' % (
           ''.join('<button type="button" role="tab" data-tab="%s" aria-selected="%s">%s</button>' % (k, 'true' if i == 0 else 'false', n) for i, (k, n) in enumerate(TABS)),
-          ''.join('<div id="%s" style="container-type:inline-size;margin-bottom:32px">%s</div>' % (k, rd(k)) for k, n in TABS)))
+          ''.join('<div id="%s" style="container-type:inline-size;margin-bottom:32px">%s%s</div>' % (k, '<p class="getpdf"><a class="btn line" href="sample-%s.pdf" download>Download this sample as a PDF</a></p>' % k if k in PDFS else '', rd(k)) for k, n in TABS)))
 
 REPORTS = [('transit', 'Transit report', 'year', 'Where Saturn, Jupiter, Rahu and Ketu move in your chart through the year, month by month, set against the periods you are running.', 'dasha-transit-reading.html'),
  ('love', 'Love and marriage report', 'love', 'Your 5th and 7th houses, Venus, D9 and the KP sub-lord, with the windows your chart supports for a relationship or marriage.', ''),
  ('career', 'Career report', 'career', 'Your 10th, 6th, 2nd and 11th houses, D10 and the KP sub-lord, with the windows your chart supports for a change or a rise.', ''),
- ('varshphal', 'Varshphal report', 'varsha', 'Your annual chart, cast for the moment the Sun returns to its birth position: the year’s rising sign, the Muntha and the year lord.', ''),
+ ('finance', 'Finance report', 'finance', 'Your 2nd and 11th houses, D2 and the KP sub-lords, with the windows your chart supports for income and savings. A reading of timing, not financial advice.', 'money/'),
+ ('varshphal', 'Varshphal 2027 report', 'varsha', 'Your annual chart, cast for the moment the Sun returns to its birth position: the year’s rising sign, the Muntha and the year lord.', ''),
  ('lal-kitab', 'Lal Kitab report', 'lalkitab', 'Your chart read by the Lal Kitab: planet by planet, the debts of the chart, and simple remedies written for you.', '')]
-@page('reports/index.html', 'Written astrology reports', 'Written reports from Arihant Saini, each read from your own birth chart: transit, love and marriage, career, varshphal and Lal Kitab. See a sample of each before you pay.',
+@page('reports/index.html', 'Written astrology reports', 'Written reports from Arihant Saini, each read from your own birth chart and sent as a PDF: transit, love and marriage, career, finance, varshphal 2027 and Lal Kitab. Download a sample of each before you pay.',
       ld=lambda: [crumbs_ld('reports/index.html', [('Readings', 'astrology/')], 'Reports')])
 def reports():
-    rows = ''.join('<div class="row" id="%s"><div><h3>%s</h3><p>%s</p><p><a href="%s">See the sample</a>%s</p></div><div class="price"><a class="ask" href="%s" rel="noopener">Ask on WhatsApp</a></div></div>' % (
-        i, n, d, href('samples/#' + tab), ' · <a href="%s">More about this report</a>' % href(more) if more else '', wa('Namaste, I would like to ask about the ' + n + '.')) for i, n, tab, d, more in REPORTS)
-    return (phead('Written reports', 'Each report is written by me from your own birth chart and sent to you on WhatsApp. Every one has a sample you can read first.', crumbs=[('Readings', 'astrology/')])
+    rows = ''.join('<div class="row" id="%s"><div><h3>%s</h3><p>%s</p><p class="dots"><a href="%s">See the sample</a>%s%s</p></div><div class="price">%s<br><a class="ask" href="%s" rel="noopener">Order on WhatsApp</a></div></div>' % (
+        i, n, d, href('samples/#' + tab), '<a href="%s">Download the sample PDF</a>' % href('samples/sample-%s.pdf' % tab) if tab in PDFS else '', '<a href="%s">More about this report</a>' % href(more) if more else '', fee({'varshphal': 'repv', 'lal-kitab': 'replk'}.get(i, 'rep')), wa('Namaste, I would like to order the ' + n + '.')) for i, n, tab, d, more in REPORTS)
+    return (phead('Written reports', 'Each report is written by me from your own birth chart and sent to you as a PDF on WhatsApp. Every one has a sample you can read first.', crumbs=[('Readings', 'astrology/')])
       + sec('<div class="rows">%s</div>' % rows)
       + two('What every report has', ['Your chart and the exact positions it is read from.', 'The five checks for your question, one by one.', 'The windows that pass all five, or a plain “not this year”.', 'Remedies only when they fit, starting with free ones.'],
             'What to send', ['Your date, exact time and place of birth.', 'The question or the year you want read.', 'Anything that has already happened, with dates if you have them.']))
