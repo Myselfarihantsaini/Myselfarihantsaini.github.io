@@ -84,6 +84,7 @@ dict(slug='sade-sati-phases-dates-meaning', seo='Sade Sati explained: phases, da
 ''' + T(['While Saturn is in', 'First phase', 'Second phase', 'Third phase'], [('Pisces (until 3 June 2027, and again from 20 October)', 'Aries Moon', 'Pisces Moon', 'Aquarius Moon'), ('Aries (3 June to 20 October 2027)', 'Taurus Moon', 'Aries Moon', 'Pisces Moon')]) + '''
 <p>So people with an Aquarius Moon get a first break in June 2027, and people with a Taurus Moon get a first taste of it. Both are fully settled only in February 2028.</p>
 <p>The <a href="/tools/sade-sati/">Sade Sati calculator</a> lists every phase across your life with its dates.</p>
+<p>For the rest of the year, see <a href="/horoscope-2027/">2027 by Moon sign</a>.</p>
 <h2>The two shorter passages</h2>
 <p>Saturn’s two and a half years in the 4th sign and in the 8th sign from your Moon are called dhaiya, or small Sade Sati. The 4th is linked with home and peace of mind, and the 8th with sudden change. They are read the same way: as periods that ask for care, not as verdicts.</p>
 <h2>What decides how it goes</h2>
@@ -294,6 +295,7 @@ dict(slug='saturn-in-aries-2027-dates-by-moon-sign', seo='Saturn in Aries 2027: 
         ('Taurus', 'Not in Sade Sati', 'First phase', 'First phase')]) + '''
 <p>Between 20 October 2027 and February 2028 Saturn is back in Pisces, so the left-hand column applies again for those months.</p>
 <p>The shorter two-and-a-half-year passages (dhaiya) move as well. While Saturn is in Pisces they fall on Sagittarius and Leo Moons. When Saturn is in Aries they fall on Capricorn and Virgo Moons.</p>
+<p>The whole year for each sign is on the <a href="/horoscope-2027/">2027 by Moon sign</a> pages.</p>
 <p>For the exact dates of your own cycles, use the <a href="/tools/sade-sati/">Sade Sati calculator</a>. For what the phases mean, read <a href="/posts/sade-sati-phases-dates-meaning.html">Sade Sati explained</a>.</p>
 <h2>The house Saturn enters, by rising sign</h2>
 <p>A transit is read from the rising sign as well as from the Moon. This is the house Saturn moves into when it enters Aries.</p>

@@ -549,7 +549,7 @@ KEPT_OLD = ['articles.html', 'editorial-policy.html'] + [t[1] for t in TOOLS] + 
 OLD_PREVIEWS = ['assets/om_bg.webp', 'assets/cosmic_banner.png', 'assets/venus_houses.png', 'assets/venus-8th-house.jpg', 'assets/service-marriage.webp', 'assets/blog/sun/sun-venus-1st-house-kundali.svg',
                 'assets/blog/sun/sun-in-12-houses-hero.png', 'assets/blog/sun/sun-1st-house-identity-hero.png', 'assets/blog/saturn/saturn-isolation-hero.png', 'assets/blog/rahu/rahu-obsession-hero.png',
                 'assets/blog/leo/leo-in-all-12-houses-hero.jpg', 'assets/blog/ketu/ketu-mahadasha-to-venus-mahadasha-hero.png', 'assets/blog/aries/aries-source-credibility.svg']
-import legacy
+import legacy, forecast2027
 KEPT = []
 
 if __name__ == '__main__':
@@ -564,6 +564,7 @@ if __name__ == '__main__':
     for src, to in MOVED.items(): extra[src] = stub(src, to)
     for f in PAYROLL: extra[f] = away(SITE + 'payroll/' + f.replace('/index.html', '').replace('.html', ''))
     extra['post.html'] = old_post()
+    extra['90b17837b702935c7c273efb018646ef.txt'] = '90b17837b702935c7c273efb018646ef'   # IndexNow key: lets Bing and other engines accept change notices for this site
     extra.update(toolpages.files()); extra.update(newtools.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)

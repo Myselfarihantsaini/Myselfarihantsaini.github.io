@@ -143,7 +143,7 @@ def menu():
                                         ('Astro-vastu reading', 'combined/'), ('Numerology reading', 'numerology/'), ('Written reports', 'reports/'), ('Birth time rectification', 'birth-time-rectification/'), ('All readings and fees', 'astrology/')]),
             ('Your question', '#picker', dict(FOOT)['Questions']),
             ('Free tools', 'tools/', [(n, u) for n, u, _ in MENU_TOOLS] + [('All free tools', 'tools/')]),
-            ('Learn', 'classes/', [('Learn astrology course', 'classes/'), ('Articles and guides', 'articles.html'), ('Sample reports', 'samples/'), ('The journal', 'https://shambhavaa.blog/')]),
+            ('Learn', 'classes/', [('Learn astrology course', 'classes/'), ('2027 by Moon sign', 'horoscope-2027/'), ('Articles and guides', 'articles.html'), ('Sample reports', 'samples/'), ('The journal', 'https://shambhavaa.blog/')]),
             ('About', 'about.html', [('About me', 'about.html'), ('Reviews', 'reviews/'), ('Gemstones', 'gems/'), ('Rudraksha', 'rudraksha/'), ('Questions and answers', 'faq.html'), ('Contact', 'contact.html')])]
 CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
 

@@ -198,7 +198,7 @@ def articles():
       + sec('<div class="grid2"><div class="stack"><h2>Start with your question</h2><p>New to kundli reading? These short guides explain how a reading works, what to prepare, and what a chart cannot tell you.</p></div><div>%s</div></div>' % start, 'wash')
       + groups
       + sec('<div class="grid2"><div class="stack"><h2>More on the journal</h2><p>Planet-by-house guides and yearly forecasts by sign are on the Shambhavaa journal, a separate site kept only for reading.</p></div>'
-            '<div><p><a class="btn dark" href="https://shambhavaa.blog/" rel="noopener">Open the journal</a></p></div></div>', 'wash'))
+            '<div><p><a class="btn dark" href="https://shambhavaa.blog/" rel="noopener">Open the journal</a></p><p style="margin-top:16px"><a href="%s"><strong>2027 forecast for each Moon sign</strong></a></p></div></div>' % href('horoscope-2027/'), 'wash'))
 
 def editorial():
     s = open(os.path.join(LEG, 'editorial-policy.html'), encoding='utf-8').read()
