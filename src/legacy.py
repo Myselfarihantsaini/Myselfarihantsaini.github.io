@@ -152,8 +152,8 @@ def boosted(p, body, h2, fq):
 def aside(h2, extra=''):
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, e(t)) for i, t in h2)
     return ('<aside class="rail">%s<details class="toc" open><summary>On this page</summary><ol>%s</ol></details>'
-            '<div class="railbox"><p><strong>Want this read in your own chart?</strong></p><p class="small" style="color:inherit">An article describes a placement in general. A reading checks it against your whole chart and the period you are in.</p><p>%s</p></div></aside>'
-            % (extra, toc, btn('Book a reading', 'book/')))
+            '<div class="railbox"><p><strong>Want this read in your own chart?</strong></p><p class="small" style="color:inherit">An article describes a placement in general. A reading checks it against your whole chart and the period you are in.</p><p>%s</p><p style="margin-top:14px"><a data-wa href="%s" rel="noopener">Ask on WhatsApp first</a></p></div></aside>'
+            % (extra, toc, btn('Book a reading', 'book/'), WA))
 
 def article_ld(p, kind='BlogPosting'):
     d = {'@context': 'https://schema.org', '@type': kind, 'headline': p['h1'], 'description': p['desc'], 'url': canon(p['path']), 'mainEntityOfPage': canon(p['path']),

@@ -183,8 +183,12 @@ def render(p):
         return '<a%s href="%s"%s%s%s>%s</a>' % (cls, u2, ' rel="noopener"' if ext else '', ' aria-current="page"' if u == here else '', ' data-only="%s"' % only if only else '', n)
     nav = '<button class="nav-x" type="button">Close</button>' + ''.join('<div class="grp">%s<div class="sub">%s</div></div>' % (link(n, u, ' class="top"'), ''.join(link(*x[:2], only=(x[2] if len(x) > 2 else '')) for x in subs)) for n, u, subs in menu())
     foot = ''.join('<div><h3>%s</h3><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (href(u), n) for n, u in items)) for h, items in FOOT)
-    cta = '' if p.get('nocta') else ('<section class="sec band cta"><div class="wrap"><div><h2>Bring one question.<br>Leave with an answer.</h2>%s</div>'
-          '<img src="%s" alt="" width="150" height="136" loading="lazy"></div></section>') % (btn('Book a reading', 'book/', 'dark'), href('img/mark-dark.png'))
+    cta = '' if p.get('nocta') else ('<section class="sec band cta" id="ask"><div class="wrap"><div class="askbox"><h2>What do you want to know?</h2>'
+          '<p class="lede">Type your question. It opens in WhatsApp, ready to send. I will tell you which reading answers it and what it costs. You pay only if you book.</p>'
+          '<div class="field"><label for="ask-q">Your question</label><textarea id="ask-q" rows="3" maxlength="400" placeholder="For example: When will I get married?"></textarea></div>'
+          '<div class="acts"><button class="btn dark" type="button" id="ask-btn">Ask on WhatsApp</button><a href="%s">Or book a reading</a></div>'
+          '<p class="small" id="ask-done" hidden style="margin-top:14px">If WhatsApp did not open, <a id="ask-go" href="%s" rel="noopener">open it here</a>.</p></div>'
+          '<img src="%s" alt="" width="150" height="136" loading="lazy"></div></section>') % (href('book/'), WA, href('img/mark-dark.png'))
     return ('<!doctype html>\n<html lang="en">\n<head>\n' + '\n'.join(head) + '\n</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
       '<header class="hdr"><div class="wrap"><a class="brand" href="%s"><img src="%s" alt="" width="40" height="36">Shambhavaa</a>'
       '<nav class="nav" id="nav" aria-label="Main">%s</nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>%s</div></header>\n'

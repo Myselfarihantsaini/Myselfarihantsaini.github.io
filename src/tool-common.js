@@ -95,7 +95,13 @@ window.SH = (function () {
     b.tz = tz; if (hasPlace) { b.lat = lat; b.lon = lon; }
     return b;
   }
-  function show(id, html) { var el = $(id); el.innerHTML = html; el.hidden = false; el.scrollIntoView({ block: 'start' }); }
+  // Shows a result and, under it, a way to send that result with a question. The message holds the result's heading only, never the birth details.
+  function show(id, html) {
+    var el = $(id); el.innerHTML = html;
+    var h = el.querySelector('h2'), h1 = document.querySelector('h1'), msg = ['Namaste Arihant, I used the ' + (h1 ? h1.innerText.replace(/\s+/g, ' ').trim() : 'free tool') + ' on shambhavaa.com.', 'My result: ' + (h ? h.textContent.replace(/\s+/g, ' ').trim() : '') + '.', '', 'My question: '];
+    el.insertAdjacentHTML('beforeend', '<div class="askres"><h3>Want this read in your own chart?</h3><p>A free tool shows one part of the chart. Send me this result with your question, and I will tell you which reading answers it and what it costs.</p><p class="acts" style="margin-top:16px"><a class="btn dark" rel="noopener" target="_blank" href="https://wa.me/919057918251?text=' + encodeURIComponent(msg.join('\n')) + '">Ask about this result</a></p></div>');
+    el.hidden = false; el.scrollIntoView({ block: 'start' });
+  }
   return { SIGN: SIGN, LORD: LORD, NAK: NAK, DASA: DASA, YRS: YRS, ORDER: ORDER, NS: NS, DAY: DAY, $: $, esc: esc, ord: ord, deg: deg, fmt: fmt, edge: edge, sky: sky, place: place, chart: chart, now: now,
     vimshottari: vimshottari, offsetFor: offsetFor, bind: bind, read: read, show: show };
 })();
