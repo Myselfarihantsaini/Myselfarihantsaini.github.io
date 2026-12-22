@@ -13,7 +13,7 @@ ADSENSE = 'ca-pub-9194178610009666'
 UPI_ID = os.environ.get('UPI_ID', '')   # the UPI step on the booking page stays off until Arihant confirms the ID; build with UPI_ID=<id> to switch it on
 UPI_NAME = 'Arihant Saini'
 # Address of the reviews web app (src/reviews-api.gs, inside the "Shambhavaa reviews" Google Sheet). Empty = reviews go by WhatsApp as before.
-REVIEWS_API = os.environ.get('REVIEWS_API', '')
+REVIEWS_API = os.environ.get('REVIEWS_API', 'https://script.google.com/macros/s/AKfycby7qbySQcUBwLIp_Czgd-H_IINvOyrT4GRHR6yfBa6NptA14DXxqprtPO8QLGkydeL6RQ/exec')
 LIVE = SITE  # pages that already exist on the live site and are kept as they are
 
 # Fees. India figures and the rupee anchors for other countries are Arihant's (rules, section 7).

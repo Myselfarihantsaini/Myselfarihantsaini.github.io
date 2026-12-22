@@ -41,6 +41,7 @@ try:
         ctx=b.new_context(timezone_id='America/New_York'); pg=ctx.new_page(); pg.goto(U+'index.html')
         pg.click('.qs button[data-id="abroad"]'); print(' picker:',pg.inner_text('[data-t]'),'|',unquote(pg.get_attribute('#picker a[data-ask]','href')).split('text=')[1][:60])
         pg.goto(U+'reviews/'); pg.evaluate("()=>{window.__o=[];window.open=(u)=>{window.__o.push(u)}}"); pg.fill('#r-name','Test'); pg.fill('#r-country','USA'); pg.fill('#r-text','Good reading, clear and patient throughout.'); pg.check('#r-ok'); pg.click('#review button[type=submit]')
+        pg.wait_for_timeout(3000)   # with direct reviews on, the WhatsApp message is the fallback when the reviews address cannot be reached
         print(' review msg:',unquote(pg.evaluate("()=>window.__o[0]||''")).split('text=')[1].replace('\n',' / ')[:230])
         pg.goto(U+'samples/#career'); pg.wait_for_timeout(200); print(' samples tab career visible:',pg.evaluate("()=>!document.getElementById('career').hidden && document.getElementById('year').hidden"))
         pg.goto(U+'tools/janma-finder/'); pg.wait_for_timeout(400); cur=[]

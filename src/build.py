@@ -500,7 +500,7 @@ policy('privacy-policy.html', 'Privacy policy', 'What this site collects, what i
  '<h2>Fees by country</h2><p>The page reads your device’s time zone to show fees in your currency. This happens in your browser and is not sent anywhere.</p>'
  '<h2>Payment</h2><p>You pay in your own UPI, Wise or Remitly app. This site never sees your card, bank or UPI details.</p>'
  '<h2>Cookies, ads and tracking</h2><p>The reading, booking and policy pages set no cookies and load nothing from other companies. Article and guide pages load Google AdSense, which may set cookies to show ads once ads are switched on. You can manage this in <a href="https://adssettings.google.com/" rel="noopener">Google’s ad settings</a>.</p>'
- '<h2>Free tools</h2><p>The tools work out your chart in your own browser. To find the place you type, they ask a public map service (OpenStreetMap or Open-Meteo) for its position. Only the place name is sent, never your name or birth date.</p>'
+ '<h2>Free tools</h2><p>The tools work out your chart in your own browser. To find the place you type, they ask a public place-name service (Open-Meteo) for its position and time zone. Only the place name is sent, never your name or birth date.</p>'
  '<h2>Reviews</h2><p>A review is published only with your agreement, under the name you choose. Birth details are never published.</p>'
  '<h2>Deleting your details</h2><p>To have your messages and birth details deleted, ask me on WhatsApp at +91 90579 18251.</p><h2>Children</h2><p>Shambhavaa is for adults, 18 or older.</p>')
 policy('terms-and-conditions.html', 'Terms and conditions', 'The terms on which Shambhavaa readings are given.', 'Terms',

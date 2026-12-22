@@ -45,7 +45,7 @@
     var q = $('av-place').value.trim(), st = $('av-found');
     if (q.length < 2) { st.textContent = 'Type a town or city first.'; return; }
     st.textContent = 'Looking up the place…'; $('av-list').innerHTML = '';
-    fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
+    fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(q.split(',')[0].trim() || q)).then(function (r) { return r.json(); }).then(function (j) {
       var res = (j && j.results) || [];
       if (!res.length) { st.textContent = 'No place found by that name. Try the nearest city, or enter the position yourself below.'; return; }
       st.textContent = 'Choose your place:';

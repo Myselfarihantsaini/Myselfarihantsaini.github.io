@@ -6,7 +6,7 @@ import core
 
 LEG = os.path.join(ROOT, 'legacy', 'tools')
 TOOL_CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; "
-            "connect-src https://nominatim.openstreetmap.org https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'")
+            "connect-src https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'")
 GREEN, AMBER, RED, GOLD = '#2E5E3A', '#7A5E2E', '#8A1F1F', '#7A5E2E'
 T = {
  'five-minute-kundli': dict(name='5-minute kundli', title='5-minute kundli: a free Vedic birth chart and dasha snapshot', h1='5-minute kundli',
