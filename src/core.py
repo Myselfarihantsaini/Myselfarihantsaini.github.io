@@ -16,12 +16,12 @@ LIVE = SITE  # pages that already exist on the live site and are kept as they ar
 
 # Fees. India figures and the rupee anchors for other countries are Arihant's (rules, section 7).
 FEES = {
- 'IN': dict(s='₹', name='India', money='rupees', one='499', full='1,499', match='3,100', manifest='1,100', blueprint='', classes='5,551'),
- 'US': dict(s='$', name='the United States', money='US dollars', one='22', full='118', match='193', manifest='55', blueprint='381', classes='60'),
- 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='18', full='92', match='151', manifest='43', blueprint='297', classes='46'),
- 'EU': dict(s='€', name='Europe', money='euros', one='21', full='110', match='180', manifest='51', blueprint='356', classes='56'),
- 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', full='182', match='298', manifest='84', blueprint='588', classes='92'),
- 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='32', full='169', match='277', manifest='79', blueprint='546', classes='85'),
+ 'IN': dict(s='₹', name='India', money='rupees', one='499', full='1,499', match='3,100', manifest='1,100', topic='', blueprint='', classes='5,551'),
+ 'US': dict(s='$', name='the United States', money='US dollars', one='22', full='118', match='193', manifest='55', topic='59', blueprint='381', classes='60'),
+ 'GB': dict(s='£', name='the United Kingdom', money='pounds', one='18', full='92', match='151', manifest='43', topic='46', blueprint='297', classes='46'),
+ 'EU': dict(s='€', name='Europe', money='euros', one='21', full='110', match='180', manifest='51', topic='55', blueprint='356', classes='56'),
+ 'AU': dict(s='A$', name='Australia', money='Australian dollars', one='35', full='182', match='298', manifest='84', topic='91', blueprint='588', classes='92'),
+ 'CA': dict(s='C$', name='Canada', money='Canadian dollars', one='32', full='169', match='277', manifest='79', topic='85', blueprint='546', classes='85'),
 }
 FEES['XX'] = dict(FEES['US'], name='your country')
 
@@ -73,7 +73,8 @@ def faq_ld(items):
 def quote(text, who, what):
     return '<section class="sec wash"><div class="wrap"><figure class="quote"><blockquote>“%s”</blockquote><figcaption><strong>%s</strong>. %s</figcaption></figure></div></section>' % (text, who, what)
 def row(name, url, key, desc, ask='Ask on WhatsApp'):
-    return '<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div class="price">%s</div></div>' % (href(url), name, desc, fee(key, ask))
+    only = ' data-only="XX"' if key == 'topic' else ''   # offered outside India only
+    return '<div class="row"%s><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div class="price">%s</div></div>' % (only, href(url), name, desc, fee(key, ask))
 def btn(label, url, cls=''): return '<a class="btn %s" href="%s">%s</a>' % (cls, href(url), label)
 def img(name, alt, w, h, lazy=True, small=True):
     src = href('img/%s.webp' % name)

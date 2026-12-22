@@ -87,11 +87,11 @@
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
-    var R = { one: 'One question', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
+    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
     var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
-    if (want && R[want]) bf.elements.r.value = want;
+    if (want && R[want] && fee(want)) bf.elements.r.value = want;
     var step = function (n) {
       s1.hidden = n !== 1; s2.hidden = n === 1;
       for (var i = 0; i < steps.length; i++) { if (i === n - 1) steps[i].setAttribute('aria-current', 'step'); else steps[i].removeAttribute('aria-current'); }
