@@ -299,9 +299,9 @@ dict(slug='saturn-in-aries-2027-dates-by-moon-sign', seo='Saturn in Aries 2027: 
 <p>For the exact dates of your own cycles, use the <a href="/tools/sade-sati/">Sade Sati calculator</a>. For what the phases mean, read <a href="/posts/sade-sati-phases-dates-meaning.html">Sade Sati explained</a>.</p>
 <h2>The house Saturn enters, by rising sign</h2>
 <p>A transit is read from the rising sign as well as from the Moon. This is the house Saturn moves into when it enters Aries.</p>
-''' + T(['Rising sign', 'Saturn enters your', 'The area it presses on'], [('Aries', '1st house', 'Yourself, your health and routine'), ('Taurus', '12th house', 'Expenses, sleep, foreign places'), ('Gemini', '11th house', 'Income and networks. One of Saturn’s better houses'),
+''' + T(['Rising sign', 'Saturn enters your', 'The area it presses on'], [('Aries', '1st house', 'Yourself and your daily routine'), ('Taurus', '12th house', 'Expenses, sleep, foreign places'), ('Gemini', '11th house', 'Income and networks. One of Saturn’s better houses'),
         ('Cancer', '10th house', 'Career and responsibility'), ('Leo', '9th house', 'Father, teachers, long journeys'), ('Virgo', '8th house', 'Sudden change, shared money'),
-        ('Libra', '7th house', 'Marriage and partnerships'), ('Scorpio', '6th house', 'Work, debts, health routines. One of Saturn’s better houses'), ('Sagittarius', '5th house', 'Children, study, decisions'),
+        ('Libra', '7th house', 'Marriage and partnerships'), ('Scorpio', '6th house', 'Work, service and daily routines. One of Saturn’s better houses'), ('Sagittarius', '5th house', 'Children, study, decisions'),
         ('Capricorn', '4th house', 'Home, mother, property'), ('Aquarius', '3rd house', 'Effort, siblings, skills. One of Saturn’s better houses'), ('Pisces', '2nd house', 'Family and savings')]) + '''
 <p>Classically Saturn does best in transit through the 3rd, 6th and 11th places, where steady effort is rewarded. The texts count this from the Moon, and many astrologers read it from the rising sign as well.</p>
 <h2>How to read this for yourself</h2>
@@ -309,10 +309,88 @@ dict(slug='saturn-in-aries-2027-dates-by-moon-sign', seo='Saturn in Aries 2027: 
 <p>A transit shows where the pressure falls. What comes of it is read from your own chart, which is what the <a href="/dasha-transit-reading.html">Year ahead 2027 report</a> does month by month.</p>
 <h2>Common questions</h2>
 <h3>Is Saturn in Aries bad for Aries people?</h3>
-<p>For an Aries Moon it is the middle of Sade Sati, which is a demanding stretch. For Aries rising it is Saturn in the 1st house, which asks for discipline about health and routine. Neither is a verdict.</p>
+<p>For an Aries Moon it is the middle of Sade Sati, which is a demanding stretch. For Aries rising it is Saturn in the 1st house, which traditionally asks for discipline in daily routine. Neither is a verdict.</p>
 <h3>Why are there two dates for the change?</h3>
 <p>Saturn enters Aries in June 2027, moves backward into Pisces in October, and returns to Aries in February 2028. Both entries are real.</p>
 <h3>Does my Sade Sati end in June 2027 if my Moon is in Aquarius?</h3>
 <p>It pauses in June, resumes for a few months from 20 October, and ends fully in February 2028.</p>
+'''),
+dict(slug='ketu-venus-dasha-and-venus-ketu-dasha', seo='Ketu Venus dasha and Venus Ketu dasha: duration and effects', badge='Timing', date='2026-12-22',
+     title='Ketu–Venus and Venus–Ketu dasha: how long each lasts and how it is read',
+     desc='Ketu Mahadasha Venus Antardasha and Venus Mahadasha Ketu Antardasha both last 1 year 2 months. Where each falls, how tradition reads it, and what decides the result.',
+     body='''
+<p>Two different periods share these two planets, and they are easy to mix up. <strong>Ketu–Venus</strong> is the Venus sub-period (antardasha) inside Ketu’s main period (mahadasha). <strong>Venus–Ketu</strong> is the Ketu sub-period inside Venus’s main period. Neither is the same as the handover from Ketu Mahadasha to Venus Mahadasha, which is covered in <a href="/posts/ketu-mahadasha-to-venus-mahadasha.html">Ketu to Venus Mahadasha transition</a>.</p>
+<h2>How long each one lasts</h2>
+''' + T(['Period', 'Where it falls', 'Length'], [
+    ('Ketu–Venus', 'Second sub-period of the 7-year Ketu Mahadasha, straight after Ketu–Ketu', '1 year 2 months'),
+    ('Venus–Ketu', 'Ninth and last sub-period of the 20-year Venus Mahadasha, after Venus–Mercury', '1 year 2 months')]) + '''
+<p>The length comes from one formula used for every sub-period in the Vimshottari system: the years of the main planet, multiplied by the years of the sub-period planet, divided by 120. Ketu has 7 years and Venus has 20, so 7 × 20 ÷ 120 gives 1.1667 years, which is 1 year 2 months. The formula gives the same answer whichever of the two is the main planet, so the two periods are equal in length.</p>
+<p>What comes before and after:</p>
+<ul><li>Ketu–Ketu, the opening of Ketu Mahadasha, lasts about 4 months 27 days. Ketu–Venus follows it, and Ketu–Sun comes next.</li>
+<li>Venus–Ketu closes the 20 years of Venus. The Sun’s Mahadasha begins right after it, with Sun–Sun, which lasts about 3 months 18 days.</li></ul>
+<p>The full method is in <a href="/posts/vimshottari-dasha-how-periods-are-calculated.html">how Vimshottari periods are calculated</a>.</p>
+<h2>Ketu Mahadasha, Venus Antardasha</h2>
+<p>In Vedic astrology the main planet sets the tone of the years, and the sub-period planet brings its own subjects forward inside that tone. Ketu is traditionally linked with detachment, endings and turning inward. Venus is linked with relationships, comfort, beauty and the arts.</p>
+<p>So Ketu–Venus is traditionally read as a stretch when Venus subjects come up inside a period whose mood is withdrawal. Questions about a relationship, about comfort at home, or about what you actually enjoy tend to surface. Ketu adds its usual doubt: is this what I want, or what I was used to wanting?</p>
+<h2>Venus Mahadasha, Ketu Antardasha</h2>
+<p>Venus–Ketu is the last chapter of Venus’s 20 years. Tradition reads it as a winding down. Ketu’s detachment arrives inside a long period that was about building, enjoying and relating, so people often look again at what those years gave them and what they are ready to leave behind before the Sun’s period begins.</p>
+<p>It is the end of one long period, and the Sun’s period that follows has a different character. That alone makes it feel like a junction.</p>
+<h2>What decides the result in your chart</h2>
+<p>A period name says whose turn it is. It does not say what the planets will do for you. These are the things an astrologer checks:</p>
+<ul><li><strong>The houses.</strong> Where Venus and Ketu sit, and which houses Venus rules from your rising sign.</li>
+<li><strong>Ketu’s sign lord.</strong> Ketu is traditionally read through the planet that rules the sign it sits in, and through any planet joined with it.</li>
+<li><strong>Their position from each other.</strong> A classical rule of thumb: a sub-period is smoother when its planet sits in an angle or a trine from the main planet, and more strained when it sits 6th, 8th or 12th from it.</li>
+<li><strong>The strength of Venus.</strong> Venus is exalted in Pisces, in its own signs in Taurus and Libra, and debilitated in Virgo. Its place in the navamsha (D9) chart is checked too.</li>
+<li><strong>Transits.</strong> Where Saturn and Jupiter are moving during those 14 months.</li></ul>
+<p>More on this is in <a href="/posts/how-to-judge-mahadasha-results-from-d1-d9-and-transit.html">how a mahadasha is judged</a>. To see which sub-period you are in today, use the <a href="/tools/moon-sign-nakshatra/">Moon sign, nakshatra and dasha calculator</a>. If you want this period read in your own chart, you can <a href="/one-question/">ask one question</a>.</p>
+<h2>Common questions</h2>
+<h3>How long is Ketu Mahadasha Venus Antardasha?</h3>
+<p>1 year 2 months. It is the second sub-period of Ketu Mahadasha.</p>
+<h3>How long is Venus Mahadasha Ketu Antardasha?</h3>
+<p>1 year 2 months. It is the ninth and last sub-period of Venus Mahadasha.</p>
+<h3>Is Venus–Ketu a bad period?</h3>
+<p>Not by itself. In Vedic astrology no period is good or bad by name. The result depends on where Venus and Ketu sit in your chart, the houses Venus rules, and how the two are placed from each other.</p>
+<h3>What comes after Venus Mahadasha Ketu Antardasha?</h3>
+<p>The Sun’s Mahadasha, which lasts 6 years. It opens with Sun–Sun, about 3 months 18 days.</p>
+<h3>Is Ketu–Venus the same as the Ketu to Venus transition?</h3>
+<p>No. Ketu–Venus is a 14-month sub-period near the start of Ketu Mahadasha. The transition is the end of the whole Ketu period, more than five years later, when Venus Mahadasha begins.</p>
+'''),
+dict(slug='leo-in-12th-house-vedic-astrology', seo='Leo in the 12th house: meaning in Vedic astrology', badge='Houses', date='2026-12-22', focus=(12,),
+     title='Leo in the 12th house: what it means in Vedic astrology',
+     desc='Leo in the 12th house happens for Virgo rising and makes the Sun your 12th lord. What it means in Vedic astrology and how the Sun’s placement changes it.',
+     body='''
+<p>If Leo is your 12th house, your rising sign (lagna) is Virgo. Vedic astrology counts one sign per house, so with Virgo in the 1st house Leo is always the 12th. That one fact tells you something specific: the Sun, which rules Leo, is the lord of your 12th house.</p>
+<h2>What the 12th house stands for</h2>
+<p>In Vedic astrology the 12th house covers what leaves or lies far away: expenses and giving, foreign lands and long journeys, retreat and solitude, and in the end letting go, which the tradition calls moksha. It is one of three houses (the 6th, 8th and 12th) that astrologers handle with care, because they deal with loss, effort and change.</p>
+<h2>What Leo adds</h2>
+<p>Leo is a fixed fire sign. It holds the birth stars Magha and Purva Phalguni, and the first quarter of Uttara Phalguni. Its subjects are the Sun’s subjects: dignity, authority, recognition and the father.</p>
+<p>Put those in the 12th house and tradition reads a quiet kind of recognition. People with this placement often do their best work out of view: behind the scenes, inside large institutions, in another city or country, or in spiritual and charitable settings. The wish to be seen is there, as with every Leo placement, but the house keeps it private. Many describe a feeling that their effort is noticed late.</p>
+<p>The same placement is traditionally linked with links to foreign places and with success away from the birthplace.</p>
+<h2>The Sun decides it</h2>
+<p>A sign in a house is only the outline. The planet that rules the sign fills it in. For Virgo rising, look at where the Sun sits:</p>
+''' + T(['Sun’s sign', 'House for Virgo rising', 'Note'], [
+    ('Virgo', '1st', ''), ('Libra', '2nd', 'The Sun is debilitated in Libra'), ('Scorpio', '3rd', ''), ('Sagittarius', '4th', ''), ('Capricorn', '5th', ''),
+    ('Aquarius', '6th', '12th lord in the 6th: Vimala yoga'), ('Pisces', '7th', ''), ('Aries', '8th', 'The Sun is exalted in Aries. 12th lord in the 8th: Vimala yoga'),
+    ('Taurus', '9th', ''), ('Gemini', '10th', ''), ('Cancer', '11th', ''), ('Leo', '12th', 'The Sun is in its own sign. 12th lord in the 12th: Vimala yoga')]) + '''
+<p>Vimala yoga is a classical combination: the lord of the 12th house placed in the 6th, 8th or 12th. Tradition reads it as one hard house looking after another, and links it with independence and with keeping what one earns. Like every yoga, it needs the rest of the chart to support it.</p>
+<p>Wherever the Sun sits, its house shows where 12th-house subjects, such as distance, expense or retreat, enter your life. Planets joined with the Sun or aspecting it change the reading again.</p>
+<h2>Planets in Leo in your 12th house</h2>
+<p>A planet placed in Leo works through the Sun and brings the houses it rules into the 12th. For Virgo rising, Mercury rules the 1st and 10th houses, Venus the 2nd and 9th, Mars the 3rd and 8th, Jupiter the 4th and 7th, Saturn the 5th and 6th, and the Moon the 11th. Each one in the 12th is read through those houses.</p>
+<h2>Three common misreadings</h2>
+<ul><li><strong>“Leo in the 12th means no confidence.”</strong> It describes where recognition comes from. It says nothing about ability.</li>
+<li><strong>“The 12th house is only loss.”</strong> It is also the house of foreign lands, retreat and spiritual life.</li>
+<li><strong>“My Western chart shows Leo somewhere else.”</strong> Vedic astrology uses the sidereal zodiac and whole-sign houses, so the two charts often differ.</li></ul>
+<p>Leo in every other house is covered in <a href="/posts/leo-in-all-12-houses-vedic-astrology.html">Leo in all 12 houses</a>, and the Sun house by house in <a href="/posts/sun-in-12-houses-vedic-astrology.html">Sun in the 12 houses</a>. To check your rising sign, the <a href="/tools/five-minute-kundli/">free kundli</a> works it out from your birth details.</p>
+<h2>Common questions</h2>
+<h3>Which rising sign has Leo in the 12th house?</h3>
+<p>Virgo rising. With Virgo in the 1st house, Leo is the 12th.</p>
+<h3>Who rules the 12th house when Leo is there?</h3>
+<p>The Sun. Its sign, house and strength in your chart decide how the 12th house behaves.</p>
+<h3>Is Leo in the 12th house bad?</h3>
+<p>Not by itself. In Vedic astrology a sign in a house is neither good nor bad. The Sun’s placement decides the result, and the Sun in the 6th, 8th or 12th forms Vimala yoga for Virgo rising.</p>
+<h3>Does Leo in the 12th house mean living abroad?</h3>
+<p>The 12th is one of the houses read for foreign lands, so the link is traditional. Settling abroad is judged from several factors together, and no single placement decides it.</p>
+<h3>What if the Sun itself is in Leo in the 12th house?</h3>
+<p>The Sun is then in its own sign, and as 12th lord in the 12th it forms Vimala yoga. Tradition reads this as a strong 12th house.</p>
 '''),
 ]

@@ -9,40 +9,40 @@ SATURN_P = [('1 January', '3 June', 11), ('3 June', '20 October', 0), ('20 Octob
 JUPITER_P = [('1 January', '25 January', 4), ('25 January', '26 June', 3), ('26 June', '27 November', 4), ('27 November', '31 December', 5)]
 RAHU_SIGN, KETU_SIGN = 9, 3   # Capricorn and Cancer for the whole of 2027
 
-SATURN = {1: 'Saturn is over your Moon, the middle phase of Sade Sati. Sleep, health and routine need discipline, and responsibilities grow.',
-          2: 'This is the last phase of Sade Sati. Savings, family matters and the way you speak need care. Spend slowly.',
-          3: 'This is one of Saturn’s helpful places. Effort, courage and skills pay, so it is a good stretch to push work forward.',
-          4: 'This is the two-and-a-half-year passage called dhaiya. Home, mother, property and peace of mind ask for patience.',
-          5: 'Decisions about study, children and investments move slowly. Avoid speculation.',
-          6: 'This is one of Saturn’s helpful places. Debts, disputes and health routines come under control with steady work.',
-          7: 'Marriage and partnerships take more work. Commitments are tested, and the solid ones hold.',
-          8: 'This is the 8th-house dhaiya. Sudden changes, shared money and health checks need attention. Avoid risk.',
-          9: 'Luck feels slow, and elders or teachers need your time. Long plans and higher study move with effort.',
-          10: 'Career carries more load and more visibility. Results come through patience and seniority.',
-          11: 'This is one of Saturn’s helpful places. Income and long-held wishes move, slowly and surely.',
-          12: 'This is the first phase of Sade Sati. Expenses, travel and distance from home rise. Clear old debts and protect your sleep.'}
-JUPITER = {1: 'Jupiter is over your Moon. New starts are possible, but spending and movement rise, and health needs moderation.',
-           2: 'A helpful place. Income, family life and savings are supported, and family events go well.',
-           3: 'Results need extra effort. Plans change, and short travel and paperwork increase.',
-           4: 'Home and property matters come up. Avoid new loans, and give time to family.',
-           5: 'A helpful place. Study, children, advice and creative work are supported, and judgement is sound.',
-           6: 'Work is heavy and results are slow. Look after health and stay out of disputes.',
-           7: 'A helpful place. Marriage, partnerships and dealings with the public are supported.',
-           8: 'A quieter, inward stretch. Avoid financial risk. It suits research and putting papers in order.',
-           9: 'A helpful place. Fortune, teachers, long journeys and higher study are supported.',
+SATURN = {1: 'Saturn is over your Moon, the middle phase of Sade Sati. Traditionally read as a time of heavier responsibility, when routine and discipline matter most.',
+          2: 'The last phase of Sade Sati. Traditionally linked with family matters and speech. Patience is advised.',
+          3: 'One of Saturn’s helpful places in Vedic astrology. Effort, courage and skills are said to pay.',
+          4: 'The two-and-a-half-year passage called dhaiya. Traditionally linked with home, mother, property and peace of mind. Patience is advised.',
+          5: 'Traditionally a slow stretch for decisions about study and children. Unhurried choices suit it.',
+          6: 'One of Saturn’s helpful places. Disputes and obstacles are said to come under control with steady work.',
+          7: 'Traditionally a testing time for marriage and partnerships. Commitments are tested, and the solid ones hold.',
+          8: 'The 8th-house dhaiya. Traditionally linked with sudden changes. A careful, unhurried approach is advised.',
+          9: 'Traditionally, luck feels slow and elders or teachers need your time. Long plans and higher study move with effort.',
+          10: 'Career carries more load and more visibility. Results are said to come through patience and seniority.',
+          11: 'One of Saturn’s helpful places. Income and long-held wishes are said to move, slowly and surely.',
+          12: 'The first phase of Sade Sati. Traditionally linked with expenses, travel and distance from home.'}
+JUPITER = {1: 'Jupiter is over your Moon. Traditionally a time of new starts, with more movement and spending.',
+           2: 'A helpful place. Family life and income are traditionally supported, and family events go well.',
+           3: 'Results are said to need extra effort. Plans change, and short travel and paperwork increase.',
+           4: 'Home and property matters come up, and family needs your time.',
+           5: 'A helpful place. Study, children, advice and creative work are traditionally supported.',
+           6: 'Work is heavy and results are slow. Staying out of disputes is advised.',
+           7: 'A helpful place. Marriage, partnerships and dealings with the public are traditionally supported.',
+           8: 'A quieter, inward stretch. It is said to suit research and putting papers in order.',
+           9: 'A helpful place. Fortune, teachers, long journeys and higher study are traditionally supported.',
            10: 'Work changes shape and duties shift. Steady conduct keeps your standing.',
-           11: 'A helpful place. Income, gains and wishes are supported, and your network helps.',
-           12: 'Expenses and travel rise. It suits rest, spiritual practice and foreign links.'}
-RAHU = {1: 'restlessness and large ambitions about yourself and your image. Avoid shortcuts.', 2: 'unusual sources of money, and family conversations that need care.',
-        3: 'courage, communication, sales and short travel, which Rahu favours here.', 4: 'an unsettled home front. Keep property paperwork clean.',
-        5: 'the pull of speculation. Children and study need attention.', 6: 'rivals, debts and competition, which Rahu helps you overcome here.',
-        7: 'unusual situations through partners. Be exact in agreements.', 8: 'sudden events. Avoid risk and hidden dealings.',
+           11: 'A helpful place. Gains and wishes are traditionally supported, and your network helps.',
+           12: 'Expenses and travel rise. It is said to suit rest, spiritual practice and foreign links.'}
+RAHU = {1: 'restlessness and large ambitions about yourself and your image.', 2: 'unusual turns in family conversations, which need care.',
+        3: 'courage, communication and short travel, which Rahu is said to favour here.', 4: 'an unsettled home front.',
+        5: 'restlessness around study, romance and children.', 6: 'rivals and competition, which Rahu is said to help with here.',
+        7: 'unusual situations through partners.', 8: 'sudden turns. A careful approach is advised.',
         9: 'changing beliefs, long travel and foreign links.', 10: 'career ambition and visibility, often through unconventional work. Rahu is favoured here.',
-        11: 'gains and networks, including foreign and online sources. Rahu is favoured here.', 12: 'expenses, foreign places and sleep. Watch escapism.'}
-KETU = {1: 'detachment about yourself; keep health routines simple.', 2: 'a quieter family life and less interest in saving.', 3: 'less push in efforts; siblings need time.',
-        4: 'distance from home comforts.', 5: 'second thoughts about study, romance or children.', 6: 'old disputes and ailments fading, which is helpful.',
-        7: 'distance or cooling in partnerships that needs talking through.', 8: 'an interest in the hidden side of things; avoid risk.', 9: 'questions about faith and teachers.',
-        10: 'less attachment to status at work.', 11: 'gains mattering less; friendships thin out.', 12: 'a pull toward solitude and spiritual practice, which is helpful.'}
+        11: 'gains and networks, including foreign and online ones. Rahu is favoured here.', 12: 'foreign places, expenses and time alone.'}
+KETU = {1: 'detachment about yourself and your image.', 2: 'a quieter family life.', 3: 'less push in efforts; siblings need time.',
+        4: 'distance from home comforts.', 5: 'second thoughts about study, romance or children.', 6: 'old disputes fading, which is read as helpful.',
+        7: 'distance or cooling in partnerships that needs talking through.', 8: 'an interest in the hidden side of things.', 9: 'questions about faith and teachers.',
+        10: 'less attachment to status at work.', 11: 'gains mattering less; friendships thin out.', 12: 'a pull toward solitude and spiritual practice, which is read as helpful.'}
 GOOD_J, GOOD_S, GOOD_R = (2, 5, 7, 9, 11), (3, 6, 11), (3, 6, 10, 11)
 H = lambda sign, m: ((sign - m) % 12) + 1
 SLUG = lambda m: 'horoscope-2027/%s/' % SIGNS[m].lower()
@@ -67,11 +67,11 @@ def sign_page(m):
           ('Is this forecast for my Sun sign or my Moon sign?', 'Your Vedic Moon sign (rashi). If you are not sure of it, the free Moon sign calculator on this site works it out from your birth details.')]
     def fn():
         row = lambda p, a, b, h, txt: '<tr><td><strong>%s</strong></td><td>%s to %s</td><td>%s house</td><td>%s</td></tr>' % (p, a, b, ORD[h], txt)
-        table = ('<div class="tw"><table><thead><tr><th>Planet</th><th>Dates in 2027</th><th>From your Moon</th><th>What it touches</th></tr></thead><tbody>%s%s%s%s</tbody></table></div>' % (
+        table = ('<div class="tw"><table><thead><tr><th>Planet</th><th>Dates in 2027</th><th>From your Moon</th><th>How tradition reads it</th></tr></thead><tbody>%s%s%s%s</tbody></table></div>' % (
             ''.join(row('Saturn', a, b, h, SATURN[h]) for a, b, h in sat), ''.join(row('Jupiter', a, b, h, JUPITER[h]) for a, b, h in jup),
-            row('Rahu', '1 January', '31 December', rh, 'Brings ' + RAHU[rh]), row('Ketu', '1 January', '31 December', kh, 'Brings ' + KETU[kh])))
+            row('Rahu', '1 January', '31 December', rh, 'Traditionally brings ' + RAHU[rh]), row('Ketu', '1 January', '31 December', kh, 'Traditionally brings ' + KETU[kh])))
         others = ''.join('<a href="%s">%s</a>' % (href(SLUG(i)), SIGNS[i]) for i in range(12) if i != m)
-        return (phead('%s in 2027' % name, 'For people whose Moon is in %s (%s rashi). Where Saturn, Jupiter, Rahu and Ketu fall from your Moon in 2027, with the dates.' % (name, hi), crumbs=[('2027 by Moon sign', 'horoscope-2027/')],
+        return (phead('%s in 2027' % name, 'For people whose Moon is in %s (%s rashi). Where Saturn, Jupiter, Rahu and Ketu fall from your Moon in 2027, with the dates, and how Vedic tradition reads each.' % (name, hi), crumbs=[('2027 by Moon sign', 'horoscope-2027/')],
                       extra='<p class="small" style="color:var(--hot)">Not sure of your Moon sign? <a href="%s">Find it free</a>.</p>' % href('tools/moon-sign-nakshatra/'))
           + sec('<h2>The year at a glance</h2>' + table.replace('<div class="tw">', '<div class="tw" style="margin-top:28px">'))
           + sec('<div class="grid2"><div class="stack"><h2>Stretches that help</h2>%s</div><div class="stack"><h2>Stretches that ask for care</h2>%s</div></div>' % (

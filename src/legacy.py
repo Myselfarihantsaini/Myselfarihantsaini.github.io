@@ -131,6 +131,24 @@ for _g, _add in (('Periods and timing', ['vimshottari-dasha-how-periods-are-calc
     [g for g in GROUPS if g[0] == _g][0][1][:0] = _add
 GROUPS.append(('Remedies', ['gemstones-by-rising-sign-lagna']))
 
+import boost
+for _s, _b in boost.BOOST.items():
+    POSTS[_s]['seo'] = _b['seo']
+    if _b.get('desc'): POSTS[_s]['desc'] = _b['desc']
+    if _b.get('html'): POSTS[_s]['mod'] = datetime.date(2026, 12, 22)
+for _g, _sl in GROUPS:   # the two articles added from Search Console questions sit beside the ones they grew out of
+    if 'ketu-mahadasha-to-venus-mahadasha' in _sl: _sl.append('ketu-venus-dasha-and-venus-ketu-dasha')
+    if 'leo-in-all-12-houses-vedic-astrology' in _sl: _sl.append('leo-in-12th-house-vedic-astrology')
+def boosted(p, body, h2, fq):
+    b = boost.BOOST.get(p['slug'])
+    if not b or not b.get('html'): return body, h2, fq
+    qa = b['faqs']()
+    block = '<h2 id="%s">%s</h2>%s%s' % (b['id'], b['head'], b['html'](), ''.join('<h3>%s</h3><p>%s</p>' % (e(q), a_) for q, a_ in qa))
+    cut = [m.start() for m in re.finditer(r'<h2', body)]
+    i = cut[2] if len(cut) > 2 else len(body)
+    plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
+    return body[:i] + block + body[i:], h2[:2] + [(b['id'], b['head'])] + h2[2:], [(q, plain(a_)) for q, a_ in qa] + fq
+
 def aside(h2, extra=''):
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, e(t)) for i, t in h2)
     return ('<aside class="rail">%s<details class="toc" open><summary>On this page</summary><ol>%s</ol></details>'
@@ -146,7 +164,7 @@ def article_ld(p, kind='BlogPosting'):
 
 def post_page(p):
     def fn():
-        body, h2, fq = clean(p['raw'], p['path']); p['faq'] = fq
+        body, h2, fq = boosted(p, *clean(p['raw'], p['path'])); p['faq'] = fq
         meta = 'By <a href="%s">Arihant Saini</a>, %s%s. %d minute read.' % (href('about.html'), nice(p['pub']), (', updated ' + nice(p['mod'])) if p['mod'] != p['pub'] else '', max(1, round(p['words'] / 220)))
         from urllib.parse import quote
         meta += ' <a href="https://wa.me/?text=%s" rel="noopener">Share on WhatsApp</a>' % quote(p['h1'] + ' ' + canon(p['path']))
@@ -161,7 +179,7 @@ def post_page(p):
           + sec('<h2 style="color:var(--ink)">Read this in your own chart</h2><div class="rows" style="margin-top:28px">%s</div>' % ''.join(row(*r) for r in fits_for(p['slug'])), 'band')
           + sec('<h2>Keep reading</h2><div class="rows" style="margin-top:28px">%s</div><p style="margin-top:24px"><a href="%s">All articles</a></p>' % (more, href('articles.html'))))
     def lds():
-        _, _, fq = clean(p['raw'], p['path'])
+        _, _, fq = boosted(p, *clean(p['raw'], p['path']))
         return [ADS if not PREVIEW else '', article_ld(p), crumbs_ld(p['path'], [('Articles', 'articles.html')], p['h1'])] + ([faq_ld(fq)] if fq else [])
     PAGES.append(dict(path=p['path'], title=p['title'], seo=p.get('seo'), desc=p['desc'], fn=fn, ld=lds, csp=None, ogtype='article'))
 
