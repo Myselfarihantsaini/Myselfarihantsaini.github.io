@@ -508,6 +508,8 @@ function renderReading(){
    COMMON CLIENT QUESTIONS — chart-driven, with daśā timing
    ============================================================ */
 const YR_MS=365.2425*86400000;
+// The free tool does not name dates. Timing is read in a reading, where it is checked five ways. Set to true to show the dasha windows again.
+const SHOW_DATES=false;
 function houseLord(c,houseNum){ return SIGNS[(c.lagnaSign+houseNum-1)%12].lord; }
 function planetsInHouse(c,h){ return PLANET_ORDER.filter(p=>c.recs[p].house===h); }
 
@@ -560,7 +562,7 @@ function renderQuestions(){
   const seventhLord=lord(7), secondLord=lord(2), eleventhLord=lord(11);
   const in7=planetsInHouse(c,7);
   const mset=new Set(['Venus','Jupiter',seventhLord,secondLord,eleventhLord,...in7]);
-  const wins=favorableWindows(c,mset,{count:2,minAge:19,allowMaha:true});
+  const wins=SHOW_DATES?favorableWindows(c,mset,{count:2,minAge:19,allowMaha:true}):[];
   let q2,winsHtml='';
   if(wins.length){
     winsHtml='<div class="win">'+wins.map(w=>
@@ -568,6 +570,10 @@ function renderQuestions(){
     q2 = L==='en'
       ? `Marriage tends to come in the daśā of the partnership planets — Venus, Jupiter, your 7th lord <b>${PLANET_HI_NAME[seventhLord]}</b>${in7.length?`, and ${in7.map(p=>PLANET_HI_NAME[p]).join('/')} sitting in your 7th house`:''}. The most supportive upcoming windows are:`
       : `Shaadi aam taur par partnership wale grahon ki daśā mein aati hai — Śukra, Guru, aapke 7th lord <b>${PLANET_HI_NAME[seventhLord]}</b>${in7.length?`, aur 7th house mein baithe ${in7.map(p=>PLANET_HI_NAME[p]).join('/')}`:''}. Sabse supportive aane wale windows:`;
+  } else if(!SHOW_DATES){
+    q2 = L==='en'
+      ? `Marriage tends to come in the periods of the partnership planets: Venus, Jupiter and your 7th lord <b>${PLANET_HI_NAME[seventhLord]}</b>${in7.length?`, and ${in7.map(p=>PLANET_HI_NAME[p]).join('/')} sitting in your 7th house`:''}. This free tool does not name dates. Which period is yours, and the months inside it, is worked out in a reading, where the timing is checked against your marriage chart (D9), the KP sub-lord and the transits. <a href="../../one-question/">Ask “when?” as one question</a>.`
+      : `Shaadi aam taur par partnership wale grahon ki daśā mein aati hai: ${PLANET_HI_NAME['Venus']}, ${PLANET_HI_NAME['Jupiter']} aur aapke 7th lord <b>${PLANET_HI_NAME[seventhLord]}</b>${in7.length?`, aur 7th house mein baithe ${in7.map(p=>PLANET_HI_NAME[p]).join('/')}`:''}. Yeh free tool tareekh nahi batata. Kaun sa period aapka hai aur uske andar ke mahine, yeh reading mein D9, KP sub-lord aur gochar se check karke bataye jaate hain. <a href="../../one-question/">“Kab?” ek sawaal mein poochho</a>.`;
   } else {
     q2 = L==='en'
       ? `The clearest partnership-friendly daśā periods fall outside the next stretch shown here — the running ${PLANET_HI_NAME[ml]} phase isn't the prime trigger. Strengthening Venus (see remedies) keeps the door open in the meantime.`
@@ -589,7 +595,7 @@ function renderQuestions(){
   const govt=(tenthLord==='Sun'||in10.includes('Sun'))&&(sunR.dignity==='exalted'||sunR.dignity==='own');
   const foreignJob=in10.includes('Rahu')||c.recs[tenthLord].house===12||lord(12)===tenthLord;
   const cset=new Set(['Sun','Saturn',tenthLord,...in10]);
-  const cwin=favorableWindows(c,cset,{count:1,minAge:18,allowMaha:true});
+  const cwin=SHOW_DATES?favorableWindows(c,cset,{count:1,minAge:18,allowMaha:true}):[];
   const cmodeTxt=L==='en'
     ?(cmode==='biz'?' Your 10th leans toward <b>business / independent work</b> more than a regular job.':cmode==='job'?' Your 10th favours a <b>steady job or service</b> over business.':' You can do well in <b>either a job or your own venture</b>.')
     :(cmode==='biz'?' Aapka 10th <b>business / apna kaam</b> ki taraf zyada jhukta hai, naukri se zyada.':cmode==='job'?' Aapka 10th <b>steady naukri ya service</b> ko business se zyada support karta hai.':' Aap <b>naukri ya apna venture</b> dono mein achha kar sakte ho.');
@@ -612,7 +618,7 @@ function renderQuestions(){
   const abroadEdu = c.recs[fifthLord].house===12 || c.recs[ninthLord].house===12 || in5.includes('Rahu') || planetsInHouse(c,9).includes('Rahu');
   const examEdge = ['Saturn','Mars','Sun'].includes(eduPlanet) || planetsInHouse(c,6).some(p=>['Saturn','Mars'].includes(p));
   const eset=new Set(['Mercury','Jupiter',fifthLord]);
-  const ewin=favorableWindows(c,eset,{count:1,minAge:5,allowMaha:true});
+  const ewin=SHOW_DATES?favorableWindows(c,eset,{count:1,minAge:5,allowMaha:true}):[];
   const ewinTxt = ewin.length
     ? (L==='en'?` Study and exams go best during <b>${fmtWin(ewin[0].start)} – ${fmtWin(ewin[0].end)}</b> — line up important courses or tests then.`
                :` Padhai aur exam sabse achhe <b>${fmtWin(ewin[0].start)} – ${fmtWin(ewin[0].end)}</b> mein — important course/test usi time rakho.`)
@@ -664,6 +670,9 @@ function renderQuestions(){
     <div class="q"><div class="ask"><span class="n">3</span>${T[2]}</div><div class="ans">${q3}</div></div>
     <div class="q"><div class="ask"><span class="n">4</span>${T[3]}</div><div class="ans">${q4}</div></div>
     <div class="q"><div class="ask"><span class="n">5</span>${T[4]}</div><div class="ans">${q5}</div></div>
+    ${SHOW_DATES?'':`<div class="q"><div class="ans">${L==='en'
+      ? `<b>Want the months for your own question?</b> In a reading I check the timing five ways in your chart before I name a month. <a href="../../one-question/">One question</a> or <a href="../../vedic-kundli-reading.html">the full reading</a>.`
+      : `<b>Apne sawaal ke mahine chahiye?</b> Reading mein main timing ko paanch tarah se check karke hi mahina batata hoon. <a href="../../one-question/">Ek sawaal</a> ya <a href="../../vedic-kundli-reading.html">full reading</a>.`}</div></div>`}
   `;
 }
 
@@ -678,7 +687,7 @@ function renderLifeAreas(){
   const dw=d=>digWord(d,L);
   const area=h=>(L==='en'?HOUSES.en:HOUSES.hi)[h-1];
   // The lords of the houses concerned come first. General significators (Jupiter, Venus and so on) are used only when no house lord's sub-period is coming.
-  const win=(set,opt,extra)=>{let w=favorableWindows(c,set,Object.assign({count:1},opt)); if(!w.length) w=favorableWindows(c,new Set([...set,...(extra||[])]),Object.assign({count:1,allowMaha:true},opt)); return w.length?`${fmtWin(w[0].start)} – ${fmtWin(w[0].end)}`:null;};
+  const win=(set,opt,extra)=>{if(!SHOW_DATES) return null; let w=favorableWindows(c,set,Object.assign({count:1},opt)); if(!w.length) w=favorableWindows(c,new Set([...set,...(extra||[])]),Object.assign({count:1,allowMaha:true},opt)); return w.length?`${fmtWin(w[0].start)} – ${fmtWin(w[0].end)}`:null;};
   const malefics=p=>['Mars','Saturn','Rahu','Ketu','Sun'].includes(p);
   const items=[];
 
@@ -712,7 +721,7 @@ function renderLifeAreas(){
     const afflict=inH(5).filter(p=>['Mars','Saturn','Rahu','Ketu'].includes(p));
     const rng=x=>`${fmtWin(x.start)} – ${fmtWin(x.end)}`;
     const mw=favorableWindows(c,new Set(['Venus','Jupiter',lord(7),lord(2),lord(11),...inH(7)]),{count:1,minAge:19,allowMaha:true})[0];
-    const cw=favorableWindows(c,new Set([l5,'Jupiter']),{count:2,minAge:20,allowMaha:true});
+    const cw=SHOW_DATES?favorableWindows(c,new Set([l5,'Jupiter']),{count:2,minAge:20,allowMaha:true}):[];
     const same=!!(mw&&cw.length&&cw[0].start===mw.start);   // the first period for children is also the first period for marriage
     const pick=same?cw[1]:cw[0];
     const lead=l5==='Jupiter'
@@ -791,7 +800,7 @@ function renderLifeAreas(){
     const w=win(new Set([l6,lord(11)]),{minAge:18});
     const t=L==='en'?['Obstacles & disputes','बाधा-शत्रु']:['Baadha / disputes','बाधा-शत्रु'];
     const a=L==='en'
-      ? `Your 6th house of enemies, debts and disputes (lord <b>${PLANET_HI_NAME[l6]}</b>, ${dw(r6.dignity)}) shows ${['exalted','own'].includes(r6.dignity)?'a strong ability to defeat rivals and clear debts':'that conflicts are best handled with patience, not confrontation'}. Avoid lending and legal haste; most troubles ease as the supportive period below arrives.${w?` Relief tends to come around <b>${w}</b>.`:''}`
+      ? `Your 6th house of enemies, debts and disputes (lord <b>${PLANET_HI_NAME[l6]}</b>, ${dw(r6.dignity)}) shows ${['exalted','own'].includes(r6.dignity)?'a strong ability to defeat rivals and clear debts':'that conflicts are best handled with patience, not confrontation'}. Avoid lending and legal haste; most troubles ease with patience and steady handling.${w?` Relief tends to come around <b>${w}</b>.`:''}`
       : `6th house (shatru, karz, vivaad; lord <b>${PLANET_HI_NAME[l6]}</b>, ${dw(r6.dignity)}) batata hai ${['exalted','own'].includes(r6.dignity)?'ki aap rivals ko haraane aur karz chukaane mein strong ho':'ki jhagdon ko patience se sambhaalo, takraav se nahi'}. Udhaar aur legal jaldbaazi se bacho; zyadatar dikkatein aage wale supportive period mein halki ho jaati hain.${w?` Rahat <b>${w}</b> ke aas-paas.`:''}`;
     items.push({t,a});
   })();
