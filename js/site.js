@@ -5,7 +5,7 @@
   var WA = 'https://wa.me/919057918251?text=';
   // Fees by country. To change a fee, change it here and in build.py (FEES), then rebuild.
   var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "topic": "", "full": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551", "rep": "799", "repv": "899", "replk": "999", "year": "799", "reports": "799", "vastu": "1,499", "num": "999", "inr": 1}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "17", "topic": "47", "full": "95", "match": "179", "manifest": "45", "blueprint": "279", "classes": "45", "rep": "23", "repv": "25", "replk": "27", "year": "23", "reports": "23", "vastu": "95", "num": "39", "inr": 119}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "19", "topic": "55", "full": "109", "match": "215", "manifest": "49", "blueprint": "329", "classes": "55", "rep": "27", "repv": "31", "replk": "33", "year": "27", "reports": "27", "vastu": "109", "num": "45", "inr": 100}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "topic": "89", "full": "185", "match": "355", "manifest": "85", "blueprint": "549", "classes": "89", "rep": "45", "repv": "49", "replk": "55", "year": "45", "reports": "45", "vastu": "185", "num": "75", "inr": 60}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "29", "topic": "85", "full": "169", "match": "329", "manifest": "79", "blueprint": "499", "classes": "85", "rep": "39", "repv": "47", "replk": "49", "year": "39", "reports": "39", "vastu": "169", "num": "69", "inr": 65}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}};
-  var PAY = {"upi": "", "name": "Arihant Saini", "course": "3,500"};
+  var PAY = {"upi": "", "name": "Arihant Saini", "course": "3,500", "reviews": ""};
   var EURO = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Paris|Riga|Rome|Tallinn|Vienna|Vilnius|Zagreb)$/;
   function where() {
     var z = '';
@@ -173,8 +173,17 @@
     });
   }, jf);
 
-  // 7. Review form: also a WhatsApp message. It appears on the site after it is approved.
-  var rf = document.getElementById('review');
+  // 7. Review form. With a reviews address set, a review is saved and shown at once. Without one, or if saving fails, it becomes a WhatsApp message.
+  var rf = document.getElementById('review'), liveBox = document.getElementById('live-reviews');
+  function revFig(r) {   // built with text nodes only, so nothing a visitor types can run as code
+    var f = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption'), n = document.createElement('strong');
+    f.className = 'rev'; q.textContent = '“' + r.text + '”'; n.textContent = r.name;
+    c.appendChild(n); c.appendChild(document.createTextNode((r.country ? ', ' + r.country : '') + '. ' + (r.reading || 'Reading') + '.'));
+    f.appendChild(q); f.appendChild(c); return f;
+  }
+  if (liveBox && PAY.reviews) fetch(PAY.reviews).then(function (r) { return r.json(); }).then(function (d) {
+    (d.reviews || []).forEach(function (r) { if (r && r.text && r.name) liveBox.appendChild(revFig(r)); });
+  }).catch(function () {});
   if (rf) rf.addEventListener('submit', function (e) {
     e.preventDefault();
     var need = [], err = document.getElementById('r-err');
@@ -186,6 +195,22 @@
     var msg = ['Review for shambhavaa.com', 'Name: ' + val(rf, 'name'), 'Show my name as: ' + (val(rf, 'show') || val(rf, 'name')),
       'Country: ' + val(rf, 'country'), 'Reading: ' + rf.elements.reading.value, '', clip(val(rf, 'text'), 1500), '',
       'I took a reading with Shambhavaa and I agree to this review being published.'];
-    send(msg, 'r');
+    if (!PAY.reviews) { send(msg, 'r'); return; }
+    var last = 0; try { last = +localStorage.getItem('sh-rev') || 0; } catch (x) {}
+    if (Date.now() - last < 12 * 3600 * 1000) { err.textContent = 'You have already posted a review today. Thank you.'; return; }
+    var btn = rf.querySelector('button[type=submit]'), label = btn.textContent, done = document.getElementById('r-done'), say = document.getElementById('r-say'), go = document.getElementById('r-go');
+    var body = { name: val(rf, 'show') || val(rf, 'name'), country: val(rf, 'country'), reading: rf.elements.reading.value, text: clip(val(rf, 'text'), 1200), agree: true,
+                 website: rf.elements.website ? rf.elements.website.value : '' };
+    btn.disabled = true; btn.textContent = 'Posting…';
+    fetch(PAY.reviews, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error('refused');
+        try { localStorage.setItem('sh-rev', String(Date.now())); } catch (x) {}
+        rf.reset(); btn.disabled = false; btn.textContent = label; done.hidden = false;
+        go.hidden = true; say.textContent = d.shown ? 'Thank you. Your review is on this page now.' : 'Thank you. Your review is received. It has a link, an email address or a phone number in it, so it will show after a check.';
+        if (d.shown && liveBox) { var f = revFig(body); liveBox.insertBefore(f, liveBox.firstChild); f.scrollIntoView({ block: 'center' }); }
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = label; go.hidden = false; say.textContent = 'The review could not be saved just now, so it has been put into a WhatsApp message instead. Press send there.'; send(msg, 'r'); });
   });
 })();
