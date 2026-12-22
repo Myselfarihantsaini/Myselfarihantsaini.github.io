@@ -1,0 +1,171 @@
+/* Shambhavaa. One script for every page. Nothing here sends data anywhere:
+   forms only build a WhatsApp message that the visitor sends themselves. */
+(function () {
+  'use strict';
+  var WA = 'https://wa.me/919057918251?text=';
+  // Fees by country. To change a fee, change it here and in build.py (FEES), then rebuild.
+  var FEES = /*FEES*/{};
+  var PAY = /*PAY*/{};
+  var EURO = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Paris|Riga|Rome|Tallinn|Vienna|Vilnius|Zagreb)$/;
+  function where() {
+    var z = '';
+    try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/^Asia\/(Kolkata|Calcutta)$/.test(z)) return 'IN';
+    if (z === 'Europe/London') return 'GB';
+    if (EURO.test(z)) return 'EU';
+    if (/^Australia\//.test(z)) return 'AU';
+    if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton)$/.test(z)) return 'CA';
+    if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana.*|Kentucky.*)|Pacific\/Honolulu)$/.test(z)) return 'US';
+    return 'XX';
+  }
+  var C = where(), F = FEES[C] || FEES.XX;
+  function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+  function fee(key) { return F[key] ? F.s + F[key] : ''; }
+
+  // 1. Fees in the visitor's own currency
+  each('[data-fee]', function (el) {
+    var v = fee(el.getAttribute('data-fee'));
+    if (v) el.textContent = v; else if (el.hasAttribute('data-ask')) { el.textContent = el.getAttribute('data-ask'); el.className = 'ask'; }
+  });
+  each('[data-feeline]', function (el) { el.textContent = C === 'XX' ? 'Fees in US dollars' : 'Fees for ' + F.name + ', in ' + F.money; });
+  each('[data-pay]', function (el) { el.textContent = C === 'IN' ? 'Pay by UPI when you book.' : 'Pay by Wise or Remitly. The payment link comes on WhatsApp.'; });
+  each('[data-only]', function (el) { var want = el.getAttribute('data-only'); el.hidden = want === 'IN' ? C !== 'IN' : C === 'IN'; });
+
+  // On a phone the list of headings starts closed
+  try { if (window.matchMedia('(max-width:900px)').matches) each('.toc', function (el) { el.removeAttribute('open'); }); } catch (e) {}
+
+  // 3. Phone menu
+  var mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  if (mb && nav) mb.addEventListener('click', function () {
+    var open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 4. Question picker on the home page
+  var pick = document.getElementById('picker');
+  if (pick) {
+    var Q = JSON.parse(pick.getAttribute('data-q'));
+    var show = function (id) {
+      var q = Q.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+      each('.qs button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false'); }, pick);
+      each('.kundli g', function (g) {
+        var n = +g.getAttribute('data-h'), i = q.on.indexOf(n);
+        g.setAttribute('class', i === 0 ? 'main' : i > 0 ? 'on' : '');
+      }, pick);
+      pick.querySelector('[data-t]').textContent = q.title;
+      pick.querySelector('[data-w]').textContent = q.why;
+      pick.querySelector('[data-v]').textContent = q.varga;
+      var more = pick.querySelector('[data-more]'); more.href = q.url; more.textContent = q.link;
+      pick.querySelector('[data-ask]').href = WA + encodeURIComponent('Namaste, my question is: ' + q.ask);
+    };
+    each('.qs button', function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-id')); }); }, pick);
+  }
+
+  // 5. Tabs (sample files)
+  each('.tabs', function (bar) {
+    var btns = bar.querySelectorAll('button');
+    var go = function (id) {
+      Array.prototype.forEach.call(btns, function (b) {
+        var on = b.getAttribute('data-tab') === id; b.setAttribute('aria-selected', on ? 'true' : 'false');
+        var p = document.getElementById(b.getAttribute('data-tab')); if (p) p.hidden = !on;
+      });
+    };
+    Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-tab')); }); });
+    var fromHash = function () { var h = location.hash.replace('#', ''); go(h && bar.querySelector('[data-tab="' + h + '"]') ? h : btns[0].getAttribute('data-tab')); };
+    window.addEventListener('hashchange', fromHash); fromHash();
+  });
+
+  // Opens WhatsApp with the message. If the browser blocks the new window, the link under the button does the same.
+  function send(msg, id) {
+    var url = WA + encodeURIComponent(msg.join('\n'));
+    document.getElementById(id + '-go').href = url;
+    document.getElementById(id + '-done').hidden = false;
+    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+  }
+  function val(f, n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; }
+  function clip(s, n) { return s.length > n ? s.slice(0, n) : s; }
+
+  // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
+  var bf = document.getElementById('book');
+  if (bf) {
+    var R = { one: 'One question', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart' };
+    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
+    var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
+    if (want && R[want]) bf.elements.r.value = want;
+    var step = function (n) {
+      s1.hidden = n !== 1; s2.hidden = n === 1;
+      for (var i = 0; i < steps.length; i++) { if (i === n - 1) steps[i].setAttribute('aria-current', 'step'); else steps[i].removeAttribute('aria-current'); }
+    };
+    var sync = function () {
+      var r = bf.elements.r.value;
+      document.getElementById('b-name').textContent = R[r];
+      document.getElementById('b-fee').textContent = fee(r);
+      document.getElementById('b-match').hidden = r !== 'match';
+      bf.elements.time.disabled = bf.elements.notime.checked;
+    };
+    bf.addEventListener('change', sync); sync();
+    bf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = bf.elements.r.value, need = [], err = document.getElementById('b-err');
+      if (!val(bf, 'name')) need.push('your name');
+      if (!val(bf, 'date')) need.push('date of birth');
+      if (!val(bf, 'time') && !bf.elements.notime.checked) need.push('time of birth');
+      if (!val(bf, 'place')) need.push('city of birth');
+      if (C !== 'IN' && !val(bf, 'live')) need.push('where you live at present');
+      if (!bf.elements.adult.checked) need.push('the 18 or older box');
+      if (need.length) { err.textContent = 'Still needed: ' + need.join(', ') + '.'; err.focus(); return; }
+      err.textContent = '';
+      document.getElementById('p-amt').textContent = fee(r);
+      document.getElementById('p-for').textContent = R[r] + ' for ' + val(bf, 'name');
+      var qr = document.getElementById('p-qr'), app = document.getElementById('p-app');
+      if (qr) qr.src = qr.getAttribute('data-qr') + r + '.svg';
+      if (app) app.href = 'upi://pay?pa=' + PAY.upi + '&pn=' + encodeURIComponent(PAY.name) + '&am=' + F[r].replace(/,/g, '') + '&cu=INR&tn=' + encodeURIComponent('Shambhavaa ' + R[r]);
+      step(2); s2.focus(); s2.scrollIntoView({ block: 'start' });
+    });
+    document.getElementById('p-back').addEventListener('click', function () { document.getElementById('b-done').hidden = true; step(1); });
+    each('#p-copy,[data-copy]', function (b) {
+      b.addEventListener('click', function () {
+        var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+        try { navigator.clipboard.writeText(PAY.upi).then(done, function () {}); } catch (e) {}
+      });
+    });
+    var details = function (first) {
+      var d = val(bf, 'date').split('-');
+      var born = d.length === 3 ? (+d[2]) + ' ' + MON[+d[1] - 1] + ' ' + d[0] : val(bf, 'date');
+      var msg = [first, 'Name: ' + val(bf, 'name'), 'Date of birth: ' + born, 'Time of birth: ' + (bf.elements.notime.checked ? 'not known' : val(bf, 'time')), 'City of birth: ' + val(bf, 'place')];
+      if (C !== 'IN') msg.push('I live in: ' + val(bf, 'live'));
+      msg.push('I am 18 or older.');
+      for (var i = 0; i < steps.length; i++) { if (i === 2) steps[i].setAttribute('aria-current', 'step'); else steps[i].removeAttribute('aria-current'); }
+      return msg;
+    };
+    var pb = document.getElementById('p-paid');
+    if (pb) pb.addEventListener('click', function () {
+      var r = bf.elements.r.value;
+      var msg = details(PAY.upi ? 'Namaste, I have paid ' + fee(r) + ' by UPI for: ' + R[r] + '.' : 'Namaste, I would like to book: ' + R[r] + ' (' + fee(r) + '). Please send me the UPI details.');
+      if (PAY.upi) msg.push('My payment screenshot is attached.');
+      send(msg, 'b');
+    });
+    each('[data-via]', function (b) {
+      b.addEventListener('click', function () {
+        var r = bf.elements.r.value, via = b.getAttribute('data-via');
+        send(details('Namaste, I would like to book: ' + R[r] + ' (' + fee(r) + '). I would like to pay with ' + via + '. Please send me the payment link.'), 'b');
+      });
+    }, bf);
+  }
+
+  // 7. Review form: also a WhatsApp message. It appears on the site after it is approved.
+  var rf = document.getElementById('review');
+  if (rf) rf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var need = [], err = document.getElementById('r-err');
+    if (!val(rf, 'name')) need.push('your name');
+    if (val(rf, 'text').length < 20) need.push('a review of at least a sentence');
+    if (!rf.elements.ok.checked) need.push('the agreement box');
+    if (need.length) { err.textContent = 'Still needed: ' + need.join(', ') + '.'; return; }
+    err.textContent = '';
+    var msg = ['Review for shambhavaa.com', 'Name: ' + val(rf, 'name'), 'Show my name as: ' + (val(rf, 'show') || val(rf, 'name')),
+      'Country: ' + val(rf, 'country'), 'Reading: ' + rf.elements.reading.value, '', clip(val(rf, 'text'), 1500), '',
+      'I took a reading with Shambhavaa and I agree to this review being published.'];
+    send(msg, 'r');
+  });
+})();
