@@ -2,7 +2,7 @@
 import os, sys, subprocess, time
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, 'out'); DST = os.path.join(ROOT, 'assets', 'pdf'); PORT = 8790
-TABS = sys.argv[1:] or ['year', 'love', 'career', 'finance', 'varsha', 'rect']
+TABS = sys.argv[1:] or ['year', 'love', 'career', 'finance', 'varsha', 'rect', 'sadesati', 'saturn', 'jupiter', 'rahuketu', 'kundli', 'name', 'match']
 os.makedirs(DST, exist_ok=True)
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=OUT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 CSS = ('.hdr,.ftr,.cta,.tabs,.getpdf,.phead,.crumb,.skip{display:none!important} body{background:#fff} #main>section:first-child{display:none} .wrap{padding:0!important;max-width:none} '

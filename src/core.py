@@ -168,6 +168,7 @@ def render(p):
     if PREVIEW: head.insert(3, '<meta name="claude:search" content="A preview of the rebuilt Shambhavaa website: Vedic astrology readings with fees by country, a booking form that opens WhatsApp, reviews, sample files and topic pages. Wine and sandalwood colours with photographs and a kundli chart.">')
     if p.get('noindex'): head.append('<meta name="robots" content="noindex">')
     else: head.append('<link rel="canonical" href="%s">' % canon(p['path']))
+    head += ['<link rel="alternate" hreflang="%s" href="%s">' % (lg, canon(u)) for lg, u in sorted(p.get('alt', {}).items())]   # alt = {'en': path, 'hi': path}: the same page in each language, on both pages of the pair
     csp = p.get('csp', CSP)
     if not PREVIEW and csp: head.append('<meta http-equiv="Content-Security-Policy" content="%s">' % csp)
     head += ['<meta name="referrer" content="strict-origin-when-cross-origin">', '<meta name="google-adsense-account" content="%s">' % ADSENSE,
@@ -189,14 +190,18 @@ def render(p):
           '<div class="acts"><button class="btn dark" type="button" id="ask-btn">Ask on WhatsApp</button><a href="%s">Or book a reading</a></div>'
           '<p class="small" id="ask-done" hidden style="margin-top:14px">If WhatsApp did not open, <a id="ask-go" href="%s" rel="noopener">open it here</a>.</p></div>'
           '<img src="%s" alt="" width="150" height="136" loading="lazy"></div></section>') % (href('book/'), WA, href('img/mark-dark.png'))
-    return ('<!doctype html>\n<html lang="en">\n<head>\n' + '\n'.join(head) + '\n</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
+    html = ('<!doctype html>\n<html lang="en">\n<head>\n' + '\n'.join(head) + '\n</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
       '<header class="hdr"><div class="wrap"><a class="brand" href="%s"><img src="%s" alt="" width="40" height="36">Shambhavaa</a>'
       '<nav class="nav" id="nav" aria-label="Main">%s</nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>%s</div></header>\n'
       % (href(''), href('img/mark-light.png'), nav, btn('Book<span class="x"> a reading</span>', 'book/'))
-      + yantras(p.get('yantra')) + '\n<main id="main">\n' + body + '\n</main>\n' + cta +
-      '\n<footer class="ftr"><div class="wrap">%s<p class="legal dots"><a href="%s">WhatsApp +91 90579 18251</a><a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads @myself_arihant</a><a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads @shambhavaa._</a><a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a><a href="https://astroseeker.substack.com" rel="noopener">Substack</a><a href="https://shambhavaa.blog" rel="noopener">Blog</a></p><p class="legal" style="border:0;padding-top:0;margin-top:12px">'
+      + yantras(p.get('yantra')) + '\n<main id="main"%s>\n' % (' lang="%s"' % p['lang'] if p.get('lang') else '') + body + '\n</main>\n' + cta +
+      '\n<footer class="ftr"><div class="wrap">%s<p class="legal dots"><a href="%s">WhatsApp +91 90579 18251</a><a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads @myself_arihant</a><a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads @shambhavaa._</a><a href="https://www.instagram.com/shambhavaa._/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@shambhavaa" rel="noopener">YouTube</a><a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a><a href="https://astroseeker.substack.com" rel="noopener">Substack</a><a href="https://shambhavaa.blog" rel="noopener">Blog</a></p><p class="legal" style="border:0;padding-top:0;margin-top:12px">'
       '© 2026 Shambhavaa by Arihant Saini. For adults. Guidance only, not medical, legal or financial advice. नमः शम्भवाय च</p></div></footer>\n'
       '<script src="%s" defer></script>\n%s</body>\n</html>\n' % (foot, WA, href('js/site.js'), HOT if (PREVIEW and '<form' in body) else ''))
+    if p.get('lang', 'en') != 'en':   # a page written in another language: the page says so, and the English header, ask box and footer are marked as English
+        html = (html.replace('<html lang="en">', '<html lang="%s">' % p['lang'], 1).replace('<a class="skip" ', '<a class="skip" lang="en" ', 1).replace('<header class="hdr">', '<header class="hdr" lang="en">', 1)
+                .replace('<section class="sec band cta" id="ask">', '<section class="sec band cta" id="ask" lang="en">', 1).replace('<footer class="ftr">', '<footer class="ftr" lang="en">', 1))
+    return html
 
 def stamp_assets():
     """Adds ?v=<hash of the file> to every local script and stylesheet address, in every page.

@@ -149,6 +149,8 @@ def tool_page(t):
     def fn():
         others = ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div></div>' % (href('tools/%s/' % o), T[o]['name'], T[o]['short']) for o in ORDER if o != t)
         others += '<div class="row"><div><h3><a href="%s">Astro-vastu directions</a></h3><p>Where each planet of your chart falls in your home.</p></div></div>' % href('tools/astro-vastu/')
+        others += '<div class="row"><div><h3><a href="%s">Janma finder</a></h3><p>Narrow down an unsure birth time from dated life events.</p></div></div>' % href('tools/janma-finder/')
+        others += '<div class="row"><div><h3><a href="%s">How will your day be?</a></h3><p>Today’s reading by Moon sign.</p></div></div>' % href('today/')
         return (phead(d['h1'], d['lede'], crumbs=[('Free tools', 'tools/')], extra='<p class="small" style="color:var(--hot)">Free. Worked out in your own browser. Nothing you type is stored.</p>')
           + '<div class="tk tk-%s">%s</div>' % (t, d['body'])
           + ('<script src="pdf-lib.min.js" defer></script>' if d['pdf'] else '') + '<script src="app.js" defer></script>'

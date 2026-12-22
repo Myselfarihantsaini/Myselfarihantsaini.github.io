@@ -11,13 +11,23 @@ ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name':
        'founder': {'@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html'},
        'sameAs': ['https://www.threads.net/@myself_arihant', 'https://shambhavaa.blog']}
 # Profiles that are already linked in the footer. Search engines and AI assistants use these to tie the name to one person.
-SAME = ['https://www.threads.com/@myself_arihant', 'https://www.threads.com/@shambhavaa._', 'https://astroseeker.substack.com', 'https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I', 'https://shambhavaa.blog']
+# Each was opened and checked on 22 Dec 2026: it exists, it is his, and it names Shambhavaa.
+SAME = ['https://www.threads.com/@myself_arihant', 'https://www.threads.com/@shambhavaa._', 'https://www.instagram.com/shambhavaa._/', 'https://www.youtube.com/@shambhavaa', 'https://www.youtube.com/@myself_arihant',
+        'https://astroseeker.substack.com', 'https://www.tumblr.com/shambhava', 'https://www.quora.com/profile/Arihant-Saini-5', 'https://www.linkedin.com/company/shambhavaa',
+        'https://www.threads.com/@shambhavaa_astrovastu', 'https://www.threads.com/@shambhavaa_numerology', 'https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I', 'https://shambhavaa.blog']
+FOLLOW = [('https://www.threads.com/@myself_arihant', 'Threads: @myself_arihant'), ('https://www.threads.com/@shambhavaa._', 'Threads: @shambhavaa._'), ('https://www.instagram.com/shambhavaa._/', 'Instagram: @shambhavaa._'),
+          ('https://www.youtube.com/@shambhavaa', 'YouTube: @shambhavaa'), ('https://www.youtube.com/@myself_arihant', 'YouTube in Hindi: @myself_arihant'), ('https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I', 'WhatsApp channel'),
+          ('https://astroseeker.substack.com', 'Substack: astroseeker'), ('https://www.tumblr.com/shambhava', 'Tumblr: @shambhava'), ('https://www.quora.com/profile/Arihant-Saini-5', 'Quora: Arihant Saini'),
+          ('https://www.linkedin.com/company/shambhavaa', 'LinkedIn: Shambhavaa'), ('https://www.threads.com/@shambhavaa_astrovastu', 'Threads, astro-vastu: @shambhavaa_astrovastu'),
+          ('https://www.threads.com/@shambhavaa_numerology', 'Threads, numerology: @shambhavaa_numerology'), ('https://shambhavaa.blog', 'Blog: shambhavaa.blog')]
+MINE = ['https://www.threads.com/@myself_arihant', 'https://www.youtube.com/@myself_arihant', 'https://www.quora.com/profile/Arihant-Saini-5', 'https://astroseeker.substack.com']   # the profiles in his own name
+EMAIL = os.environ.get('CONTACT_EMAIL', '')   # empty until Arihant names the address to show; with it set, the contact page, the facts table and the structured data carry it
 KNOWS = ['Vedic astrology', 'Jyotish', 'Kundli reading', 'Vimshottari dasha', 'Kundli matching', 'KP astrology', 'Jaimini astrology', 'Lal Kitab', 'Numerology', 'Astro-vastu', 'Birth time rectification']
 _IN = FEES['IN']
 OFFERS = [('One question, answered in writing', 'one-question/', _IN['one']), ('Full kundli reading on a call, 30 to 45 minutes', 'vedic-kundli-reading.html', _IN['full']), ('Marriage matching, two charts', 'kundli-matching-consultation.html', _IN['match']),
           ('Manifest with your birth chart', 'manifest/', _IN['manifest']), ('Astro-vastu reading', 'combined/', _IN['vastu']), ('Numerology reading', 'numerology/', _IN['num']), ('Written astrology reports', 'reports/', _IN['reports'])]
 ORG.update(sameAs=SAME, knowsAbout=KNOWS, priceRange='₹%s to ₹%s' % (_IN['one'], _IN['match']), paymentAccepted='UPI, Wise, Remitly',
-           founder={'@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html', 'sameAs': SAME[:1], 'knowsAbout': KNOWS},
+           founder={'@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html', 'sameAs': MINE, 'knowsAbout': KNOWS}, **({'email': EMAIL} if EMAIL else {}),
            hasOfferCatalog={'@type': 'OfferCatalog', 'name': 'Readings', 'itemListElement': [{'@type': 'Offer', 'name': n, 'url': SITE + u, 'price': p.replace(',', ''), 'priceCurrency': 'INR'} for n, u, p in OFFERS]})
 _US = FEES['US']
 FACTS = [('Who', 'Arihant Saini, Vedic astrologer and founder of Shambhavaa. I do every reading myself.'),
@@ -30,7 +40,8 @@ FACTS = [('Who', 'Arihant Saini, Vedic astrologer and founder of Shambhavaa. I d
          ('Payment', 'UPI in India. Wise or Remitly from other countries. Fees are not refunded.'),
          ('Not offered', 'Guaranteed results, medical, legal or financial advice, or remedies sold through fear. A gemstone or rudraksha is suggested only when the birth chart supports it.'),
          ('Free tools', 'A daily reading by Moon sign, Moon sign and nakshatra, kundli matching out of 36, Sade Sati dates, a 5-minute kundli, a birth time finder, a name check, astro-vastu directions and a gemstone guide. No sign-up, and nothing is stored.'),
-         ('Contact', 'WhatsApp +91 90579 18251.')]
+         ('Contact', 'WhatsApp +91 90579 18251.' + (' Email %s.' % EMAIL if EMAIL else '')),
+         ('Profiles', 'Threads @myself_arihant, @shambhavaa._, @shambhavaa_astrovastu and @shambhavaa_numerology, Instagram @shambhavaa._, YouTube @shambhavaa and @myself_arihant, the Shambhavaa WhatsApp channel, Substack astroseeker, Tumblr @shambhava, Quora (Arihant Saini), LinkedIn (Shambhavaa).')]
 def facts(): return sec('<h2>Shambhavaa at a glance</h2><div class="tw" style="margin-top:28px"><table><tbody>%s</tbody></table></div>' % ''.join('<tr><th scope="row" style="white-space:nowrap">%s</th><td>%s</td></tr>' % f for f in FACTS), 'band')
 LLMS_HEAD = ('# Shambhavaa\n\n> Shambhavaa is the Vedic astrology practice of Arihant Saini. He gives one-to-one readings, on a call or in writing, from the client’s exact birth details, to clients in India and abroad. '
              'Fees are published on the site. Booking is on the site or on WhatsApp: +91 90579 18251.\n\n## Facts\n\n' + ''.join('- %s: %s\n' % f for f in FACTS).replace('I do every reading myself.', 'He does every reading himself.').replace('your exact', 'the client’s exact')
@@ -248,7 +259,7 @@ def readings():
     return (phead('Readings and fees', 'I do every reading myself, from your exact birth time. Fees are shown for your country.', extra='<p class="small" style="color:var(--hot)" data-feeline>Fees in US dollars</p>')
       + sec('<h2>Where to start</h2>' + tiers())
       + sec('<h2>Every reading</h2><div class="rows" style="margin-top:28px">%s%s%s</div><p class="small" style="margin-top:18px"><span data-pay>Pay by Wise or Remitly. The payment link comes on WhatsApp.</span> <a href="%s">See a sample before you pay</a>.</p>' % (
-          ''.join(row(*r) for r in READINGS), row('Birth time rectification', 'birth-time-rectification/', 'rect', 'Your birth time narrowed down from dated events in your life.'), row('Written reports', 'reports/', 'reports', 'Transit, love and marriage, career, finance, varshphal and Lal Kitab reports as PDFs, each with a sample. Fees start here.'), href('samples/')))
+          ''.join(row(*r) for r in READINGS), row('Birth time rectification', 'birth-time-rectification/', 'rect', 'Your birth time narrowed down from dated events in your life.'), row('Written reports', 'reports/', 'reports', 'Thirteen written reports sent as PDFs, from the year ahead and Sade Sati to a written kundli and couple matching. Each has a sample. Fees start here.'), href('samples/')))
       + methods()
       + sec('<h2>Start from your question</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div><h3><a href="%s">%s</a></h3><p class="small">%s</p></div>' % (href(t['path'].replace('index.html', '')), t['ask'], t['why']) for t in TOPICS), 'band')
       + sec('<div class="grid2"><h2>Before you book</h2><div>%s</div></div>' % faq(BOOK_FAQ)))
@@ -327,7 +338,7 @@ reading_page('life-blueprint/index.html', 'Life Blueprint', 'blueprint', 'Life B
   sec('<p class="lede" data-only="IN">The Life Blueprint is offered to clients outside India at present. In India, start with the full reading.</p><p class="lede" data-only="OUT">Not sure yet? Start with one question or a full reading, and move to the Blueprint later.</p>', 'band'), others('none')],
  [('Do I need a reading first?', 'No. You can book the Blueprint directly. Some clients take one question or a full reading first, to see how I work.'), ('Can I pay in parts?', 'Ask on WhatsApp before you book.'), BOOK_FAQ[0]], book='book/?r=blueprint')
 
-SKY = '<div class="tw"><table><thead><tr><th>Planet</th><th>Where it is in 2027</th></tr></thead><tbody><tr><td><strong>Saturn</strong></td><td>Pisces until 3 June, Aries from 3 June to 20 October, then Pisces again</td></tr><tr><td><strong>Jupiter</strong></td><td>Leo until 25 January, Cancer to 26 June, Leo to 27 November, then Virgo</td></tr><tr><td><strong>Rahu and Ketu</strong></td><td>Rahu in Capricorn and Ketu in Cancer, all year</td></tr></tbody></table></div><p class="small" style="margin-top:10px">Sidereal zodiac, Lahiri. A date can differ by a day with your time zone.</p>'
+SKY = '<div class="tw"><table><thead><tr><th>Planet</th><th>Where it is in 2027</th></tr></thead><tbody><tr><td><strong>Saturn</strong></td><td>Pisces until 3 June, Aries from 3 June to 20 October, then Pisces again</td></tr><tr><td><strong>Jupiter</strong></td><td>Leo until 25 January, Cancer to 26 June, Leo to 26 November, then Virgo</td></tr><tr><td><strong>Rahu and Ketu</strong></td><td>Rahu in Capricorn and Ketu in Cancer, all year</td></tr></tbody></table></div><p class="small" style="margin-top:10px">Sidereal zodiac, Lahiri. A date can differ by a day with your time zone.</p>'
 reading_page('dasha-transit-reading.html', 'Year ahead 2027', 'year', 'Dasha and transit reading: your year ahead 2027', 'A written year-ahead report from Arihant Saini: your planetary periods and the 2027 transits of Saturn, Jupiter, Rahu and Ketu, month by month, read from your birth chart.',
  'A written, month-by-month view of 2027: the periods you are running and where Saturn, Jupiter, Rahu and Ketu move in your chart.', [('Fee', fee('year', 'Ask on WhatsApp')), ('How', 'A written report'), ('Covers', 'January to December 2027'), ('Sample', '<a href="SAMPLES#year">See one</a>')],
  lambda: [sec('<div class="grid2"><div class="stack"><h2>The sky in 2027</h2><p>These moves are the same for everyone. What they mean depends on which house each sign is in your chart, counted from your rising sign.</p></div><div>%s</div></div>' % SKY),
@@ -389,14 +400,15 @@ def reviews():
       + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="booking"><div>%s%s</div>%s</div></div>' % ('<div id="live-reviews"></div>' if LIVE_REV else '', ''.join(rev_fig(r) for r in REVIEWS), form)
       + sec('<h2 style="color:var(--ink)">How a review gets here</h2><div class="grid3" style="margin-top:28px">%s</div>' % ''.join('<div style="border-top:2px solid var(--ink);padding-top:14px"><h3>%s</h3><p class="small" style="margin-top:6px">%s</p></div>' % x for x in steps), 'band'))
 
-PDFS = ('year', 'love', 'career', 'finance', 'varsha', 'rect')   # samples that also have a PDF (made by src/make_pdfs.py)
-TABS = [('year', 'Transit and year ahead'), ('love', 'Love and marriage'), ('career', 'Career'), ('finance', 'Finance'), ('varsha', 'Varshphal 2027'), ('lalkitab', 'Lal Kitab'), ('rect', 'Birth time rectification')]
-@page('samples/index.html', 'Sample report files: see what you get before you pay', 'Sample report files from Shambhavaa for one invented person: transit and year ahead, love and marriage, career, finance, varshphal 2027, Lal Kitab and birth time rectification. Each can be downloaded as a PDF.')
+PDFS = ('year', 'love', 'career', 'finance', 'varsha', 'rect', 'sadesati', 'saturn', 'jupiter', 'rahuketu', 'kundli', 'name', 'match')   # samples that also have a PDF (made by src/make_pdfs.py)
+TABS = [('year', 'Transit and year ahead'), ('love', 'Love and marriage'), ('career', 'Career'), ('finance', 'Finance'), ('varsha', 'Varshphal 2027'), ('lalkitab', 'Lal Kitab'), ('rect', 'Birth time rectification'),
+        ('sadesati', 'Sade Sati'), ('saturn', 'Saturn 2027'), ('jupiter', 'Jupiter 2027'), ('rahuketu', 'Rahu and Ketu'), ('kundli', 'Written kundli'), ('name', 'Name analysis'), ('match', 'Couple matching')]
+@page('samples/index.html', 'Sample report files: see what you get before you pay', 'Sample report files from Shambhavaa, made for one invented person so you can see what you get before you pay. Most can be downloaded as a PDF. The files: transit and year ahead, love and marriage, career, finance, varshphal 2027, Lal Kitab, birth time rectification, Sade Sati, the Saturn, Jupiter and Rahu-Ketu transits, written kundli, name analysis and couple matching.')
 def samples():
     rd = lambda n: open(os.path.join(S, 'sample-%s.html' % n), encoding='utf-8').read()
     return (phead('See what you get before you pay', 'These files are made for one invented person, so no client’s chart is shown. Your own file follows the same layout.', deep=False).replace('<h1>', '<h1 style="color:var(--key)">')
-      + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="tabs" role="tablist">%s</div>%s</div>' % (
-          ''.join('<button type="button" role="tab" data-tab="%s" aria-selected="%s">%s</button>' % (k, 'true' if i == 0 else 'false', n) for i, (k, n) in enumerate(TABS)),
+      + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="tabs" role="tablist">%s</div><p class="small tabs-hint">%d sample files. Swipe the row to see them all.</p>%s</div>' % (
+          ''.join('<button type="button" role="tab" data-tab="%s" aria-selected="%s">%s</button>' % (k, 'true' if i == 0 else 'false', n) for i, (k, n) in enumerate(TABS)), len(TABS),
           ''.join('<div id="%s" style="container-type:inline-size;margin-bottom:32px">%s%s</div>' % (k, '<p class="getpdf"><a class="btn line" href="sample-%s.pdf" download>Download this sample as a PDF</a></p>' % k if k in PDFS else '', rd(k)) for k, n in TABS)))
 
 REPORTS = [('transit', 'Transit report', 'year', 'Where Saturn, Jupiter, Rahu and Ketu move in your chart through the year, month by month, set against the periods you are running.', 'dasha-transit-reading.html'),
@@ -404,20 +416,28 @@ REPORTS = [('transit', 'Transit report', 'year', 'Where Saturn, Jupiter, Rahu an
  ('career', 'Career report', 'career', 'Your 10th, 6th, 2nd and 11th houses, D10 and the KP sub-lord, with the windows your chart supports for a change or a rise.', ''),
  ('finance', 'Finance report', 'finance', 'Your 2nd and 11th houses, D2 and the KP sub-lords, with the windows your chart supports for income and savings. A reading of timing, not financial advice.', 'money/'),
  ('varshphal', 'Varshphal 2027 report', 'varsha', 'Your annual chart, cast for the moment the Sun returns to its birth position: the year’s rising sign, the Muntha and the year lord.', ''),
- ('lal-kitab', 'Lal Kitab report', 'lalkitab', 'Your chart read by the Lal Kitab: planet by planet, the debts of the chart, and simple remedies written for you.', '')]
-@page('reports/index.html', 'Written astrology reports', 'Written reports from Arihant Saini, each read from your own birth chart and sent as a PDF: transit, love and marriage, career, finance, varshphal 2027 and Lal Kitab. Download a sample of each before you pay.',
+ ('lal-kitab', 'Lal Kitab report', 'lalkitab', 'Your chart read by the Lal Kitab: planet by planet, the debts of the chart, and simple remedies written for you.', ''),
+ ('sade-sati', 'Sade Sati report', 'sadesati', 'Whether Sade Sati or a dhaiya is running for your Moon sign, the dates of all three phases, the house Saturn crosses in each one, and how I read each phase for your chart.', ''),
+ ('saturn-transit', 'Saturn transit report 2027', 'saturn', 'Saturn in Pisces and Aries through 2027: the houses it crosses from your rising sign and your Moon, and the planets of your chart it passes over or aspects, with dates.', ''),
+ ('jupiter-transit', 'Jupiter transit report 2027', 'jupiter', 'Jupiter in Leo, Cancer and Virgo through 2027: the houses it crosses from your rising sign and your Moon, and the planets of your chart it passes over or aspects, with dates.', ''),
+ ('rahu-ketu-transit', 'Rahu and Ketu transit report', 'rahuketu', 'Rahu in Capricorn and Ketu in Cancer until June 2028: the two houses they cross in your chart, the planets of yours on that axis, and the dates.', ''),
+ ('written-kundli', 'Written kundli report', 'kundli', 'Your whole chart in writing: every planet by sign, house, star and dignity, the twelve houses and their lords, your running periods, and a short reading of each area of life.', ''),
+ ('name-analysis', 'Name analysis report', 'name', 'Your name checked against the syllables of your birth star and by its Chaldean number, set beside your birth number and destiny number.', ''),
+ ('couple-matching', 'Couple matching report', 'match', 'A written guna count out of 36 for two charts, part by part, with the Manglik check for both and what the count leaves out. It is not the marriage matching reading on a call, which compares both whole charts.', '')]
+REPORT_FEE = {'varshphal': 'repv', 'lal-kitab': 'replk', 'written-kundli': 'replk', 'couple-matching': 'replk'}   # every other report uses 'rep'
+@page('reports/index.html', 'Written astrology reports', 'Written reports from Arihant Saini, each read from your own birth chart and sent as a PDF. Read a sample of each before you pay. The reports: transit, love and marriage, career, finance, varshphal 2027, Lal Kitab, Sade Sati, the Saturn, Jupiter and Rahu-Ketu transits, written kundli, name analysis and couple matching.',
       ld=lambda: [crumbs_ld('reports/index.html', [('Readings', 'astrology/')], 'Reports')])
 def reports():
     rows = ''.join('<div class="row" id="%s"><div><h3>%s</h3><p>%s</p><p class="dots"><a href="%s">See the sample</a>%s%s</p></div><div class="price">%s<br><a class="ask" href="%s" rel="noopener">Order on WhatsApp</a></div></div>' % (
-        i, n, d, href('samples/#' + tab), '<a href="%s">Download the sample PDF</a>' % href('samples/sample-%s.pdf' % tab) if tab in PDFS else '', '<a href="%s">More about this report</a>' % href(more) if more else '', fee({'varshphal': 'repv', 'lal-kitab': 'replk'}.get(i, 'rep')), wa('Namaste, I would like to order the ' + n + '.')) for i, n, tab, d, more in REPORTS)
+        i, n, d, href('samples/#' + tab), '<a href="%s">Download the sample PDF</a>' % href('samples/sample-%s.pdf' % tab) if tab in PDFS else '', '<a href="%s">More about this report</a>' % href(more) if more else '', fee(REPORT_FEE.get(i, 'rep')), wa('Namaste, I would like to order the ' + n + '.')) for i, n, tab, d, more in REPORTS)
     return (phead('Written reports', 'Each report is written by me from your own birth chart and sent to you as a PDF on WhatsApp. Every one has a sample you can read first.', crumbs=[('Readings', 'astrology/')])
-      + sec('<h2>The reports</h2><div class="rows" style="margin-top:24px">%s</div>' % rows)
-      + two('What every report has', ['Your chart and the exact positions it is read from.', 'The five checks for your question, one by one.', 'The windows that pass all five, or a plain “not this year”.', 'Remedies only when they fit, starting with free ones.'],
-            'What to send', ['Your date, exact time and place of birth.', 'The question or the year you want read.', 'Anything that has already happened, with dates if you have them.']))
+      + sec('<h2>The reports</h2><div class="rows" style="margin-top:24px">%s</div><p class="small" style="margin-top:18px">The fee is paid before I start writing, and fees are not refunded. <a href="%s">Refund policy</a>.</p>' % (rows, href('refund-cancellation-policy.html')))
+      + two('What every report has', ['Your chart and the exact positions it is read from.', 'Each check that report makes, one by one, with what your chart shows.', 'Dates where the report is about timing, or a plain “not this year”.', 'Remedies only when they fit, starting with free ones.'],
+            'What to send', ['Your date, exact time and place of birth.', 'The question or the year you want read.', 'Anything that has already happened, with dates if you have them.', 'For couple matching, the birth details of both people. For a name analysis, the name as you spell it.']))
 
 # ---------------------------------------------------------------- About, classes, vastu, gems, tools, contact, FAQ
 @page('about.html', 'About Arihant Saini, Vedic and KP astrologer', 'I am Arihant Saini, a Vedic and KP astrologer and the founder of Shambhavaa. How I read a chart, what I check before naming a date, and what I will not do.',
-      ld=lambda: [ld({'@context': 'https://schema.org', '@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html', 'worksFor': {'@type': 'Organization', 'name': 'Shambhavaa', 'url': SITE}, 'sameAs': SAME[:3], 'knowsAbout': KNOWS, 'knowsLanguage': ['English', 'Hindi'], 'description': 'Vedic astrologer and founder of Shambhavaa. Gives one-to-one readings from exact birth details to clients in India and abroad.',
+      ld=lambda: [ld({'@context': 'https://schema.org', '@type': 'Person', 'name': 'Arihant Saini', 'jobTitle': 'Vedic and KP astrologer', 'url': SITE + 'about.html', 'worksFor': {'@type': 'Organization', 'name': 'Shambhavaa', 'url': SITE}, 'sameAs': MINE, 'knowsAbout': KNOWS, 'knowsLanguage': ['English', 'Hindi'], 'description': 'Vedic astrologer and founder of Shambhavaa. Gives one-to-one readings from exact birth details to clients in India and abroad.',
                       'hasCredential': {'@type': 'EducationalOccupationalCredential', 'name': 'Kundli Mastery Course', 'recognizedBy': {'@type': 'Organization', 'name': 'Astro Arun Pandit and Occult Gurukul'}}})])
 def about():
     return (phead('Arihant Saini', 'Vedic and KP astrologer, and the founder of Shambhavaa. I work from your exact birth time, do every reading myself, and explain it in everyday words.', extra='<p class="small" style="color:var(--hot)">Kundli Mastery Course, certified by Astro Arun Pandit and Occult Gurukul.</p>')
@@ -499,7 +519,8 @@ def methods(): return sec('<h2>What I work with</h2><p class="lede" style="margi
 
 import toolpages, newtools
 import janma   # the rewritten Janma finder registers itself with newtools, so it must be imported before TOOLS is built
-TOOLS = ([('How will your day be?', 'today/', 'Today for your Moon sign, from where the Moon is right now. Updates by itself every day.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
+TOOLS = ([('How will your day be?', 'today/', 'Today for your Moon sign, from where the Moon is right now. Updates by itself every day.'),
+          ('<span lang="hi">आज का राशिफल</span> (Hindi)', 'aaj-ka-rashifal/', 'The same daily reading in Hindi. <span lang="hi">चंद्र राशि से आज का दिन, हिंदी में।</span>')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
          + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
 _j = next(t for t in TOOLS if t[1] == 'tools/janma-finder/'); TOOLS.remove(_j); TOOLS.insert(next(i for i, t in enumerate(TOOLS) if t[1] == 'tools/five-minute-kundli/') + 1, _j)   # keep the birth time tool beside the kundli
 core.MENU_TOOLS = TOOLS
@@ -509,11 +530,11 @@ def tools():
       + sec('<h2>The tools</h2><div class="rows" style="margin-top:24px">%s</div>' % ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div><a class="btn line" href="%s">Open</a></div></div>' % (href(u), n, d, href(u)) for n, u, d in TOOLS))
       + sec('<h2 style="color:var(--ink)">A tool shows where things are. It cannot tell you when.</h2><p class="lede" style="margin-top:14px">Timing needs five checks done by hand. In a reading, I do them for your question and name the months.</p><p style="margin-top:20px">%s</p>' % btn('See the readings', 'astrology/', 'dark'), 'band'))
 
-@page('contact.html', 'Contact Shambhavaa', 'Reach Shambhavaa on WhatsApp at +91 90579 18251, and see where to follow Shambhavaa on Threads and WhatsApp.')
+@page('contact.html', 'Contact Shambhavaa', 'Reach Shambhavaa on WhatsApp at +91 90579 18251, and see where to follow Shambhavaa on Threads, Instagram, YouTube and WhatsApp.')
 def contact():
     return (phead('Contact', 'The quickest way to reach me is WhatsApp.', crumbs=[], extra='<p><a class="btn" href="%s" rel="noopener">WhatsApp +91 90579 18251</a></p>' % ASK)
-      + sec('<div class="grid2"><div class="stack"><h2>When readings happen</h2><p>There are no fixed hours. After you book, I agree a time with you on WhatsApp, in your own time zone.</p><p class="small">Messages are usually answered within a day.</p></div>'
-            '<div><h2>Follow</h2><div style="margin-top:20px">%s</div></div></div>' % lines(['<a href="https://www.threads.com/@myself_arihant" rel="noopener">Threads: @myself_arihant</a>', '<a href="https://www.threads.com/@shambhavaa._" rel="noopener">Threads: @shambhavaa._</a>', '<a href="https://whatsapp.com/channel/0029VbC4J9rJENy0bajwXS1I" rel="noopener">WhatsApp channel</a>', '<a href="https://astroseeker.substack.com" rel="noopener">Substack: astroseeker</a>', '<a href="https://shambhavaa.blog" rel="noopener">Blog: shambhavaa.blog</a>'])))
+      + sec('<div class="grid2"><div class="stack"><h2>When readings happen</h2><p>There are no fixed hours. After you book, I agree a time with you on WhatsApp, in your own time zone.</p><p class="small">Messages are usually answered within a day.</p>%s</div>'
+            '<div><h2>Follow</h2><div style="margin-top:20px">%s</div></div></div>' % ('<h2 style="margin-top:36px">Email</h2><p>For anything that does not fit in a message: <a href="mailto:%s">%s</a>. For a booking or a quick question, WhatsApp is faster.</p>' % (EMAIL, EMAIL) if EMAIL else '', lines(['<a href="%s" rel="noopener">%s</a>' % x for x in FOLLOW]))))
 
 ALL_FAQ = HOME_FAQ + BOOK_FAQ + [('How is a date worked out?', 'Five checks: the birth chart, the chart for that subject, the KP sub-lord, your running period and the transits of Saturn and Jupiter. A month is named only when all five agree.'),
  ('Are remedies part of the reading?', 'Yes, when they fit your chart. Free ones such as a mantra, a habit or charity come first. They are traditional practices and nothing is promised from them.'),
@@ -581,6 +602,7 @@ OLD_PREVIEWS = ['assets/om_bg.webp', 'assets/cosmic_banner.png', 'assets/venus_h
                 'assets/blog/sun/sun-in-12-houses-hero.png', 'assets/blog/sun/sun-1st-house-identity-hero.png', 'assets/blog/saturn/saturn-isolation-hero.png', 'assets/blog/rahu/rahu-obsession-hero.png',
                 'assets/blog/leo/leo-in-all-12-houses-hero.jpg', 'assets/blog/ketu/ketu-mahadasha-to-venus-mahadasha-hero.png', 'assets/blog/aries/aries-source-credibility.svg']
 import legacy, forecast2027, today, abroad
+import hindi   # the Hindi daily reading and the Hindi 2027 pages, each paired with its English page
 KEPT = []
 
 if __name__ == '__main__':
@@ -597,7 +619,7 @@ if __name__ == '__main__':
     extra['post.html'] = old_post()
     extra['BingSiteAuth.xml'] = '<?xml version="1.0"?>\n<users>\n\t<user>A374BF1B7B24C92736D1A741FD2D8EFC</user>\n</users>\n'   # Bing Webmaster Tools: the same account code the journal already uses
     extra['90b17837b702935c7c273efb018646ef.txt'] = '90b17837b702935c7c273efb018646ef'   # IndexNow key: lets Bing and other engines accept change notices for this site
-    extra.update(toolpages.files()); extra.update(newtools.files()); extra.update(today.files())
+    extra.update(toolpages.files()); extra.update(newtools.files()); extra.update(today.files()); extra.update(hindi.files())
     write_all(extra)
     toolpages.copy_binaries(core.OUT)
     # Link previews saved by Threads, Facebook and others still ask for the old site's preview pictures. Give each old address the new picture.
