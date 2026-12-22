@@ -609,4 +609,5 @@ if __name__ == '__main__':
         elif old.endswith('.png'): share.quantize(96).save(dst, optimize=False)
         elif old.endswith('.webp'): share.save(dst, 'WEBP', quality=80)
         else: share.save(dst, 'JPEG', quality=82)
+    core.stamp_assets()   # last: every page's script and style addresses get a version, so a deploy is seen at once
     print(len(PAGES), 'pages,', len(MOVED), 'moved addresses,', len(urls), 'addresses in the sitemap')

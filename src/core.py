@@ -198,6 +198,28 @@ def render(p):
       '© 2026 Shambhavaa by Arihant Saini. For adults. Guidance only, not medical, legal or financial advice. नमः शम्भवाय च</p></div></footer>\n'
       '<script src="%s" defer></script>\n%s</body>\n</html>\n' % (foot, WA, href('js/site.js'), HOT if (PREVIEW and '<form' in body) else ''))
 
+def stamp_assets():
+    """Adds ?v=<hash of the file> to every local script and stylesheet address, in every page.
+    Browsers keep these files for a while, so without this a returning visitor can get a new page with an old script."""
+    import hashlib
+    seen = {}
+    def ver(page, m):
+        url = m.group(2)
+        if url.startswith(('http:', 'https:', '//', 'data:')) or '?' in url: return m.group(0)
+        f = os.path.normpath(os.path.join(os.path.dirname(page), url)) if not url.startswith('/') else os.path.join(OUT, url.lstrip('/'))
+        if not os.path.isfile(f): return m.group(0)
+        if f not in seen: seen[f] = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+        return '%s"%s?v=%s"' % (m.group(1), url, seen[f])
+    n = 0
+    for root, _, files in os.walk(OUT):
+        if os.sep + 'worklanceo' in root: continue
+        for name in files:
+            if not name.endswith('.html'): continue
+            page = os.path.join(root, name); s = open(page, encoding='utf-8').read()
+            t = re.sub(r'(<script[^>]*\ssrc=|<link[^>]*rel="stylesheet"[^>]*\shref=|<link[^>]*\shref=(?="[^"]*\.css"))"([^"]+\.(?:js|css))"', lambda m: ver(page, m), s)
+            if t != s: open(page, 'w', encoding='utf-8').write(t); n += 1
+    return n
+
 def write_all(extra_files):
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
