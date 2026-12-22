@@ -135,6 +135,15 @@ FOOT = [
  ('Shambhavaa', [('About Arihant Saini', 'about.html'), ('Reviews', 'reviews/'), ('Sample files', 'samples/'), ('Written reports', 'reports/'), ('Free tools', 'tools/'), ('Articles and guides', 'articles.html'), ('Learn astrology', 'classes/'), ('Astro-vastu', 'combined/'), ('Numerology', 'numerology/'), ('Gemstones', 'gems/'), ('Rudraksha', 'rudraksha/'), ('Questions and answers', 'faq.html'), ('Contact', 'contact.html')]),
  ('Policies', [('Privacy', 'privacy-policy.html'), ('Terms', 'terms-and-conditions.html'), ('Refunds and cancellation', 'refund-cancellation-policy.html'), ('Disclaimer', 'disclaimer.html'), ('Editorial policy', 'editorial-policy.html')]),
 ]
+MENU_TOOLS = []   # (name, address, note) for every free tool; build.py fills this in
+def menu():
+    """The main menu: five heads, each with its own links under it."""
+    return [('Readings', 'astrology/', [('One question', 'one-question/'), ('Full reading', 'vedic-kundli-reading.html'), ('Marriage matching', 'kundli-matching-consultation.html'), ('Manifest with your chart', 'manifest/'),
+                                        ('Astro-vastu reading', 'combined/'), ('Numerology reading', 'numerology/'), ('Written reports', 'reports/'), ('Birth time rectification', 'birth-time-rectification/'), ('All readings and fees', 'astrology/')]),
+            ('Your question', '#picker', dict(FOOT)['Questions']),
+            ('Free tools', 'tools/', [(n, u) for n, u, _ in MENU_TOOLS] + [('All free tools', 'tools/')]),
+            ('Learn', 'classes/', [('Learn astrology course', 'classes/'), ('Articles and guides', 'articles.html'), ('Sample reports', 'samples/'), ('The journal', 'https://shambhavaa.blog/')]),
+            ('About', 'about.html', [('About me', 'about.html'), ('Reviews', 'reviews/'), ('Gemstones', 'gems/'), ('Rudraksha', 'rudraksha/'), ('Questions and answers', 'faq.html'), ('Contact', 'contact.html')])]
 CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
 
 HOT = open(os.path.join(ROOT, 'src', 'preview-hot.html'), encoding='utf-8').read() if PREVIEW else ''
@@ -159,7 +168,11 @@ def render(p):
              '<link rel="icon" href="%s" sizes="any">' % href('favicon.ico'), '<link rel="apple-touch-icon" href="%s">' % href('img/icon-180.png'),
              '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % href('fonts/rozha-one-latin-400-normal.woff2'),
              '<link rel="stylesheet" href="%s">' % href('css/site.css')] + list(p.get('ld', lambda: [])())
-    nav = ''.join('<a href="%s"%s>%s</a>' % (href(u), ' aria-current="page"' if u == p['path'].replace('index.html', '') else '', n) for n, u in NAV)
+    here = p['path'].replace('index.html', '')
+    def link(n, u, cls=''):
+        ext = u.startswith('http'); u2 = (href('') + u) if u.startswith('#') else href(u)
+        return '<a%s href="%s"%s%s>%s</a>' % (cls, u2, ' rel="noopener"' if ext else '', ' aria-current="page"' if u == here else '', n)
+    nav = '<button class="nav-x" type="button">Close</button>' + ''.join('<div class="grp">%s<div class="sub">%s</div></div>' % (link(n, u, ' class="top"'), ''.join(link(sn, su) for sn, su in subs)) for n, u, subs in menu())
     foot = ''.join('<div><h3>%s</h3><ul>%s</ul></div>' % (h, ''.join('<li><a href="%s">%s</a></li>' % (href(u), n) for n, u in items)) for h, items in FOOT)
     cta = '' if p.get('nocta') else ('<section class="sec band cta"><div class="wrap"><div><h2>Bring one question.<br>Leave with an answer.</h2>%s</div>'
           '<img src="%s" alt="" width="150" height="136" loading="lazy"></div></section>') % (btn('Book a reading', 'book/', 'dark'), href('img/mark-dark.png'))

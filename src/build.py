@@ -469,6 +469,7 @@ def methods(): return sec('<h2>What I work with</h2><p class="lede" style="margi
 import toolpages, newtools
 TOOLS = ([(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
          + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
+core.MENU_TOOLS = TOOLS
 @page('tools/index.html', 'Free Vedic astrology tools', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
 def tools():
     return (phead('Free tools', 'Look at your own chart before you book. The tools are free, they run in your own browser, and nothing you type is stored.', crumbs=[])
