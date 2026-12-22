@@ -170,7 +170,7 @@ dict(slug='gemstones-by-rising-sign-lagna', seo='Gemstones by rising sign (lagna
 ''' + T(['Rising sign', '1st lord', '5th lord', '9th lord'], [(g[0], g[1], g[2], g[3]) for g in GEMS]) + '''
 <p>For six rising signs one planet rules both an angle and a trine, which makes it the single best planet of the chart (the yogakaraka): Saturn for Taurus and Libra, Mars for Cancer and Leo, and Venus for Capricorn and Aquarius.</p>
 <h2>The stones usually avoided</h2>
-<p>The rulers of the 6th, 8th and 12th houses are linked with illness, obstacles and loss. Their stones are generally not worn, however fashionable they are.</p>
+<p>The rulers of the 6th, 8th and 12th houses are read as houses of difficulty, obstacles and loss. Their stones are generally not worn, however fashionable they are.</p>
 <ul><li>Blue sapphire is a poor choice for Cancer and Leo rising, where Saturn rules difficult houses.</li><li>Yellow sapphire is treated with caution for Taurus and Libra rising, where Jupiter rules the 8th house (Taurus) or the 6th (Libra).</li><li>Red coral is treated with caution for Gemini and Virgo rising.</li></ul>
 <p>Some planets rule one good house and one hard one. Mercury for Aquarius rising rules the 5th and the 8th. These need the whole chart before any stone is considered.</p>
 <h2>What the table cannot tell you</h2>
@@ -365,7 +365,7 @@ dict(slug='leo-in-12th-house-vedic-astrology', seo='Leo in the 12th house: meani
 <h2>What Leo adds</h2>
 <p>Leo is a fixed fire sign. It holds the birth stars Magha and Purva Phalguni, and the first quarter of Uttara Phalguni. Its subjects are the Sun’s subjects: dignity, authority, recognition and the father.</p>
 <p>Put those in the 12th house and tradition reads a quiet kind of recognition. People with this placement often do their best work out of view: behind the scenes, inside large institutions, in another city or country, or in spiritual and charitable settings. The wish to be seen is there, as with every Leo placement, but the house keeps it private. Many describe a feeling that their effort is noticed late.</p>
-<p>The same placement is traditionally linked with links to foreign places and with success away from the birthplace.</p>
+<p>The same placement is traditionally linked with foreign places and with success away from the birthplace.</p>
 <h2>The Sun decides it</h2>
 <p>A sign in a house is only the outline. The planet that rules the sign fills it in. For Virgo rising, look at where the Sun sits:</p>
 ''' + T(['Sun’s sign', 'House for Virgo rising', 'Note'], [
@@ -392,5 +392,42 @@ dict(slug='leo-in-12th-house-vedic-astrology', seo='Leo in the 12th house: meani
 <p>The 12th is one of the houses read for foreign lands, so the link is traditional. Settling abroad is judged from several factors together, and no single placement decides it.</p>
 <h3>What if the Sun itself is in Leo in the 12th house?</h3>
 <p>The Sun is then in its own sign, and as 12th lord in the 12th it forms Vimala yoga. Tradition reads this as a strong 12th house.</p>
+'''),
+dict(slug='venus-mahadasha-to-sun-mahadasha', seo='Venus to Sun Mahadasha transition: what changes and when', badge='Timing', date='2026-12-22',
+     title='What happens when Venus Mahadasha ends and Sun Mahadasha begins',
+     desc='After Venus Mahadasha (20 years) comes Sun Mahadasha (6 years). The sub-periods on each side, the age it happens at by birth star, and how tradition reads the change.',
+     body='''
+<p>Venus runs the longest period in the Vimshottari system, twenty years. The Sun runs the shortest, six. So the handover from Venus to the Sun is a change of pace as much as a change of subject, and people often search for it a year or two before it arrives.</p>
+<h2>Venus to Sun at a glance</h2>
+''' + T(['', ''], [('<strong>Order of periods</strong>', 'Venus, 20 years. Then the Sun, 6 years. Then the Moon, 10 years.'), ('<strong>Last sub-period of Venus</strong>', 'Venus–Ketu, 1 year 2 months.'),
+                   ('<strong>First sub-period of the Sun</strong>', 'Sun–Sun, about 3 months 18 days.'), ('<strong>Dasha sandhi</strong>', 'The junction: the closing months of Venus and the opening months of the Sun.')]) + '''
+<p>The age at which the Sun’s period starts depends on the Moon’s birth star, because that star decides which period you are born into.</p>
+''' + T(['Moon’s birth star is ruled by', 'Birth stars', 'Sun Mahadasha starts between ages'], [('Venus', 'Bharani, Purva Phalguni, Purva Ashadha', '0 and 20'), ('Ketu', 'Ashwini, Magha, Mula', '20 and 27'),
+        ('Mercury', 'Ashlesha, Jyeshtha, Revati', '27 and 44'), ('Saturn', 'Pushya, Anuradha, Uttara Bhadrapada', '44 and 63'), ('Jupiter', 'Punarvasu, Vishakha, Purva Bhadrapada', '63 and 79')]) + '''
+<p>Your own dates are in the free <a href="/tools/moon-sign-nakshatra/">Moon sign, nakshatra and dasha calculator</a>.</p>
+<h2>How tradition reads the change</h2>
+<p>In Vedic astrology Venus is linked with relationships, comfort, enjoyment and the arts. The Sun is linked with the self, authority, the father, recognition and duty. The handover is traditionally read as a move from what you enjoy and whom you are with, toward who you are and what you are responsible for.</p>
+<p>The classical friendship table also counts Venus and the Sun as unfriendly to each other. That is one reason astrologers treat this junction as a real change of direction, and not a smooth continuation.</p>
+<p>The six years of the Sun then run through nine sub-periods:</p>
+''' + T(['Sub-period', 'Length'], [('Sun–Sun', '3 months 18 days'), ('Sun–Moon', '6 months'), ('Sun–Mars', '4 months 6 days'), ('Sun–Rahu', '10 months 24 days'), ('Sun–Jupiter', '9 months 18 days'),
+                                   ('Sun–Saturn', '11 months 12 days'), ('Sun–Mercury', '10 months 6 days'), ('Sun–Ketu', '4 months 6 days'), ('Sun–Venus', '1 year')]) + '''
+<h2>What decides the result in your chart</h2>
+<p>A period name says whose turn it is. What the Sun does for you depends on your own chart:</p>
+<ul><li><strong>The house the Sun rules and the house it sits in</strong>, counted from your rising sign. The Sun rules Leo, so the house Leo occupies comes forward.</li>
+<li><strong>The Sun’s strength.</strong> It is exalted in Aries, in its own sign in Leo, and debilitated in Libra. Its place in the navamsha (D9) chart is checked too.</li>
+<li><strong>Planets joined with the Sun</strong> or aspecting it. A planet very close to the Sun is called combust, and that changes the reading of both.</li>
+<li><strong>Transits</strong> of Saturn and Jupiter during the six years.</li></ul>
+<p>The method is set out in <a href="/posts/how-to-judge-mahadasha-results-from-d1-d9-and-transit.html">how a mahadasha is judged</a>. The handover before this one is covered in <a href="/posts/ketu-mahadasha-to-venus-mahadasha.html">Ketu to Venus Mahadasha</a>, and the last sub-period of Venus in <a href="/posts/ketu-venus-dasha-and-venus-ketu-dasha.html">Venus–Ketu dasha</a>. If you want this change read in your own chart, you can <a href="/one-question/">ask one question</a>.</p>
+<h2>Common questions</h2>
+<h3>What comes after Venus Mahadasha?</h3>
+<p>The Sun’s Mahadasha, which lasts 6 years. After the Sun comes the Moon, for 10 years.</p>
+<h3>What happens when Venus Mahadasha ends?</h3>
+<p>The last sub-period of Venus is Venus–Ketu, 1 year 2 months. When it ends, the Sun’s period opens with Sun–Sun, about 3 months 18 days. Tradition reads the change as a move from Venus subjects, such as relationships and comfort, toward the Sun’s subjects, such as identity, authority and duty.</p>
+<h3>Is Sun Mahadasha difficult after Venus?</h3>
+<p>Not by itself. No period is good or bad by name. The result depends on the house the Sun rules and sits in for your rising sign, and on its strength.</p>
+<h3>How long is Sun Mahadasha?</h3>
+<p>Six years. It is the shortest of the nine periods.</p>
+<h3>What is the last sub-period of Sun Mahadasha?</h3>
+<p>Sun–Venus, which lasts 1 year. After it the Moon’s Mahadasha begins.</p>
 '''),
 ]

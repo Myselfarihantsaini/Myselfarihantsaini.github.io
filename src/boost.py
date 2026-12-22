@@ -47,4 +47,6 @@ BOOST = {
     seo='Sun and Venus conjunction in the 1st house: Vedic astrology',
     desc='Sun and Venus together in the 1st house (lagna) in Vedic astrology: charm, self-image, relationships, combust Venus, and what changes the result in a chart.'),
 'why-saturn-creates-emotional-isolation': dict(seo='Why Saturn creates emotional isolation (Vedic astrology)'),
+'venus-in-8th-house-love-intimacy-health-transit': dict(seo='Venus in the 8th house: love, intimacy and transit effects', h1='Venus in the 8th House: Love, Intimacy and Transit Effects'),
+'venus-in-houses-relationship-style': dict(seo='Venus in the 12 houses: relationship style and transits'),
 }

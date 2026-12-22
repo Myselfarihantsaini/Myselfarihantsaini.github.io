@@ -139,7 +139,7 @@ MENU_TOOLS = []   # (name, address, note) for every free tool; build.py fills th
 def menu():
     """The main menu: five heads, each with its own links under it."""
     return [('Readings', 'astrology/', [('One question', 'one-question/'), ('Full reading', 'vedic-kundli-reading.html'), ('Marriage matching', 'kundli-matching-consultation.html'), ('Manifest with your chart', 'manifest/'),
-                                        ('One-topic session', 'one-topic-session/', 'XX'), ('Life Blueprint', 'life-blueprint/', 'XX'),
+                                        ('One-topic session', 'one-topic-session/', 'XX'), ('Life Blueprint', 'life-blueprint/', 'XX'), ('Readings from outside India', 'consultation-from-abroad/', 'XX'),
                                         ('Astro-vastu reading', 'combined/'), ('Numerology reading', 'numerology/'), ('Written reports', 'reports/'), ('Birth time rectification', 'birth-time-rectification/'), ('All readings and fees', 'astrology/')]),
             ('Your question', '#picker', dict(FOOT)['Questions']),
             ('Free tools', 'tools/', [(n, u) for n, u, _ in MENU_TOOLS] + [('All free tools', 'tools/')]),

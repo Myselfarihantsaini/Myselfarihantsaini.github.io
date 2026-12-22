@@ -19,7 +19,7 @@ SATURN = {1: 'Saturn is over your Moon, the middle phase of Sade Sati. Tradition
           8: 'The 8th-house dhaiya. Traditionally linked with sudden changes. A careful, unhurried approach is advised.',
           9: 'Traditionally, luck feels slow and elders or teachers need your time. Long plans and higher study move with effort.',
           10: 'Career carries more load and more visibility. Results are said to come through patience and seniority.',
-          11: 'One of Saturn’s helpful places. Income and long-held wishes are said to move, slowly and surely.',
+          11: 'One of Saturn’s helpful places. Income and long-held wishes are traditionally read as moving slowly and surely.',
           12: 'The first phase of Sade Sati. Traditionally linked with expenses, travel and distance from home.'}
 JUPITER = {1: 'Jupiter is over your Moon. Traditionally a time of new starts, with more movement and spending.',
            2: 'A helpful place. Family life and income are traditionally supported, and family events go well.',
@@ -92,11 +92,11 @@ def index_page():
         rows = ''
         for m in range(12):
             sat, jup, good, care, ss = facts(m)
-            rows += '<div class="row"><div><h3><a href="%s">%s (%s)</a></h3><p>Saturn in your %s then %s house. Jupiter in your %s, then %s. %s</p></div><div><a class="btn line" href="%s">Read</a></div></div>' % (
+            rows += '<div class="row"><div><h3><a href="%s">%s (%s)</a></h3><p>Saturn in your %s house, then your %s from 3 June. Jupiter in your %s house from 25 January, then your %s from 26 June. %s</p></div><div><a class="btn line" href="%s">Read</a></div></div>' % (
                 href(SLUG(m)), SIGNS[m], HINDI[m], ORD[sat[0][2]], ORD[sat[1][2]], ORD[jup[1][2]], ORD[jup[2][2]], 'In Sade Sati.' if ss else 'Not in Sade Sati.', href(SLUG(m)))
         return (phead('2027 by Moon sign', 'The 2027 forecast for each Vedic Moon sign (rashi), from where Saturn, Jupiter, Rahu and Ketu fall that year.', crumbs=[],
                       extra='<p class="small" style="color:var(--hot)">Read your Moon sign, not your Sun sign. <a href="%s">Find your Moon sign free</a>.</p>' % href('tools/moon-sign-nakshatra/'))
-          + sec('<div class="rows">%s</div>' % rows)
+          + sec('<h2>Choose your Moon sign</h2><div class="rows" style="margin-top:24px">%s</div>' % rows)
           + sec('<div class="grid2"><div class="stack"><h2>The main moves of 2027</h2><ul class="lines"><li><strong>Saturn:</strong> Pisces until 3 June, Aries from 3 June to 20 October, then Pisces again until February 2028.</li>'
                 '<li><strong>Jupiter:</strong> Leo until 25 January, Cancer until 26 June, Leo until 27 November, then Virgo.</li><li><strong>Rahu and Ketu:</strong> Capricorn and Cancer all year.</li></ul></div>'
                 '<div class="stack"><h2>How to read it</h2><p>These pages count each planet’s house from your Moon sign, the way an Indian rashifal does. It is general by nature. Your rising sign and your running dasha decide what you actually feel.</p><p><a href="%s">Read: Saturn in Aries 2027</a><br><a href="%s">Read: Sade Sati explained</a></p></div></div>' % (

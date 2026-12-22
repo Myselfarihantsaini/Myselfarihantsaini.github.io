@@ -121,6 +121,22 @@ def load():
             h1=html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S).group(1)).strip()),
             desc=html.unescape(re.search(r'name="description" content="(.*?)"', s).group(1)), words=len(re.sub(r'<[^>]+>', ' ', body).split()))
 load()
+# Health wording is kept off the site (no medical claims, ever). Older articles had "wellness themes" lines and whole health sections;
+# those are cut here when the article is read in, so the source files stay as they were written.
+_WELL_P = re.compile(r'<p[^>]*>(?:(?!</p>).)*?Wellness themes(?:(?!</p>).)*?</p>\s*', re.S | re.I)
+_WELL_H = re.compile(r'(?:<hr[^>]*>\s*)?<h([23])[^>]*>(?:(?!</h\1>).)*?(?:wellness|health)(?:(?!</h\1>).)*?</h\1>.*?(?=<hr|<h[23]|<section|$)', re.S | re.I)
+_SICK = [(re.compile(p, re.I), r) for p, r in [
+    (r'If Mars is afflicted, accidents, surgeries, injuries, [^.]*\.', 'If Mars is afflicted, the same drive is traditionally read as haste and conflict.'),
+    (r'\s*(?:This is|It is) (?:educational(?: only)?,? )?not medical advice[^.<]*\.', ''), (r'\s*This is educational only[^.<]*\.', '')]]
+def scrub(body):
+    body = _WELL_P.sub('', body); body = _WELL_H.sub('', body)
+    for rx, rep in _SICK: body = rx.sub(rep, body)
+    return body
+for _g in GUIDES.values(): _g['raw'] = _g['raw'].replace('contact the team</a> with', 'message me on WhatsApp</a> with')
+for _p in POSTS.values(): _p['raw'] = scrub(_p['raw']); _p['words'] = len(re.sub(r'<[^>]+>', ' ', _p['raw']).split())
+POSTS.pop('venus-and-health-framework', None)
+for _g, _sl in GROUPS:
+    if 'venus-and-health-framework' in _sl: _sl.remove('venus-and-health-framework')   # a whole article on health readings: taken off the site; its address forwards to the Venus houses article (build.MOVED)
 import posts_new
 for _n in posts_new.NEW:   # articles written for the new site
     _d = when(_n['date'])
@@ -134,10 +150,11 @@ GROUPS.append(('Remedies', ['gemstones-by-rising-sign-lagna']))
 import boost
 for _s, _b in boost.BOOST.items():
     POSTS[_s]['seo'] = _b['seo']
+    if _b.get('h1'): POSTS[_s]['h1'] = _b['h1']
     if _b.get('desc'): POSTS[_s]['desc'] = _b['desc']
     if _b.get('html'): POSTS[_s]['mod'] = datetime.date(2026, 12, 22)
 for _g, _sl in GROUPS:   # the two articles added from Search Console questions sit beside the ones they grew out of
-    if 'ketu-mahadasha-to-venus-mahadasha' in _sl: _sl.append('ketu-venus-dasha-and-venus-ketu-dasha')
+    if 'ketu-mahadasha-to-venus-mahadasha' in _sl: _sl.append('ketu-venus-dasha-and-venus-ketu-dasha'); _sl.append('venus-mahadasha-to-sun-mahadasha')
     if 'leo-in-all-12-houses-vedic-astrology' in _sl: _sl.append('leo-in-12th-house-vedic-astrology')
 def boosted(p, body, h2, fq):
     b = boost.BOOST.get(p['slug'])
@@ -221,6 +238,7 @@ def articles():
 def editorial():
     s = open(os.path.join(LEG, 'editorial-policy.html'), encoding='utf-8').read()
     raw = s[s.index('<div class="post-body">'):s.index('</article>')]
+    raw = raw.replace('The review form prepares an email or WhatsApp message; the visitor must send it to complete submission.', 'A review posted through the form on the reviews page appears there at once. A review that contains a link, an email address or a phone number is held until it has been checked, and a review that is abusive or is not from a client can be hidden.')
     def fn():
         body, _, _ = clean(raw, 'editorial-policy.html')
         return phead('Editorial policy', 'How articles on this site are written, checked and corrected.', crumbs=[], deep=False).replace('<h1>', '<h1 style="color:var(--key)">') + '<div class="wrap" style="padding-bottom:var(--gap)"><div class="prose">%s<p class="small">Last updated: 22 December 2026.</p></div></div>' % body
