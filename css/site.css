@@ -220,3 +220,13 @@ tr.now td{background:var(--hot)}select{font:inherit;font-size:18px;min-height:52
 .askbar .bk{color:var(--on);padding:12px 12px;min-height:48px;display:flex;align-items:center;font-weight:600}
 .askbar button{background:none;border:0;color:var(--on);font-size:26px;line-height:1;min-width:44px;min-height:48px;cursor:pointer}
 }
+
+/* Small controls: tick boxes, radio buttons and footer links get a larger touch area */
+.tick input,input[type=radio],input[type=checkbox]{width:24px;height:24px;flex:none}
+.tick label{padding:4px 0;min-height:32px}
+.ftr .legal a{display:inline-block;padding:8px 0}
+
+/* Row headings inside a table body look like the other cells' rows */
+tbody th{border-bottom:1px solid var(--line);font-weight:650;text-align:left;vertical-align:top}
+tbody tr:last-child th{border-bottom:1px solid var(--line)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:28px 32px}

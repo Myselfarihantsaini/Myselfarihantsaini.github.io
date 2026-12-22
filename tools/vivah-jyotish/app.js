@@ -691,7 +691,11 @@ function render(a){
   drawChart(a);
 
   const reading=buildReading(a);
-  if(PRECISE){
+  // The free tool does not name dated windows (agreed for the free kundli on 22 Dec 2026). Set SHOW_DATES to true to bring them back.
+  const SHOW_DATES=false;
+  if(!SHOW_DATES){
+    reading.push({title:"5 \u00b7 When it might happen", body:[`This free tool does not name dates. Timing depends on the period you are running and on where Jupiter and Saturn are moving, checked against your whole chart. I do that in a <a href="../../marriage-astrology-consultation.html">marriage timing reading</a>, or you can <a href="../../one-question/">ask it as one question</a>.`]});
+  } else if(PRECISE){
     const t=marriageTiming(a, PRECISE.jdUT, PRECISE.lonDeg.Moon);
     const body=[];
     if(t.top.length){
