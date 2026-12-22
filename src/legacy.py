@@ -124,7 +124,7 @@ load()
 import posts_new
 for _n in posts_new.NEW:   # articles written for the new site
     _d = when(_n['date'])
-    POSTS[_n['slug']] = dict(slug=_n['slug'], path='posts/%s.html' % _n['slug'], raw=_n['body'], pub=_d, mod=_d, title=_n['title'], h1=_n['title'], desc=_n['desc'], badge=_n['badge'], words=len(re.sub(r'<[^>]+>', ' ', _n['body']).split()))
+    POSTS[_n['slug']] = dict(slug=_n['slug'], path='posts/%s.html' % _n['slug'], raw=_n['body'], pub=_d, mod=_d, title=_n['title'], seo=_n.get('seo'), h1=_n['title'], desc=_n['desc'], badge=_n['badge'], words=len(re.sub(r'<[^>]+>', ' ', _n['body']).split()))
     if _n.get('focus'): FOCUS[_n['slug']] = _n['focus']
 GROUPS[:0] = [('The basics', ['moon-sign-vs-sun-sign-vedic-astrology', '27-nakshatras-list-lords-padas'])]
 for _g, _add in (('Periods and timing', ['vimshottari-dasha-how-periods-are-calculated']), ('Saturn, Rahu and the mind', ['sade-sati-phases-dates-meaning', 'saturn-in-aries-2027-dates-by-moon-sign']), ('Marriage', ['nadi-dosha-bhakoot-dosha-cancellation'])):
@@ -148,11 +148,13 @@ def post_page(p):
     def fn():
         body, h2, fq = clean(p['raw'], p['path']); p['faq'] = fq
         meta = 'By <a href="%s">Arihant Saini</a>, %s%s. %d minute read.' % (href('about.html'), nice(p['pub']), (', updated ' + nice(p['mod'])) if p['mod'] != p['pub'] else '', max(1, round(p['words'] / 220)))
+        from urllib.parse import quote
+        meta += ' <a href="https://wa.me/?text=%s" rel="noopener">Share on WhatsApp</a>' % quote(p['h1'] + ' ' + canon(p['path']))
         fig = '<figure class="railfig">%s<figcaption class="small">%s</figcaption></figure>' % (kundli(FOCUS[p['slug']], 'Birth chart with the house this article is about marked'),
               'The house this article is about, marked on a North Indian chart.') if p['slug'] in FOCUS else ''
         same = [q for q in POSTS.values() if q is not p and q['slug'].split('-')[0] == p['slug'].split('-')[0]]
         rest = [q for q in sorted(POSTS.values(), key=lambda q: q['pub'], reverse=True) if q is not p and q not in same]
-        more = ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div></div>' % (href(q['path']), e(q['h1']), e(q['desc'])) for q in (same + rest)[:3])
+        more = ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div></div>' % (href(q['path']), e(q['h1']), e(q['desc'])) for q in (same + rest)[:5])
         lede = '' if p['desc'][:50] in html.unescape(re.sub(r'<[^>]+>', '', body[:1500])) else e(p['desc'])
         return (phead(e(p['h1']), lede, crumbs=[('Articles', 'articles.html')], extra='<p class="small" style="color:var(--hot)">%s</p>' % meta).replace('<p class="lede"></p>', '').replace('<h1>', '<p class="tag" style="color:var(--btn);margin-bottom:10px">%s</p><h1 class="ah">' % e(p['badge']))
           + '<div class="wrap reading"><article class="prose long">%s</article>%s</div>' % (body, aside(h2, fig))
@@ -161,7 +163,7 @@ def post_page(p):
     def lds():
         _, _, fq = clean(p['raw'], p['path'])
         return [ADS if not PREVIEW else '', article_ld(p), crumbs_ld(p['path'], [('Articles', 'articles.html')], p['h1'])] + ([faq_ld(fq)] if fq else [])
-    PAGES.append(dict(path=p['path'], title=p['title'], desc=p['desc'], fn=fn, ld=lds, csp=None, ogtype='article'))
+    PAGES.append(dict(path=p['path'], title=p['title'], seo=p.get('seo'), desc=p['desc'], fn=fn, ld=lds, csp=None, ogtype='article'))
 
 def guide_page(p):
     def fn():

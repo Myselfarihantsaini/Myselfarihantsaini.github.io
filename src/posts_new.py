@@ -22,7 +22,7 @@ GEMS = [('Aries', 'Mars: red coral', 'Sun: ruby', 'Jupiter: yellow sapphire', ''
         ('Aquarius', 'Saturn: blue sapphire', 'Mercury: emerald', 'Venus: diamond', 'Venus'), ('Pisces', 'Jupiter: yellow sapphire', 'Moon: pearl', 'Mars: red coral', '')]
 
 NEW = [
-dict(slug='moon-sign-vs-sun-sign-vedic-astrology', badge='Basics', date='2026-12-22', focus=(1,),
+dict(slug='moon-sign-vs-sun-sign-vedic-astrology', seo='Moon sign vs Sun sign in Vedic astrology: which is yours?', badge='Basics', date='2026-12-22', focus=(1,),
      title='Moon sign vs Sun sign in Vedic astrology: which one is yours?',
      desc='Why your Vedic sign differs from your Western one, why Indian astrology reads the Moon sign first, and how to find your own Moon sign, Sun sign and rising sign.',
      body='''
@@ -63,7 +63,7 @@ dict(slug='moon-sign-vs-sun-sign-vedic-astrology', badge='Basics', date='2026-12
 <p>For an Indian rashifal, read your Moon sign. For a Western column, read your Western Sun sign. A column for one cannot be read with the other.</p>
 '''),
 
-dict(slug='sade-sati-phases-dates-meaning', badge='Saturn', date='2026-12-22', focus=(12, 1, 2),
+dict(slug='sade-sati-phases-dates-meaning', seo='Sade Sati explained: phases, dates and what it means', badge='Saturn', date='2026-12-22', focus=(12, 1, 2),
      title='Sade Sati explained: the three phases, the dates and what it really means',
      desc='What Sade Sati is, how its three phases are counted from your Moon sign, which Moon signs are in it in 2027, and what decides how it goes for you.',
      body='''
@@ -109,7 +109,7 @@ dict(slug='sade-sati-phases-dates-meaning', badge='Saturn', date='2026-12-22', f
 <p>Not on this count alone. Such decisions are read from the whole chart and the period you are in. Many people marry and change jobs during Sade Sati.</p>
 '''),
 
-dict(slug='nadi-dosha-bhakoot-dosha-cancellation', badge='Marriage', date='2026-12-22', focus=(7,),
+dict(slug='nadi-dosha-bhakoot-dosha-cancellation', seo='Nadi dosha and Bhakoot dosha: meaning and cancellation', badge='Marriage', date='2026-12-22', focus=(7,),
      title='Nadi dosha and Bhakoot dosha: what they are and when the texts cancel them',
      desc='Nadi and Bhakoot carry 15 of the 36 matching points. What each one measures, which pairs score zero, and the exceptions the classical texts allow.',
      body='''
@@ -153,7 +153,7 @@ dict(slug='nadi-dosha-bhakoot-dosha-cancellation', badge='Marriage', date='2026-
 <p>With the same Moon sign there is no Bhakoot dosha to begin with. That distance scores the full 7.</p>
 '''),
 
-dict(slug='gemstones-by-rising-sign-lagna', badge='Remedies', date='2026-12-22', focus=(1, 5, 9),
+dict(slug='gemstones-by-rising-sign-lagna', seo='Gemstones by rising sign (lagna): which stone suits you', badge='Remedies', date='2026-12-22', focus=(1, 5, 9),
      title='Which gemstone suits which rising sign? The rule astrologers use',
      desc='The classical rule for choosing a gemstone by rising sign: the stones of the 1st, 5th and 9th lords for all twelve signs, the stones to avoid, and what a table cannot tell you.',
      body='''
@@ -193,7 +193,7 @@ dict(slug='gemstones-by-rising-sign-lagna', badge='Remedies', date='2026-12-22',
 <p>You need your date, exact time and place of birth. The <a href="/tools/moon-sign-nakshatra/">Moon sign calculator</a> shows your rising sign as well.</p>
 '''),
 
-dict(slug='vimshottari-dasha-how-periods-are-calculated', badge='Timing', date='2026-12-22', focus=(1,),
+dict(slug='vimshottari-dasha-how-periods-are-calculated', seo='Vimshottari dasha: how your periods are calculated', badge='Timing', date='2026-12-22', focus=(1,),
      title='Vimshottari dasha: how your planetary periods are calculated',
      desc='How the 120-year Vimshottari cycle is worked out from the Moon’s birth star, with a worked example, the sub-period formula, and why a few minutes of birth time move the dates.',
      body='''
@@ -241,7 +241,7 @@ dict(slug='vimshottari-dasha-how-periods-are-calculated', badge='Timing', date='
 <p>No. The first planet is the ruler of the Moon’s birth star, so it differs from person to person.</p>
 '''),
 
-dict(slug='27-nakshatras-list-lords-padas', badge='Basics', date='2026-12-22',
+dict(slug='27-nakshatras-list-lords-padas', seo='27 nakshatras list: degrees, ruling planets and gana', badge='Basics', date='2026-12-22',
      title='The 27 nakshatras: a plain list with degrees, ruling planets and gana',
      desc='All 27 nakshatras of Vedic astrology in one table: where each one sits in the zodiac, the planet that rules it, its gana, and how padas and the dasha are worked out from it.',
      body='''
@@ -276,7 +276,7 @@ dict(slug='27-nakshatras-list-lords-padas', badge='Basics', date='2026-12-22',
 <p>Yes. Every planet and the rising degree sit in a nakshatra. “Your nakshatra” on its own means the Moon’s.</p>
 '''),
 
-dict(slug='saturn-in-aries-2027-dates-by-moon-sign', badge='Saturn', date='2026-12-22', focus=(1,),
+dict(slug='saturn-in-aries-2027-dates-by-moon-sign', seo='Saturn in Aries 2027: dates and effects by Moon sign', badge='Saturn', date='2026-12-22', focus=(1,),
      title='Saturn enters Aries in 2027: the dates and what changes for each Moon sign',
      desc='Saturn moves from Pisces into Aries on 3 June 2027 and steps back on 20 October. The dates, who starts and ends Sade Sati, and the house Saturn enters for each rising sign.',
      body='''

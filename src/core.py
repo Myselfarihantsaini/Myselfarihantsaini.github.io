@@ -154,7 +154,15 @@ def render(p):
     CUR = p['path']
     body = p['fn']()
     title, desc = p['title'], p['desc']
-    full_title = title if 'Shambhavaa' in title else title + ' | Shambhavaa'
+    # Search results cut titles at about 60 characters and descriptions at about 160.
+    title = p.get('seo') or title
+    _cut = re.split(r'\s*[:—–]\s*|\s+-\s+', title)[0]
+    if len(title) > 65 and 28 <= len(_cut) < len(title): title = _cut
+    full_title = title if ('Shambhavaa' in title or len(title) + 13 > 62) else title + ' | Shambhavaa'
+    if len(desc) > 160:
+        cut = desc[:158]; stop = max(cut.rfind('. '), cut.rfind('? '))
+        desc = cut[:stop + 1] if stop > 90 else cut[:cut.rfind(' ')].rstrip(',;:') + '.'
+    if 'ld' not in p and not p.get('noindex'): p = dict(p, ld=lambda: [crumbs_ld(p['path'], [], p['title'])])   # every page says where it sits in the site
     head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
             '<title>%s</title>' % e(full_title), '<meta name="description" content="%s">' % e(desc)]
     if PREVIEW: head.insert(3, '<meta name="claude:search" content="A preview of the rebuilt Shambhavaa website: Vedic astrology readings with fees by country, a booking form that opens WhatsApp, reviews, sample files and topic pages. Wine and sandalwood colours with photographs and a kundli chart.">')

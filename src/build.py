@@ -126,7 +126,7 @@ def rev_fig(r, cls='rev'):
     return '<figure class="%s"><blockquote>“%s”</blockquote><figcaption><strong>%s</strong>%s. %s.</figcaption></figure>' % (cls, r['text'], r['name'], (', ' + r['role']) if r.get('role') else '', r['reading'])
 
 # ---------------------------------------------------------------- Home
-@page('index.html', 'Shambhavaa: Vedic astrology readings with Arihant Saini', 'One-to-one Vedic and KP astrology readings on a call with Arihant Saini. Your question is checked five ways in your birth chart, and you get the months it supports, or an honest no.',
+@page('index.html', 'Online Vedic astrology consultation | Shambhavaa', 'One-to-one Vedic and KP astrology readings on a call with Arihant Saini. Your question is checked five ways in your birth chart, and you get the months it supports, or an honest no.',
       yantra='home', ld=lambda: [ld(ORG), ld({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Shambhavaa', 'url': SITE}), faq_ld(HOME_FAQ)])
 def home():
     q = [dict(id=t['id'], ask=t['ask'], on=t['on'], title=t['title'], why=t['why'], varga='Then I check %s, %s.' % (t['varga'], t['vname']), url=href(t['path'].replace('index.html', '')), link='How this question is read') for t in TOPICS]
@@ -147,6 +147,8 @@ def home():
      sec('<h2>What is on your mind?</h2><p class="lede" style="margin-top:14px">Your birth chart has twelve houses, and every question lives in a few of them. Pick yours to see where I look.</p>' + picker),
      newtools.sky_section(),
      sec('<h2>Where to start</h2><p class="lede" style="margin-top:14px">Fees are shown for your country.</p>' + tiers()),
+     sec('<h2 style="color:var(--ink)">From the articles</h2><div class="rows" style="margin-top:28px">%s</div><p style="margin-top:24px"><a href="%s"><strong>All articles and guides</strong></a></p>' % (
+         ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div></div>' % (href(q['path']), e(q['h1']), e(q['desc'])) for q in sorted(legacy.POSTS.values(), key=lambda q: (q['pub'], q['slug']), reverse=True)[:5]), href('articles.html')), 'band'),
      sec('<h2 style="color:var(--ink)">Five checks before I name a month</h2><p class="lede" style="margin-top:14px">The first three decide if it will happen. The last two decide when. Here is how the next ten years narrow down to a few months, using a marriage question as the example.</p><div class="checks">%s</div>' % bars, 'band'),
      sec('<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px"><h2>Readings and fees</h2><p class="small" data-feeline>Fees in US dollars</p></div>'
          '<div class="grid2" style="margin-top:32px"><div class="feecard stack"><h3 class="rz" style="font-size:28px;font-weight:400">Full reading</h3><p class="big">%s</p><p>A 30 to 45 minute call with me on Google Meet or WhatsApp, in English or Hindi.</p>'
@@ -470,7 +472,7 @@ import toolpages, newtools
 TOOLS = ([(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[:3]] + [(toolpages.T[t]['name'], 'tools/%s/' % t, toolpages.T[t]['short']) for t in toolpages.ORDER]
          + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home, by direction.')] + [(n, 'tools/%s/' % sl, sh) for sl, n, sh in newtools.NEW[3:]])
 core.MENU_TOOLS = TOOLS
-@page('tools/index.html', 'Free Vedic astrology tools', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
+@page('tools/index.html', 'Free Vedic astrology tools: kundli, matching, Sade Sati', 'Free Vedic astrology tools from Shambhavaa: Moon sign and nakshatra, kundli matching, Sade Sati dates, a 5-minute kundli, birth time rectification, name check, astro-vastu directions and more.')
 def tools():
     return (phead('Free tools', 'Look at your own chart before you book. The tools are free, they run in your own browser, and nothing you type is stored.', crumbs=[])
       + sec('<div class="rows">%s</div>' % ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div><div><a class="btn line" href="%s">Open</a></div></div>' % (href(u), n, d, href(u)) for n, u, d in TOOLS))

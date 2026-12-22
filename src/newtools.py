@@ -18,38 +18,44 @@ def birth(p, time_label='Time of birth', legend=''):
 H2 = '<h2 style="font-size:24px;font-family:var(--tx);font-weight:700;color:var(--ink);margin-bottom:14px">%s</h2>'
 
 NEW = []   # (slug, name, short)
-def tool(slug, name, title, desc, lede, form, about, short, js, btn_label, wide=False):
+def tool(slug, name, title, desc, lede, form, about, short, js, btn_label, wide=False, faqs=()):
     NEW.append((slug, name, short))
     path = 'tools/%s/index.html' % slug
     def fn():
         allt = [(toolpages.T[o]['name'], 'tools/%s/' % o, toolpages.T[o]['short']) for o in toolpages.ORDER] + [('Astro-vastu directions', 'tools/astro-vastu/', 'Where each planet of your chart falls in your home.')] + [(n, 'tools/%s/' % s, sh) for s, n, sh in NEW]
         others = ''.join('<div class="row"><div><h3><a href="%s">%s</a></h3><p>%s</p></div></div>' % (href(u), n, d) for n, u, d in allt if u != 'tools/%s/' % slug)
-        return (phead(name, lede, crumbs=[('Free tools', 'tools/')], extra='<p class="small" style="color:var(--hot)">Free. Worked out in your own browser. Nothing you type is stored.</p>')
+        return (phead(name, lede, crumbs=[('Free tools', 'tools/')], extra='<p class="small" style="color:var(--hot)">Free. Worked out in your own browser. Nothing you type is stored. <a href="https://wa.me/?text=%s" rel="noopener">Share on WhatsApp</a></p>' % __import__('urllib.parse').parse.quote(name + ' (free): ' + canon(path)))
           + sec('<form id="%s-form" novalidate style="max-width:%dpx">%s<p class="err" id="%s-err" role="alert"></p><button class="btn dark" type="submit">%s</button></form>' % (js, 1100 if wide else 820, form, js, btn_label))
           + '<div class="wash"><div class="wrap"><div id="%s-out" hidden style="padding:var(--gap) 0;scroll-margin-top:10px"></div></div></div>' % js
           + '<script src="%s" defer></script><script src="%s" defer></script><script src="app.js" defer></script>' % (href('js/astro-engine.js'), href('js/tool-common.js'))
-          + sec(about().replace('ARTICLE', href('posts/kundli-matching-before-marriage-36-gunas-manglik-dosha.html')).replace('NADIPOST', href('posts/nadi-dosha-bhakoot-dosha-cancellation.html')).replace('BTN', btn('Marriage matching reading', 'kundli-matching-consultation.html', 'dark')), 'band') + sec('<h2>Other free tools</h2><div class="rows" style="margin-top:28px">%s</div>' % others))
+          + sec(about().replace('ARTICLE', href('posts/kundli-matching-before-marriage-36-gunas-manglik-dosha.html')).replace('NADIPOST', href('posts/nadi-dosha-bhakoot-dosha-cancellation.html')).replace('BTN', btn('Marriage matching reading', 'kundli-matching-consultation.html', 'dark')), 'band') + (sec('<div class="grid2"><h2>Common questions</h2><div>%s</div></div>' % faq(list(faqs))) if faqs else '') + sec('<h2>Other free tools</h2><div class="rows" style="margin-top:28px">%s</div>' % others, 'band' if faqs else ''))
     PAGES.append(dict(path=path, title=title, desc=desc, fn=fn, csp=TOOL_CSP, ld=lambda: [ld({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': name, 'url': canon(path), 'description': desc,
-        'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}), crumbs_ld(path, [('Free tools', 'tools/')], name)]))
+        'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}), crumbs_ld(path, [('Free tools', 'tools/')], name)] + ([faq_ld(list(faqs))] if faqs else [])))
 two_col = lambda a_t, a, b_t, b: '<div class="grid2"><div class="stack"><h2>%s</h2>%s</div><div class="stack"><h2>%s</h2>%s</div></div>' % (a_t, a, b_t, b)
 
 tool('moon-sign-nakshatra', 'Moon sign, nakshatra and dasha', 'Moon sign, nakshatra and dasha calculator (Vedic)', 'Find your Vedic Moon sign (rashi), birth star (nakshatra) and pada, rising sign and your Vimshottari dasha periods from your birth details. Free, and nothing is stored.',
   'Your Vedic Moon sign (rashi), your birth star and its pada, your rising sign, and the planetary periods you are running.', H2 % 'Your birth details' + birth('rs', 'Time of birth (if known)'),
   lambda: two_col('What these are', '<p>Your <strong>Moon sign</strong> is the sign the Moon was in when you were born. Vedic astrology reads your mind and daily life from it, and counts Sade Sati from it.</p><p>Your <strong>nakshatra</strong> is the star group, one of 27, that the Moon was in. It sets the planet whose period you were born in.</p>',
           'Why it can differ from your Western sign', '<p>Vedic astrology uses the actual star positions, which sit about 24 degrees behind the Western zodiac. Most people move back one sign.</p><p><a href="%s">Read: Moon sign vs Sun sign</a></p><p>%s</p>' % (href('posts/moon-sign-vs-sun-sign-vedic-astrology.html'), btn('What a full reading covers', 'vedic-kundli-reading.html', 'dark'))),
-  'Your Moon sign, birth star and the dasha periods you are running.', 'rs', 'Show my Moon sign')
+  'Your Moon sign, birth star and the dasha periods you are running.', 'rs', 'Show my Moon sign', faqs=[('How do I find my Moon sign (rashi)?', 'Enter your date, time and place of birth. The calculator works out where the Moon was in the Vedic zodiac at that moment. That sign is your rashi.'),
+  ('Why is my Vedic sign different from my Western sign?', 'Vedic astrology uses the star-based zodiac, which sits about 24 degrees behind the Western one. Most placements move back one sign.'),
+  ('Do I need my exact birth time?', 'For the Moon sign, the time matters only on days when the Moon changes sign. For the rising sign and the dasha dates, the exact time matters.')])
 
 tool('kundli-matching', 'Kundli matching', 'Kundli matching by date of birth: guna milan out of 36', 'Free kundli matching for marriage: the eight-fold guna count out of 36 from both Moon signs and birth stars, with the Manglik check and what the count leaves out. Nothing is stored.',
   'The traditional guna count out of 36 for two people, the Manglik check, and what the count does not show.', '<div class="grid2">' + '<div>' + birth('ma', legend='Groom') + '</div><div>' + birth('mb', legend='Bride') + '</div></div>',
   lambda: two_col('How the count works', '<p>The eight-fold method (Ashtakoot) compares the two Moons on eight points, from temperament to constitution, and adds them up to 36. Eighteen is the traditional pass mark.</p><p>The method gives the two people different roles, so the boxes are labelled groom and bride.</p>',
           'Why 36 points are not enough', '<p>The count looks at the Moons only. The 7th house, Venus, the marriage chart (D9) and the timing in both charts decide far more.</p><p><a href="ARTICLE">Read: why 36 gunas are not enough</a><br><a href="NADIPOST">Read: Nadi and Bhakoot dosha, and when they are cancelled</a></p><p>BTN</p>'),
-  'The guna count out of 36 for two people, with the Manglik check.', 'm', 'Match the two charts', wide=True)
+  'The guna count out of 36 for two people, with the Manglik check.', 'm', 'Match the two charts', wide=True, faqs=[('How many gunas are needed for marriage?', 'Eighteen out of 36 is the traditional pass mark. It is a convention. The count compares only the two Moons, so the full charts should still be read.'),
+  ('Is this kundli matching free?', 'Yes. It runs in your browser, and nothing you type is stored or sent.'),
+  ('What if Nadi or Bhakoot scores zero?', 'The texts allow exceptions for both. The result tells you when either scores zero and what the usual exception is.')])
 
 tool('sade-sati', 'Sade Sati calculator', 'Sade Sati calculator: your dates by Moon sign', 'Free Sade Sati calculator. Choose your Moon sign to see whether you are in Sade Sati now, the dates of each of its three phases across your life, and the two shorter dhaiya passages.',
   'See whether you are in Sade Sati now, and the dates of each phase across your life.', H2 % 'Your Moon sign' + '<div class="fields">%s%s</div><p class="small" style="margin-bottom:20px">Not sure of your Moon sign? <a href="../moon-sign-nakshatra/">Find it here</a>.</p>' % (sign_select('ss-sign', 'Moon sign (rashi)'), fld('ss-year', 'Year of birth (optional)', 'text', ' inputmode="numeric" maxlength="4"')),
   lambda: two_col('What Sade Sati is', '<p>Saturn takes about two and a half years to cross a sign. Sade Sati is the seven and a half years it spends in the sign before your Moon, in your Moon sign, and in the sign after it.</p><p>It comes round about every 29 years, so most people meet it two or three times.</p>',
           'What it is not', '<p>It is not a sentence. Saturn asks for work, patience and fewer shortcuts, and many people build their careers in these years.</p><p>How it goes depends on Saturn in your own chart, which this page cannot see.</p><p><a href="%s">Read: Sade Sati explained</a></p><p>%s</p>' % (href('posts/sade-sati-phases-dates-meaning.html'), btn('Ask one question about it', 'one-question/', 'dark'))),
-  'Whether you are in Sade Sati now, and the dates of each phase.', 'ss', 'Show my Sade Sati')
+  'Whether you are in Sade Sati now, and the dates of each phase.', 'ss', 'Show my Sade Sati', faqs=[('How long does Sade Sati last?', 'About seven and a half years: roughly two and a half years each in the sign before your Moon sign, in your Moon sign and in the sign after it.'),
+  ('How do I know if I am in Sade Sati?', 'Choose your Moon sign. The calculator shows whether Saturn is in one of those three signs today, and the dates of each phase.'),
+  ('Is Sade Sati always bad?', 'No. It is a demanding period, and many people build their careers in it. How it goes depends on Saturn in your own chart.')])
 
 tool('scent-by-venus', 'Your scent by Venus sign', 'Your scent by Vedic Venus sign: a perfume guide', 'A light-hearted perfume guide from your Vedic Venus sign: the scent family and notes that go with it, and what your Moon sign reaches for at home. Free, and nothing is stored.',
   'The scent family that goes with your Vedic Venus sign, and what your Moon reaches for at home.', H2 % 'Your birth details' + '<div class="fields">%s%s</div>' % (fld('sc-date', 'Date of birth', 'date'), fld('sc-time', 'Time of birth (if known)', 'time')),
