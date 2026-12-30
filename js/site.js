@@ -4,7 +4,7 @@
   'use strict';
   var WA = 'https://wa.me/919057918251?text=';
   // Fees by country. To change a fee, change it here and in build.py (FEES), then rebuild.
-  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "topic": "", "full": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551", "rep": "799", "repv": "899", "replk": "999", "year": "799", "reports": "799", "vastu": "1,499", "num": "999", "inr": 1}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "17", "topic": "47", "full": "95", "match": "179", "manifest": "45", "blueprint": "279", "classes": "45", "rep": "23", "repv": "25", "replk": "27", "year": "23", "reports": "23", "vastu": "95", "num": "39", "inr": 119}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "19", "topic": "55", "full": "109", "match": "215", "manifest": "49", "blueprint": "329", "classes": "55", "rep": "27", "repv": "31", "replk": "33", "year": "27", "reports": "27", "vastu": "109", "num": "45", "inr": 100}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "topic": "89", "full": "185", "match": "355", "manifest": "85", "blueprint": "549", "classes": "89", "rep": "45", "repv": "49", "replk": "55", "year": "45", "reports": "45", "vastu": "185", "num": "75", "inr": 60}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "29", "topic": "85", "full": "169", "match": "329", "manifest": "79", "blueprint": "499", "classes": "85", "rep": "39", "repv": "47", "replk": "49", "year": "39", "reports": "39", "vastu": "169", "num": "69", "inr": 65}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}};
+  var FEES = {"IN": {"s": "₹", "name": "India", "money": "rupees", "one": "499", "topic": "", "full": "1,499", "map": "1,499", "match": "3,100", "manifest": "1,100", "blueprint": "", "classes": "5,551", "rep": "799", "repv": "899", "replk": "999", "year": "799", "reports": "799", "vastu": "1,499", "num": "999", "inr": 1}, "US": {"s": "$", "name": "the United States", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "map": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}, "GB": {"s": "£", "name": "the United Kingdom", "money": "pounds", "one": "17", "topic": "47", "full": "95", "map": "95", "match": "179", "manifest": "45", "blueprint": "279", "classes": "45", "rep": "23", "repv": "25", "replk": "27", "year": "23", "reports": "23", "vastu": "95", "num": "39", "inr": 119}, "EU": {"s": "€", "name": "Europe", "money": "euros", "one": "19", "topic": "55", "full": "109", "map": "109", "match": "215", "manifest": "49", "blueprint": "329", "classes": "55", "rep": "27", "repv": "31", "replk": "33", "year": "27", "reports": "27", "vastu": "109", "num": "45", "inr": 100}, "AU": {"s": "A$", "name": "Australia", "money": "Australian dollars", "one": "35", "topic": "89", "full": "185", "map": "185", "match": "355", "manifest": "85", "blueprint": "549", "classes": "89", "rep": "45", "repv": "49", "replk": "55", "year": "45", "reports": "45", "vastu": "185", "num": "75", "inr": 60}, "CA": {"s": "C$", "name": "Canada", "money": "Canadian dollars", "one": "29", "topic": "85", "full": "169", "map": "169", "match": "329", "manifest": "79", "blueprint": "499", "classes": "85", "rep": "39", "repv": "47", "replk": "49", "year": "39", "reports": "39", "vastu": "169", "num": "69", "inr": 65}, "XX": {"s": "$", "name": "your country", "money": "US dollars", "one": "21", "topic": "59", "full": "119", "map": "119", "match": "229", "manifest": "55", "blueprint": "351", "classes": "59", "rep": "29", "repv": "33", "replk": "35", "year": "29", "reports": "29", "vastu": "119", "num": "49", "inr": 93}};
   var PAY = {"upi": "", "name": "Arihant Saini", "course": "3,500", "reviews": "https://script.google.com/macros/s/AKfycby7qbySQcUBwLIp_Czgd-H_IINvOyrT4GRHR6yfBa6NptA14DXxqprtPO8QLGkydeL6RQ/exec"};
   var EURO = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Paris|Riga|Rome|Tallinn|Vienna|Vilnius|Zagreb)$/;
   function where() {
@@ -39,6 +39,13 @@
 
   // On a phone the list of headings starts closed
   try { if (window.matchMedia('(max-width:900px)').matches) each('.toc', function (el) { el.removeAttribute('open'); }); } catch (e) {}
+
+  // The Readings menu on pages built before the astrocartography page existed
+  each('#nav .sub a[href$="numerology/"]', function (a) {
+    if (a.parentNode.querySelector('a[href*="astrocartography/"]')) return;
+    var n = document.createElement('a'); n.href = a.getAttribute('href').replace(/numerology\/$/, 'astrocartography/'); n.textContent = 'Astrocartography reading';
+    a.parentNode.insertBefore(n, a);
+  });
 
   // 3. Phone menu
   var mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
@@ -129,7 +136,7 @@
   // 6. Booking: details, then payment, then a WhatsApp message. Nothing is stored and no payment detail is read.
   var bf = document.getElementById('book');
   if (bf) {
-    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart', vastu: 'Astro-vastu reading', num: 'Numerology reading', blueprint: 'Life Blueprint' };
+    var R = { one: 'One question', topic: 'One-topic session', full: 'Full reading', match: 'Marriage matching', manifest: 'Manifest with your chart', vastu: 'Astro-vastu reading', map: 'Astrocartography reading', num: 'Numerology reading', blueprint: 'Life Blueprint' };
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var s1 = document.getElementById('b-step1'), s2 = document.getElementById('b-step2'), steps = document.getElementById('b-steps').children;
     var want = (location.search.match(/[?&]r=(\w+)/) || [])[1];
@@ -143,6 +150,7 @@
       document.getElementById('b-name').textContent = R[r];
       document.getElementById('b-fee').textContent = fee(r);
       document.getElementById('b-match').hidden = r !== 'match';
+      var bm = document.getElementById('b-map'); if (bm) bm.hidden = r !== 'map';
       bf.elements.time.disabled = bf.elements.notime.checked;
     };
     bf.addEventListener('change', sync); sync();
