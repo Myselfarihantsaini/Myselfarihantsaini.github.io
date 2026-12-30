@@ -42,7 +42,7 @@
 
   // The Readings menu on pages built before the astrocartography page existed
   each('#nav .sub a[href$="numerology/"]', function (a) {
-    if (a.parentNode.querySelector('a[href*="astrocartography/"]')) return;
+    if (/Astrocartography/.test(a.parentNode.textContent)) return;
     var n = document.createElement('a'); n.href = a.getAttribute('href').replace(/numerology\/$/, 'astrocartography/'); n.textContent = 'Astrocartography reading';
     a.parentNode.insertBefore(n, a);
   });
